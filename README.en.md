@@ -14,7 +14,9 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
-**Research status:** this repository documents experiments with Resep64, Kamus OS and Peta Base64 through V7. These programs are exploratory stages that still permit hybrid methods carrying source data, and do not yet establish general success under Pure Regeneration Mode.
+**DRT V8 is available.** With a PNG wallpaper as the dictionary and a two-byte minimum reference length, the receiver reconstructed a CSV file, license text, a JPEG and random bytes exactly. All four recipes were larger than their targets. At minimum lengths of four or eight bytes, all four targets had gaps.
+
+[Try V8](#start-with-the-included-examples) · [V8 results](#v8-results) · [Full report in Indonesian](reports/hasil_v8.md)
 
 DRT begins with a conceptual idea being explored through experiments. The name gives the research project an identity. Its scientific novelty remains to be established.
 
@@ -41,7 +43,7 @@ You and a friend own the same edition of a cookbook, with identical page numbers
 Instead of sending the words of the message, provide these instructions:
 
 1. Take words 1 through 5 from page 8, without the period.
-2. Take word 2 from page 21, then word 3 from page 34.
+2. Take word 2 from page 21 and word 3 from page 34, omitting any punctuation.
 3. Use a space from page 8 between each word, then take the period at the end of the line on page 8.
 
 Your friend constructs this message from their own book:
@@ -50,7 +52,7 @@ Your friend constructs this message from their own book:
 
 The cookbook never contained that complete message. Every element, including spaces and punctuation, comes from the book your friend already owns. You supplied only locations and assembly rules. This is a simple example of pure regeneration.
 
-The directions may be longer than the message they construct. That does not invalidate the regeneration. Further research seeks ways for one instruction to build longer portions, even when their ingredients are scattered.
+The [three-line dictionary](examples/kamus_v8.txt) and [target message](examples/pesan_v8.txt) implement the Indonesian version of this example. V8 operates on byte ranges, so its cuts can fall inside words. Five references produce all 30 bytes, including the final newline. The complete recipe takes 113 bytes.
 
 ## What travels between the computers?
 
@@ -108,7 +110,7 @@ Pure regeneration has been the aim of DRT from the outset. This term defines the
 
 ### Principles of pure regeneration
 
-1. **Materials exist before the recipe is sent.** Both computers have an identical dictionary, prepared without inserting target content as a shortcut. It may be drawn from system files, fonts, programs or other documents unrelated to the target.
+1. **Choose materials independently.** For confirmatory experiments, fix the dictionary and record its digest before choosing the target. Both machines use identical dictionary bytes. Label experiments that select dictionaries after initial observations as exploratory. Do not insert target content into the dictionary.
 2. **The recipe serves only as instructions.** It may contain addresses, lengths, order, repeat counts or parameters of agreed construction rules. No operation may directly append target content as literal data, including literals disguised through Base64, encryption or compression.
 3. **The entire result comes from local elements.** The receiver selects, reuses, arranges or processes dictionary elements using fixed rules. Transformations must not be used as a loophole to introduce target segments as new data parameters.
 4. **Identity must be exact.** The result must match the original file down to every byte, including metadata embedded in the file.
@@ -117,19 +119,21 @@ Pure regeneration has been the aim of DRT from the outset. This term defines the
 
 ### Can random files be regenerated too?
 
-Constructively, if the dictionary contains all 256 possible byte values and each element can be reused, any finite file can be assembled by referencing the correct element for each position. This is a simple mathematical possibility, not evidence that V7 has already achieved it.
+Imagine a dictionary containing values 0 through 255 in order. If value 72 is at address 72, a list of single-byte addresses can literally equal the source. Shuffling that dictionary just substitutes a code for each value. V8 measures single-byte availability as a control only. Its decoder rejects single-byte references.
 
-Replacing each byte with a dictionary address can require as much information as the original file, or more. DRT's challenge is to find mapping structures, spans, patterns and rules that make instructions more effective than individual byte references. Base64 provides a uniform mapping alphabet, but does not itself create new patterns or reduce the necessary information.
+V8 accepts minimum reference lengths of 2, 4 or 8 bytes. These are experimental parameters. When a dictionary contains every byte pair, pair addresses can also act as substitute codes. We report several thresholds to expose this effect.
+
+V8 searches raw bytes directly. Earlier Base64 experiments remain available for comparison. The recipe specifies the arrangement and therefore carries information about the target.
 
 ### Pure regeneration and hybrid experiments
 
-| Aspect | Pure Regeneration Mode (DRT goal) | V1–V7 (preliminary experiments) |
+| Aspect | DRT V8 · Pure Regeneration Mode | V1–V7 (preliminary experiments) |
 |---|---|---|
 | Construction material | Entirely derived from local resources | Can combine local material with source data |
-| Recipe contents | Construction instructions and selection information | Instructions, parameters, models, and potentially literals |
+| Recipe contents | Offsets, lengths, copy counts and verification metadata | Instructions, parameters, models, and potentially literals |
 | When mapping is not found | The attempt has not succeeded | Fallback methods or original data are permitted |
-| Recipe size | Any size is permitted | Search prioritizes small packets |
-| Status | Research criteria; not yet implemented as a strict mode | Documented programs and experimental results |
+| Recipe size | May exceed source size | Search prioritizes small packets |
+| Status | Working copy-and-repeat prototype | Documented programs and experimental results |
 
 V1–V7 help explore mapping, patterns, corrections, address costs and shared dictionaries. Exact file recovery in earlier versions does not automatically demonstrate pure regeneration.
 
@@ -154,9 +158,9 @@ Primary success requires both exact content identity and construction of the ent
 
 Exact content and construction purity are strict requirements. Recipe size alone does not explain the origin of the construction material. Independent recovery is also a property of many compression systems, so the specific benefit of local dictionaries must be measured separately.
 
-**Measurement status.** The V1–V7 reports primarily record exact recovery and packet sizes. Local tests used separate processes. Dictionary contributions have only been measured under a few controlled conditions. A comprehensive no-literal audit, tracking the origin of every output byte, measuring memory consumption and reproducing results on physically separate devices remain future research directions. This table is the proposed evaluation framework. V7 does not yet instrument all these measures.
+**Measurement status.** V8 measures maximum non-overlapping coverage, checks exact recovery and provides a reference trace. Tests used separate processes on one machine. Memory profiling and testing on physically separate machines remain open.
 
-## Same ingredients, different order
+## Earlier dictionary layout experiment
 
 One experiment kept a **4,096-byte** target fixed. We prepared three dictionaries of equal size. Each byte value appeared the same number of times across the three dictionaries. Only the arrangement changed. In each run, A and B had identical copies of that run’s dictionary.
 
@@ -172,13 +176,30 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V8 results
+
+V8 can only copy dictionary ranges and repeat them. **k** is the minimum length of each reference. Even a one-byte gap prevents the encoder from issuing a recipe. The table shows **k = 2**. Every reported recipe size corresponds to a byte-for-byte match verified by the benchmark.
+
+| Target | Original bytes | Font recipe bytes | Wallpaper recipe bytes |
+|---|---:|---:|---:|
+| Stocks.csv | 67,924 | 186,265 | 238,185 |
+| GPL-3 license | 35,149 | 96,641 | 124,257 |
+| china.jpg | 196,653 | 1 byte missing | 709,081 |
+| OS random data | 1,048,576 | 1 byte missing | 3,789,361 |
+
+**Why did the outcomes differ?** The font dictionary contains 65,517 distinct byte pairs. The system wallpaper PNG contains all 65,536. That wallpaper allows any even-length target to be assembled two bytes at a time. An odd-length target also needs a suitable odd-length match. The random file required a recipe 3.61 times its size. Every output byte came from the dictionary, while the addresses still encoded their arrangement.
+
+At **k = 4 and k = 8**, neither dictionary reconstructed any of the four targets in full. Random data coverage with the wallpaper fell from 100% to 0.373268% and then 0%. We added the wallpaper as an exploratory dictionary after inspecting initial font results. Findings are specific to the tested inputs and operations. [Methods and analysis in Indonesian](reports/hasil_v8.md) · [Complete results](reports/v8.csv).
+
+### Historical V7 results
+
 **Peta Base64 V7 can create recipes and reconstruct files locally using a hybrid approach.** This is an exploratory result, not a claim that the Pure Regeneration Mode goal has been achieved. The original experiments simulated two computers using separate processes and directories on one Linux machine. Users still transfer the packet themselves. The program restores the entire file contents, including information stored inside the file. Filenames, permissions and filesystem timestamps are outside its scope.
 
-### Exact recovery
+#### V7 exact recovery
 
 All four main samples were recovered byte for byte (4 out of 4). The receiver used a recipe and an identical dictionary in a separate directory. The project has not yet tested recovery across two physically separate computers. The 4-out-of-4 result measures exact recovery, not success under pure regeneration.
 
-### Packet sizes found during the search
+#### V6 and V7 packet sizes
 
 | Sample | Exact recovery (preliminary) | Original | V6 recipe | V7 recipe | Change from original |
 |---|---|---:|---:|---:|---:|
@@ -199,13 +220,28 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-**The proposed next stage** is to design a Pure Regeneration Mode that prohibits literals and original-data fallbacks, validates construction instructions and records the origin of each output portion. Research can then measure how effectively unrelated material can be used, how long the search takes and whether recipe costs are worthwhile. This stage has not yet been carried out. Another is to compare recovery with and without a dictionary using equivalent models and time budgets. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
+Next steps include fixing dictionaries before choosing fresh targets and measuring how many references one rule can replace. V8 currently only copies and repeats dictionary ranges. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
 
-**This guide runs the existing experimental prototypes only, not pure regeneration.**
+### Run DRT V8
+
+From the repository root, use Python 3.8 or later with the standard library. Choose fresh output names. The final comparison command runs on Linux or macOS.
+
+```bash
+python3 drt_v8.py buat examples/pesan_v8.txt examples/kamus_v8.txt pesan.drt8 --min 2
+python3 drt_v8.py audit pesan.drt8 examples/kamus_v8.txt --trace
+python3 drt_v8.py pulihkan pesan.drt8 examples/kamus_v8.txt hasil.txt
+cmp examples/pesan_v8.txt hasil.txt
+```
+
+Computer A runs `buat` to create the recipe. B requires only the script, an identical dictionary and the recipe. The `audit --trace` command shows where each output range comes from. Run `pulihkan` to reconstruct. Only the evaluator needs both files for `cmp`, which prints nothing on success.
+
+Substitute your target and dictionary to try other inputs. Select `--min 2` (default), `--min 4` or `--min 8`. The receiver can enforce a minimum with the same option. Incomplete coverage returns exit status 2 and JSON fields `covered_bytes` and `missing_bytes`. The target limit is 8 MiB and the dictionary limit is 128 MiB. [Tests and packet format in Indonesian](reports/hasil_v8.md).
+
+### Historical V7 and Resep64 examples
 
 Use Python 3.8 or later with the standard `zlib`, `bz2` and `lzma` modules. NumPy is optional and accelerates large dictionary searches. Run commands from the repository root. The CLI uses Indonesian verbs. `buat` creates a packet and `pulihkan` restores it.
 
@@ -223,7 +259,7 @@ python3 legacy/resep64_v3.py pulihkan examples/diagonal.r64 diagonal.bin
 
 Open the [Base64 position illustration](examples/posisi-base64.html) locally in a browser. Move the slider to explore all 70 arrangements of four As and four Bs. The principle is the same as in the EARTH and HEART example.
 
-## Send your own file
+## Send a file with V7 (hybrid)
 
 **V7 experiment (hybrid).** No V7 option guarantees literal-free reconstruction.
 
@@ -266,6 +302,9 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [drt_v8.py](drt_v8.py) | Literal-free recipe creation, audit and recovery. |
+| [V8 tests](tests/test_drt_v8.py) · [Benchmark](tools/benchmark_v8.py) | Automated checks and experiment reproduction. |
+| [V8 report](reports/hasil_v8.md) · [CSV](reports/v8.csv) | Format, methods, findings and limitations. |
 | [peta_base64_v7.py](peta_base64_v7.py) | Latest hybrid prototype, including a decoder for P64A–G. |
 | [legacy](legacy/) | Resep64 V1–V3, Kamus OS and Peta Base64 V1–V6. |
 | [examples](examples/) | A real text recipe, two synthetic patterns and an interactive illustration. |
@@ -276,4 +315,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. This repository preserves exploration through V7; a strict pure mode and verified experimental results under it are not yet available. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests one operational definition of pure regeneration through dictionary spans. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
