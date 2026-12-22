@@ -1,29 +1,121 @@
 # Digital Regeneration Theory (DRT)
 
-**Research prototype** · Peta Base64 V7
+[Bahasa Indonesia](README.md) · **English**
 
-[Bahasa Indonesia](README.md) · **English** · [Research history](docs/HISTORY.md) · [Results](reports/history.csv)
+> “If the other computer already has the ingredients, why send the whole file? Send the recipe and let it put the pieces together.”
 
-> If the receiving computer already has the building blocks, how little information must travel to recreate the exact file?
+Imagine sending a photo to a friend in another city. Your friend has never received that photo. But their laptop already holds thousands of files. Some of them may be identical to files on yours, from the fonts that came with the operating system to the programs you both use every day.
 
-DRT is the working name of this project. The idea comes from cell regeneration in science fiction. Here the two computers may share an identical script, an earlier document, or a set of system files. The sender searches for a description of the target. The receiver follows that recipe using local resources.
+**Could pieces of your photo already be scattered across files on your friend’s laptop, even in files that have nothing to do with photography?**
 
-The primary requirement is **byte-for-byte reconstruction**. Transfer size is a separate measure. A recipe can reproduce the right file and still cost more to send than the original.
+That question inspired *Digital Regeneration Theory*. This project explores what a receiver can build locally, what the sender still has to provide, and when a recipe is short enough to be worth sending.
+
+[An everyday example](#two-people-two-cookbooks-one-message) · [How it works](#what-travels-between-the-computers) · [Research status](#current-research-status) · [Getting started](#start-with-the-included-examples)
+
+## Where the idea came from
+
+The inspiration came from scenes of cell regeneration in science fiction. Imagine a machine in a distant place that can rebuild an object using materials from its surroundings. The machine needs to know which materials to pick, how much of each to use, and exactly where each piece belongs.
+
+Now imagine that object is a file. If you could dictate instructions to a computer somewhere else, **how little could you say and still get an exact copy?**
+
+There is one important condition. Two photos can look identical on screen while the date stored inside one of them has changed. Even that small difference would count as a failed reconstruction here.
+
+## Two people, two cookbooks, one message
+
+You and a friend own the same edition of a cookbook. You’ve agreed to meet tomorrow morning. Now you need to tell your friend where and when. You find these lines in the book.
+
+| Page | Line in the cookbook | Words you can reuse |
+|---|---|---|
+| 8 | BUY FISH **AT THE MARKET** | Words 3 through 5 |
+| 21 | BAKE **AT** LOW HEAT | Word 2 |
+| 34 | CUT INTO **SEVEN** PIECES | Word 3 |
+
+Try following these instructions as your friend would.
+
+1. Write the word **MEET**.
+2. Take words 3 through 5 from the line on page 8.
+3. Take word 2 from the line on page 21, then word 3 from the line on page 34.
+4. Put one space between words and add a period at the end.
+
+> **MEET AT THE MARKET AT SEVEN.**
+
+The cookbook never contained your invitation. Your friend still managed to assemble five of the six words from their own copy. You supplied one new word, directions to the others, and a rule for putting them together.
+
+For this short message, typing the sentence directly would have been quicker. Now imagine a single instruction could stand in for **a hundred pages** that both copies already share. When do the directions become cheaper to send than the material they describe?
+
+## What travels between the computers?
+
+A *byte* is a small unit of data in a file. A program can look for identical sequences of bytes in two files, even if one holds a photo and the other holds a font. To identify a matching stretch, it can say where to start and how much to take.
+
+A **dictionary** is material deliberately chosen because both computers already have it. It could be an older file, a collection of fonts or even the DRT script itself. A **recipe** tells the receiver how to use those materials. It also carries any new pieces the receiver cannot produce locally.
+
+```mermaid
+flowchart TD
+    A["Original file on computer A"] --> C["Find reusable pieces"]
+    D["A's dictionary"] --> C
+    C --> R["Recipe with locations, order and new pieces"]
+    R -->|"Sent to computer B"| B["Assemble the file on computer B"]
+    E["B's identical dictionary"] --> B
+    B --> F["An exact copy of the file contents"]
+```
+
+Computer B already has its dictionary when the recipe arrives. It needs no access to the original file on computer A. The original stays intact and B creates a new copy. The recipe tells B exactly what to write without any guesswork.
+
+### If both computers have the ingredients, why send a recipe?
+
+Consider the words **EARTH** and **HEART**. Each uses the same five letters exactly once. If someone handed you those five letters in a bag, how would you know which word they meant?
+
+A computer faces the same problem. Given enough time, it might try many arrangements. It still needs information to identify the right one. The easier the arrangement is to describe, the shorter a recipe we may be able to find.
+
+## What is DRT trying to accomplish?
+
+Imagine a branch office with a slow internet connection. It received a spreadsheet yesterday. Today, nine rows have been added. If the previous report is still available, the branch can copy the unchanged part from its own computer and add today’s changes.
+
+In the [Resep64 V3 experiment](reports/hasil_uji_resep64_v3.md), the old report was **66,557 bytes**. The new one was **67,924 bytes**. With the old report on both machines, the recipe for the complete new version took **487 bytes**, including the instructions and compressed additions.
+
+The connection between those two files is clear. **The more ambitious question is what happens if the branch has no copy of yesterday’s report.** Could an unrelated resource already there, such as the fonts installed with the operating system, still help? How much would it save once we count the cost of every instruction?
+
+### How does this relate to compression?
+
+DRT starts by asking what the receiver already has. Compression can shorten the information that must still travel, including the instructions themselves. The two ideas overlap. Several established compression methods also use shared dictionaries.
+
+Each result therefore answers two separate questions.
+
+- **Did the receiver reconstruct the file?** Every byte of the output must match the source.
+- **Did it cost less to send?** Count the whole recipe, including new data, corrections and any cost of supplying a dictionary the receiver did not already have.
+
+## Same ingredients, different order
+
+One experiment kept a **4,096-byte** target fixed. We prepared three dictionaries of equal size. Each byte value appeared the same number of times across the three dictionaries. Only the arrangement changed. In each run, A and B had identical copies of that run’s dictionary.
+
+| Available material | Recipe size | Recovered file |
+|---|---:|---|
+| The entire target appeared in one continuous span | **35 bytes** | Identical |
+| 41 positions in that span were swapped with positions elsewhere | **169 bytes** | Identical |
+| The entire dictionary was shuffled | **4,129 bytes** | Identical |
+
+The first case was like asking a friend to turn to one page. In the second, the receiver also needed to know what to correct. In the third, the packet was **33 bytes larger** than the original file.
+
+All three recipes reconstructed the file. Only two saved bandwidth. [See the recorded data](reports/control.csv).
 
 ## Current research status
 
-**V7 works as a local prototype.** The original experiments simulated a sender and a receiver in separate processes and directories on one Linux machine. Users transfer the packet themselves. Network transport, filenames, timestamps, permissions and other filesystem metadata are outside the scope of this prototype.
+**Peta Base64 V7 can create recipes and reconstruct files locally.** The original experiments simulated two computers using separate processes and directories on one Linux machine. Users still transfer the packet themselves. The program restores the entire file contents, including information stored inside the file. Filenames, permissions and filesystem timestamps are outside its scope.
 
-| Sample | Original | Peta V6 | Peta V7 | V7 result |
+| Sample | Original | V6 recipe | V7 recipe | V7 result |
 |---|---:|---:|---:|---|
-| Stocks.csv | 67,924 | 37,519 | **8,428** | 87.59% smaller |
-| GPL-3 text | 35,149 | 21,397 | **9,349** | 73.40% smaller |
-| china.jpg | 196,653 | 196,278 | **170,048** | 13.53% smaller |
+| Numeric table, Stocks.csv | 67,924 | 37,519 | **8,428** | 87.59% smaller |
+| GPL-3 license text | 35,149 | 21,397 | **9,349** | 73.40% smaller |
+| Photo, china.jpg | 196,653 | 196,278 | **170,048** | 13.53% smaller |
 | OS random data | 1,048,576 | 1,048,613 | **1,048,609** | 33 bytes larger |
 
-All sizes are bytes from the [original V7 report](reports/hasil_peta_v7.md). Packets include the header, instructions, parameters, corrections and literals. Both sides already had the program and the same 16 MiB font dictionary. All four outputs matched the input byte for byte in the original run.
+All sizes are in bytes. The [original V7 report](reports/hasil_peta_v7.md) records byte-for-byte recovery for all four inputs. Both sides already had the program and a 16 MiB font dictionary.
 
-**How much did the dictionary help?** For GPL-3 text, priming the model with text from the dictionary reduced the packet from 9,707 to 9,349 bytes with the other settings held fixed. The difference was 358 bytes. Some fonts contained similar licensing language. Numeric structure and JPEG-specific modeling accounted for the largest savings on the CSV and JPEG. There is no evidence of consistent savings on independent random data using an unrelated dictionary.
+**How much did the dictionary itself contribute?** For the GPL-3 sample, the same configuration produced 9,707 bytes without text samples from the fonts and 9,349 bytes with them. The dictionary saved **358 bytes**. Some fonts contained similar licensing language. For the numeric table and JPEG, most savings came from how the program modeled patterns inside the files themselves.
+
+**Open questions** include how often genuinely unrelated material can help, how long the search takes and whether the savings justify that work. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
+
+---
 
 ## Start with the included examples
 
@@ -41,11 +133,11 @@ The second example uses the Resep64 engine. A **19-byte** recipe describes a syn
 python3 legacy/resep64_v3.py pulihkan examples/diagonal.r64 diagonal.bin
 ```
 
-Open the [Base64 position illustration](examples/posisi-base64.html) locally in a browser to explore all 70 arrangements of four As and four Bs.
+Open the [Base64 position illustration](examples/posisi-base64.html) locally in a browser. Move the slider to explore all 70 arrangements of four As and four Bs. The principle is the same as in the EARTH and HEART example.
 
 ## Send your own file
 
-**On computer A**, substitute the input filename for `data.csv`. Supply the original bytes. The mapping methods handle Base64 internally.
+**On computer A**, substitute the input filename for `data.csv`. Supply the original bytes. The mapping methods internally convert both inputs into Base64 characters to compare positions. Converting to Base64 alone increases the size.
 
 ```bash
 python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64 --hanya-hemat
@@ -72,7 +164,7 @@ Other files can serve as dictionaries. If both computers have the same `lama.csv
 
 V7 defaults to a 64 MiB limit per input file and dictionary. Indexes may need several times the input size in RAM. Only use trusted recipes. Size checks, the dictionary identifier and CRC32 detect common data errors. This program does not provide authentication or encryption.
 
-## Interpreting the results
+## Technical notes and setup costs
 
 In `F = G(D, R)`, the receiver runs decoder `G` with shared resources `D` and recipe `R` to produce the target bytes `F`. A recipe may copy spans, repeat motifs, transform symbols or correct individual positions. Unpredictable content must also be represented.
 
