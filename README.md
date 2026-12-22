@@ -14,7 +14,9 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
-**Status penelitian:** repositori ini mendokumentasikan eksperimen Resep64, Kamus OS, dan Peta Base64 hingga V7. Program-program tersebut merupakan tahap eksplorasi, masih mengizinkan metode hibrida yang membawa data sumber, dan belum membuktikan keberhasilan Pure Regeneration Mode secara menyeluruh.
+**DRT V8 sudah bisa dicoba.** Dengan satu wallpaper PNG sebagai kamus dan rujukan minimal 2 byte, proses penerima membentuk ulang CSV, lisensi, foto JPEG, dan data acak secara identik. Keempat resep lebih besar dari target. Saat batas dinaikkan menjadi 4 atau 8 byte, keempat target menyisakan celah.
+
+[Coba V8](#mulai-dengan-contoh-yang-tersedia) · [Hasil V8](#hasil-v8) · [Laporan lengkap](reports/hasil_v8.md)
 
 DRT berangkat dari sebuah gagasan konseptual yang sedang dieksplorasi melalui eksperimen. Nama teori ini merupakan identitas penelitian, dengan kebaruan ilmiah yang masih perlu dibuktikan.
 
@@ -41,7 +43,7 @@ Kamu dan temanmu mempunyai buku masak dengan edisi dan nomor halaman yang sama. 
 Kamu tidak perlu mengirim kata-kata dari pesan itu. Berikan petunjuk berikut:
 
 1. Ambil kata ke-1 hingga ke-4 dari halaman 8, tanpa tanda titik.
-2. Ambil kata ke-4 dari halaman 21, lalu kata ke-3 dari halaman 34.
+2. Ambil kata ke-4 dari halaman 21 tanpa tanda titik, lalu kata ke-3 dari halaman 34.
 3. Gunakan spasi dari halaman 8 untuk memisahkan setiap kata, lalu ambil tanda titik pada akhir baris halaman 8.
 
 Temanmu akan membangun pesan ini dari bukunya sendiri:
@@ -50,7 +52,7 @@ Temanmu akan membangun pesan ini dari bukunya sendiri:
 
 Buku masak itu tidak pernah memuat pesan lengkap tersebut. Semua unsur pesan, termasuk spasi dan tanda titik, diambil dari buku yang sudah dimiliki temanmu. Kamu hanya memberikan lokasi dan aturan penyusunan. Inilah contoh sederhana regenerasi murni.
 
-Petunjuknya mungkin lebih panjang daripada pesan yang dibentuk. Itu tidak membatalkan keberhasilan regenerasi. Penelitian selanjutnya mencari cara agar satu instruksi bisa membentuk bagian yang lebih panjang, bahkan jika bahan-bahannya tersebar.
+Contoh ini dapat dijalankan dengan [kamus tiga baris](examples/kamus_v8.txt) dan [pesan target](examples/pesan_v8.txt). V8 membaca potongan byte, jadi pembagian potongannya bisa berbeda dari pembagian kata di atas. Program menyusun semua 30 byte termasuk baris baru di akhir dari lima rujukan. Resep lengkapnya 113 byte.
 
 ## Apa yang berpindah di antara dua komputer?
 
@@ -108,7 +110,7 @@ Regenerasi murni adalah tujuan penelitian DRT sejak awal. Istilah ini menjelaska
 
 ### Prinsip regenerasi murni
 
-1. **Bahan tersedia sebelum resep dikirim.** Kedua komputer mempunyai kamus yang sama persis, disiapkan tanpa menyisipkan isi target sebagai jalan pintas. Kamus dapat berasal dari file sistem, font, program, atau dokumen lain yang tidak berhubungan dengan target.
+1. **Pilih bahan secara independen.** Untuk uji konfirmasi, tetapkan kamus sebelum memilih target dan catat sidiknya. Kedua komputer memakai kamus identik. Pisahkan uji eksplorasi jika kamus dipilih setelah melihat hasil awal. Hindari menambahkan isi target ke kamus.
 2. **Resep hanya berperan sebagai instruksi.** Isinya dapat berupa alamat, panjang, urutan, jumlah pengulangan, atau parameter aturan konstruksi yang telah disepakati. Tidak ada operasi yang langsung menambahkan isi target sebagai data literal, termasuk literal yang disamarkan melalui Base64, enkripsi, atau kompresi.
 3. **Seluruh hasil bersumber dari elemen lokal.** Penerima memilih, menggunakan kembali, menyusun, atau mengolah elemen kamus melalui aturan tetap. Transformasi tidak boleh dipakai sebagai celah untuk memasukkan potongan target sebagai parameter data baru.
 4. **Identitas harus sempurna.** Hasil wajib cocok dengan file asli hingga setiap byte, termasuk metadata yang menjadi bagian dari isi file.
@@ -117,19 +119,21 @@ Regenerasi murni adalah tujuan penelitian DRT sejak awal. Istilah ini menjelaska
 
 ### Apakah file acak juga bisa diregenerasi?
 
-Secara konstruktif, jika kamus memuat seluruh 256 kemungkinan nilai byte dan setiap elemen dapat digunakan berulang kali, setiap file berhingga dapat dibentuk hanya dengan menunjuk elemen yang sesuai untuk setiap posisi. Ini adalah kemungkinan matematis sederhana, bukan bukti bahwa program V7 telah melakukannya.
+Bayangkan kamus yang berisi nilai 0 sampai 255 secara berurutan. Jika angka 72 berada di alamat 72, satu alamat per byte bisa menghasilkan daftar yang persis sama dengan isi file. Mengacak urutan kamus hanya mengganti kode untuk setiap nilai. V8 memakai rujukan satu byte sebagai kontrol pengukuran saja. Pembaca resep menolaknya.
 
-Mengubah setiap byte menjadi alamat kamus dapat membutuhkan informasi sebanyak file asli, atau lebih. Tantangan DRT adalah menemukan struktur pemetaan, rentang, pola, dan aturan yang membuat instruksi lebih efektif daripada sekadar daftar rujukan per byte. Base64 dapat menyediakan alfabet pemetaan yang seragam, tetapi tidak dengan sendirinya membuat pola baru atau mengurangi informasi yang diperlukan.
+V8 menerima batas minimal 2, 4, atau 8 byte per rujukan. Nilai tersebut adalah parameter eksperimen. Jika kamus memuat semua pasangan byte, alamat pasangan juga bisa berfungsi sebagai kode pengganti. Itu sebabnya hasil dilaporkan untuk beberapa batas sekaligus.
+
+V8 mencari potongan pada byte asli. Eksperimen Base64 sebelumnya tetap tersedia sebagai pembanding. Resep memberi tahu penerima susunan yang benar, sehingga informasi tentang target tetap berpindah.
 
 ### Regenerasi murni dan eksperimen hibrida
 
-| Aspek | Pure Regeneration Mode (tujuan DRT) | V1–V7 (eksperimen pendahuluan) |
+| Aspek | DRT V8 · Pure Regeneration Mode | V1–V7 (eksperimen pendahuluan) |
 |---|---|---|
 | Bahan pembentuk | Seluruhnya berasal dari sumber daya lokal | Dapat menggabungkan bahan lokal dengan data sumber |
-| Isi resep | Petunjuk konstruksi dan informasi pemilihan | Petunjuk, parameter, model, dan dapat memuat literal |
+| Isi resep | Alamat, panjang, jumlah salinan, dan data pemeriksaan | Petunjuk, parameter, model, dan dapat memuat literal |
 | Ketika pemetaan tidak ditemukan | Percobaan belum berhasil | Boleh memakai metode cadangan atau data asli |
-| Ukuran resep | Ukuran apa pun diperbolehkan | Pencarian mengutamakan ukuran paket yang kecil |
-| Status | Kriteria penelitian; belum diimplementasikan sebagai mode ketat | Program dan hasil pengujian terdokumentasi |
+| Ukuran resep | Boleh melebihi sumber | Pencarian mengutamakan ukuran paket yang kecil |
+| Status | Prototipe dengan operasi salin dan ulangi | Program dan hasil pengujian terdokumentasi |
 
 V1–V7 membantu mempelajari pemetaan, kekuatan pola, koreksi, biaya alamat, dan potensi kamus bersama. Keberhasilan pemulihan file pada versi lama tidak otomatis membuktikan keberhasilan regenerasi murni.
 
@@ -154,9 +158,9 @@ Keberhasilan utama menuntut dua syarat sekaligus: identitas isi yang sempurna da
 
 Ketepatan isi dan kemurnian konstruksi merupakan syarat mutlak. Ukuran resep saja tidak menunjukkan asal bahan pembentuk. Kemandirian pemulihan juga berlaku pada banyak sistem kompresi, sehingga manfaat khusus kamus lokal perlu diukur secara terpisah.
 
-**Status pengukuran saat ini.** Laporan V1–V7 terutama mencatat ketepatan isi dan ukuran paket. Pengujian lokal menggunakan proses terpisah. Besarnya kontribusi kamus baru diukur pada beberapa kondisi terkontrol. Audit larangan literal secara menyeluruh, rincian asal setiap byte hasil, penggunaan RAM, dan reproduksibilitas pada perangkat fisik berbeda merupakan arah penelitian lanjutan. Tabel di atas adalah kerangka evaluasi yang diusulkan, belum seluruhnya menjadi fitur pengukuran V7.
+**Status pengukuran.** V8 menghitung cakupan maksimum tanpa tumpang tindih, memeriksa kecocokan hasil, dan menyediakan jejak rujukan. Pengujian memakai dua proses di satu mesin. Pengukuran RAM dan pengujian di dua komputer fisik masih terbuka.
 
-## Ketika bahan sama tetapi urutannya berubah
+## Eksperimen terdahulu tentang susunan kamus
 
 Satu percobaan memakai target tetap berukuran **4.096 byte**. Kami menyiapkan tiga kamus berukuran sama. Setiap jenis byte muncul sama banyak di ketiga kamus. Yang berubah hanya susunannya. Pada setiap putaran, A dan B memakai salinan kamus yang identik.
 
@@ -172,13 +176,30 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V8
+
+V8 hanya boleh mengambil potongan kamus dan mengulanginya. Parameter **k** menentukan panjang minimum setiap potongan. Jika tersisa satu byte saja, V8 melaporkan kekurangannya dan tidak membuat resep. Tabel menunjukkan hasil pada **k = 2**. Setiap angka ukuran resep berarti hasil sudah dibandingkan byte demi byte oleh penguji.
+
+| Target | Ukuran asli (byte) | Kamus font · resep (byte) | Kamus wallpaper · resep (byte) |
+|---|---:|---:|---:|
+| Stocks.csv | 67.924 | 186.265 | 238.185 |
+| Lisensi GPL-3 | 35.149 | 96.641 | 124.257 |
+| china.jpg | 196.653 | Kurang 1 byte | 709.081 |
+| Data acak OS | 1.048.576 | Kurang 1 byte | 3.789.361 |
+
+**Mengapa hasilnya berbeda?** Kamus font berisi 65.517 pasangan byte unik. Wallpaper PNG bawaan sistem memuat semua 65.536 pasangan. Dengan wallpaper itu, setiap file yang panjangnya genap bisa disusun dua byte demi dua byte. Untuk file ganjil, penerima juga memerlukan potongan ganjil yang cocok. Resep data acak mencapai 3,61 kali ukuran sumber. Seluruh byte keluaran berasal dari kamus, sementara daftar alamat tetap membawa informasi susunannya.
+
+Pada **k = 4 dan k = 8**, tidak ada sampel utama yang pulih utuh dengan kedua kamus. Cakupan data acak dari wallpaper turun dari 100% menjadi 0,373268% lalu 0%. Wallpaper dipilih sebagai percobaan tambahan setelah melihat hasil awal kamus font. Hasil ini berlaku untuk bahan dan aturan yang diuji. [Baca analisis dan metode](reports/hasil_v8.md) atau [lihat seluruh angka](reports/v8.csv).
+
+### Hasil historis V7
+
 **Peta Base64 V7 sudah bisa membuat resep dan memulihkan file secara lokal dengan pendekatan hibrida.** Ini adalah hasil eksplorasi metode, bukan klaim bahwa tujuan Pure Regeneration Mode telah tercapai. Pengujian awal menyimulasikan dua komputer lewat proses dan folder terpisah di satu mesin Linux. Pengguna masih memindahkan paket sendiri. Program memulihkan seluruh isi file, termasuk informasi yang tersimpan di dalamnya. Nama file, izin akses, dan waktu modifikasi yang dicatat sistem operasi berada di luar cakupan.
 
-### Ketepatan hasil
+#### Ketepatan hasil V7
 
 Keempat sampel utama dapat dikembalikan ke isi aslinya secara identik (4 dari 4). Penerima menggunakan resep serta kamus identik di direktori terpisah. Pengujian belum dilakukan pada dua komputer fisik yang berbeda. Angka 4 dari 4 mengukur pemulihan identik, bukan tingkat keberhasilan regenerasi murni.
 
-### Ukuran paket hasil pencarian
+#### Ukuran paket V6 dan V7
 
 | Sampel | Pulih identik (uji pendahuluan) | Ukuran asli | Resep V6 | Resep V7 | Selisih dari asli |
 |---|---|---:|---:|---:|---:|
@@ -199,13 +220,28 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-**Tahap berikutnya yang diusulkan** adalah merancang Pure Regeneration Mode yang melarang literal dan jalur pengiriman data asli, memvalidasi instruksi pembentuk, serta mencatat asal setiap bagian hasil. Setelah itu, penelitian dapat mengukur seberapa efektif bahan yang tidak berkaitan digunakan, berapa lama pencariannya, dan apakah biaya resep sepadan. Tahap ini belum dijalankan. Langkah lain adalah membandingkan pemulihan dengan dan tanpa kamus menggunakan model dan anggaran waktu yang setara. Dengan kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada cara untuk menjamin semua file punya resep yang lebih kecil. [Baca riwayat dan batas penelitian](docs/RIWAYAT.md).
+Langkah berikutnya adalah menetapkan kamus sebelum memilih sampel baru dan mengukur berapa banyak rujukan yang bisa digantikan oleh satu aturan. Mesin V8 saat ini hanya menyalin dan mengulang rentang kamus. Untuk kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
 
-**Panduan ini hanya menjalankan prototipe eksperimen yang sudah tersedia, bukan mode regenerasi murni.**
+### Menjalankan DRT V8
+
+Gunakan Python 3.8 atau lebih baru dari direktori utama. V8 hanya memerlukan pustaka standar. Gunakan nama keluaran baru. Perintah terakhir membandingkan kedua file di Linux atau macOS.
+
+```bash
+python3 drt_v8.py buat examples/pesan_v8.txt examples/kamus_v8.txt pesan.drt8 --min 2
+python3 drt_v8.py audit pesan.drt8 examples/kamus_v8.txt --trace
+python3 drt_v8.py pulihkan pesan.drt8 examples/kamus_v8.txt hasil.txt
+cmp examples/pesan_v8.txt hasil.txt
+```
+
+Komputer A menjalankan `buat`. Komputer B hanya memerlukan skrip, kamus identik, dan resep. Perintah `audit --trace` menunjukkan posisi sumber setiap potongan, sedangkan `pulihkan` menyusun file. Perintah `cmp` hanya digunakan penguji yang memiliki kedua file. Jika identik, `cmp` tidak menampilkan pesan.
+
+Untuk mencoba file sendiri, ganti argumen target dan kamus. Pilih `--min 2` (bawaan), `--min 4`, atau `--min 8`. Batas penerima juga dapat ditetapkan dengan opsi yang sama. Kode keluar 2 pada percobaan dengan cakupan kurang dari 100% disertai laporan JSON `covered_bytes` dan `missing_bytes`. Batas target 8 MiB dan kamus 128 MiB. [Panduan uji dan format paket](reports/hasil_v8.md).
+
+### Contoh historis V7 dan Resep64
 
 Gunakan Python 3.8 atau lebih baru dengan modul standar `zlib`, `bz2`, dan `lzma`. NumPy opsional mempercepat pencarian pada kamus besar. Jalankan dari direktori utama repositori.
 
@@ -223,7 +259,7 @@ python3 legacy/resep64_v3.py pulihkan examples/diagonal.r64 diagonal.bin
 
 Buka [ilustrasi posisi Base64](examples/posisi-base64.html) di peramban lokal. Geser pengaturnya untuk melihat 70 kemungkinan susunan empat A dan empat B. Prinsipnya sama dengan contoh KASUR dan RUSAK.
 
-## Mengirim file sendiri
+## Mengirim file dengan V7 (hibrida)
 
 **Percobaan dengan V7 (hibrida).** Tidak ada opsi V7 yang menjamin bebas literal.
 
@@ -266,6 +302,9 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [drt_v8.py](drt_v8.py) | Pembuatan resep, audit dan pemulihan tanpa literal. |
+| [Uji V8](tests/test_drt_v8.py) · [Pengukuran](tools/benchmark_v8.py) | Pemeriksaan otomatis dan pengulangan eksperimen V8. |
+| [Laporan V8](reports/hasil_v8.md) · [CSV](reports/v8.csv) | Format, metode, hasil dan keterbatasan. |
 | [peta_base64_v7.py](peta_base64_v7.py) | Prototipe hibrida terakhir, termasuk pembaca P64A–G. |
 | [legacy](legacy/) | Resep64 V1–V3, Kamus OS dan Peta Base64 V1–V6. |
 | [examples](examples/) | Resep teks, dua pola sintetis, dan ilustrasi interaktif. |
@@ -276,4 +315,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. Repositori ini menyimpan hasil eksplorasi hingga V7; belum ada implementasi mode murni yang ketat atau hasil pengujian yang memverifikasinya. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji satu definisi operasional regenerasi murni melalui rujukan rentang kamus. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
