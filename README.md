@@ -14,6 +14,10 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
+**V12 mencoba memprediksi satu alamat.** Misalnya, ambil blok font nomor 4.000, lalu 4.001, 4.002 dan seterusnya. Untuk setiap langkah, pilih blok wallpaper mana pun yang jika dijumlahkan dengan blok font tersebut menghasilkan bagian foto yang tepat. Penerima cukup membaca satu aturan untuk font. Ia tetap memerlukan daftar alamat wallpaper, dan setiap alamat itu dihitung dalam ukuran resep.
+
+[Coba V12](#menjalankan-drt-v12) · [Hasil V12](#hasil-v12) · [Laporan lengkap](reports/hasil_v12.md)
+
 **V11-B mencari satu rumus untuk banyak alamat.** Bayangkan ada beberapa cara untuk membuat potongan foto yang sama. Komputer boleh memilih kombinasi yang memudahkan langkah berikutnya. Misalnya, setiap kali berpindah ke blok berikutnya, maju satu nomor di tabel font dan mundur satu nomor di tabel wallpaper. Jika pola itu terus cocok, penerima cukup mengetahui titik awal, langkah dan jumlah pengulangan.
 
 [Coba V11-B](#menjalankan-drt-v11-b) · [Hasil V11-B](#hasil-v11-b) · [Laporan lengkap](reports/hasil_v11b.md)
@@ -188,6 +192,25 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V12
+
+V11-B mencari dua barisan aritmetika sekaligus. V12 membolehkan satu alamat bergerak bebas dan mencatat biayanya. Mode a3 memprediksi alamat font (A) dan b3 memprediksi alamat wallpaper (B), mulai dari tiga blok berurutan. Mode a4 dan b4 hanya menyimpan barisan yang panjangnya minimal empat. Mode plain memakai pasangan alamat biasa. Ketika ada beberapa pilihan, program memilih paket terkecil untuk bentuk blok yang diminta.
+
+| Target | Blok | Asli (byte) | V11-B terbaik (byte) | Mode V12 | V12 terbaik (byte) |
+|---|---|---:|---:|---|---:|
+| Stocks.csv | 2×2 | 67.924 | 70.163 | b4 | 70.112 |
+| GPL-3 | 2×2 | 35.149 | 39.267 | b3 | 37.580 |
+| china.jpg | 2×2 | 196.653 | 219.615 | b3 | 208.236 |
+| Acak OS | 2×2 | 1.048.576 | 1.169.799 | b3 | 1.107.507 |
+| Stocks.csv | 1×4 | 67.924 | 55.837 | plain | 55.837 |
+| GPL-3 | 1×4 | 35.149 | 28.331 | plain | 28.331 |
+| china.jpg | 1×4 | 196.653 | 219.227 | b3 | 208.118 |
+| Acak OS | 1×4 | 1.048.576 | 1.169.811 | b3 | 1.107.485 |
+
+**Pada data acak 1×4, 287.130 dari 349.526 blok (82,15%) masuk ke dalam barisan alamat wallpaper.** Karena dua alamat pertama setiap barisan tetap disimpan, penerima menghitung sendiri 95.832 alamat wallpaper (27,42% dari seluruh blok). Barisan terpanjang hanya empat blok. Dengan 95.649 rumus pendek, biaya mencatat letak dan panjang rumus sangat berpengaruh. Memadatkan catatan tersebut menghemat 70.991 byte pada b3. Paket akhirnya 62.326 byte lebih kecil dari V11-B untuk bentuk yang sama dan masih 58.909 byte lebih besar dari file asli.
+
+Jika diambil ukuran terkecil dari kedua bentuk, V12 memperbaiki hasil foto dan data acak. Pada CSV dan lisensi, hasil terbaik tetap berasal dari pasangan biasa. Semua 100 pemulihan identik byte demi byte pada satu mesin. [Rincian biaya, kontrol dan batas kesimpulan](reports/hasil_v12.md) · [Data V12](reports/v12.csv).
+
 ### Hasil V11-B
 
 Jika sebuah blok bisa dihasilkan oleh banyak pasangan, bisakah kita memilih alamat yang membentuk barisan? V11-B mencari dua alamat awal dan dua langkah tetap untuk setidaknya tiga blok berurutan. Setiap pasangan yang dihasilkan harus tepat. Blok di luar rumus tetap memakai pasangan alamat lokal. Bila satu blok tidak memiliki pasangan, program menolak membuat paket.
@@ -287,11 +310,26 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-V11-B menguji langkah tetap pada dua alamat sekaligus. Tahap berikutnya dapat menguji rumus pada satu alamat, menghitung biaya penuh alamat lainnya dan memakai target baru. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+V12 menguji rumus untuk satu alamat. Percobaan berikutnya dapat menetapkan pengaturan sebelum memilih target baru serta membandingkan biaya lengkap dengan V9 dan V11-B. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+### Menjalankan DRT V12
+
+Gunakan direktori demo baru. Pengirim memerlukan Python, NumPy dan kompiler C++17 bernama `c++`. Penerima cukup memiliki Python, NumPy, modul `drt_v10d.py`, `drt_v11b.py`, `drt_v12.py`, kedua bahan dan paket. Contoh berikut telah diuji dengan Python 3.12.16.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v12.py --demo-dir demo12 > demo12.csv
+python3 drt_v12.py buat demo12/predict_a demo12/a demo12/b demo12/paket --shape 1x4
+python3 drt_v12.py audit demo12/paket demo12/a demo12/b
+python3 drt_v12.py pulihkan demo12/paket demo12/a demo12/b demo12/hasil
+cmp demo12/predict_a demo12/hasil
+```
+
+Audit menunjukkan 4.096 blok dengan alamat A mulai dari 4.000 dan langkah +1. Untuk setiap blok tersebut, alamat B disimpan dengan 14 bit. Contoh ini sengaja dibuat mengikuti rumus. Untuk file sendiri, pilih `--shape 1x4` atau `--shape 2x2`. Opsi `--mode best` aktif secara default. Bila ada blok tanpa pasangan, kode keluar 2 dan program tidak menulis paket.
 
 ### Menjalankan DRT V11-B
 
@@ -411,6 +449,9 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [drt_v12.py](drt_v12.py) · [Pencari C++ bersama](tools/v11b_search.cpp) | Prediksi satu alamat, biaya pasangan, pemulihan dan audit. |
+| [Uji V12](tests/test_drt_v12.py) · [Pengukuran](tools/benchmark_v12.py) | Dua arah prediksi dan empat kontrol sintetis. |
+| [Laporan V12](reports/hasil_v12.md) · [CSV](reports/v12.csv) | Lima pilihan paket untuk setiap konfigurasi. |
 | [drt_v11b.py](drt_v11b.py) · [Pencari C++](tools/v11b_search.cpp) | Pasangan alternatif, rumus, pemulihan dan audit. |
 | [Uji V11-B](tests/test_drt_v11b.py) · [Pengukuran](tools/benchmark_v11b.py) | Pencarian acuan, kontrol dan perbandingan historis. |
 | [Laporan V11-B](reports/hasil_v11b.md) · [CSV](reports/v11b.csv) | Cakupan rumus dan ukuran paket lengkap. |
@@ -433,4 +474,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. V12 mengukur biaya memprediksi satu alamat. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.

@@ -6,6 +6,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include <string>
 
 using U = std::uint32_t;
 using Words = std::vector<U>;
@@ -99,7 +100,52 @@ struct Search {
         emit(static_cast<U>(result.size()/4));
         send(result);
     }
-    void solve(const Words &t) const {
+    // V12. Project every valid pair onto one address. Once that address is
+    // chosen the other is unique because each dictionary is deduplicated.
+    template<bool predict_b>
+    void single(const Words &t) const {
+        auto rank = [](U x) { return predict_b ? x & 16383 : x >> 14; };
+        auto other = [](U x) { return predict_b ? x >> 14 : x & 16383; };
+        auto find = [&](U key, int addr) {
+            for (U x : choices(key)) if (rank(x) == U(addr)) return x;
+            return NONE;
+        };
+        Words seen(predict_b ? b.size() : a.size(), NONE), result;
+        for (U pos = 0; pos + 2 < t.size();) {
+            // Stamp the third-position ranks for O(1) membership tests.
+            for (U z : choices(t[pos+2])) seen[rank(z)] = pos;
+            U best = 2, x0 = 0, x1 = 0;
+            for (U x : choices(t[pos])) {
+                for (U y : choices(t[pos+1])) {
+                    const int step = int(rank(y)) - int(rank(x));
+                    int addr = int(rank(y)) + step;
+                    if (U(addr) >= seen.size() || seen[addr] != pos) continue;
+                    U len = 3;
+                    while (pos+len < t.size()) {
+                        addr += step;
+                        if (U(addr) >= seen.size() || find(t[pos+len], addr) == NONE) break;
+                        ++len;
+                    }
+                    if (len > best) { best = len; x0 = rank(x); x1 = rank(y); }
+                    if (pos+best == t.size()) break;
+                }
+                if (pos+best == t.size()) break;
+            }
+            if (best == 2) { ++pos; continue; }
+            result.insert(result.end(), {pos, best, x0, x1});
+            int addr = int(x0);
+            for (U k = 0; k < best; ++k) {
+                const U pair = find(t[pos+k], addr);
+                if (pair == NONE) throw std::runtime_error("Lost pair");
+                result.push_back(other(pair));
+                addr += int(x1)-int(x0);
+            }
+            pos += best;
+        }
+        emit(static_cast<U>(result.size()));
+        send(result);
+    }
+    void solve(const Words &t, bool one_side) const {
         bool complete = true;
         for (U key : t) {
             const auto &v = choices(key);
@@ -107,14 +153,19 @@ struct Search {
             emit(v.empty() ? NONE : v.front());
             if (v.empty()) complete = false;
         }
-        if (complete) {
+        if (complete && one_side) {
+            single<false>(t);
+            single<true>(t);
+        } else if (complete) {
             runs(t, true);
             runs(t, false);
         }
     }
 };
 
-int main() try {
+int main(int argc, char **argv) try {
+    const bool one_side = argc == 2 && std::string(argv[1]) == "--single";
+    if (argc != 1 && !one_side) throw std::runtime_error("Invalid search mode");
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     U na = read_word(), nb = read_word(), n = read_word();
@@ -133,7 +184,7 @@ int main() try {
         s.add(targets.back());
     }
     s.index();
-    for (const auto &t : targets) s.solve(t);
+    for (const auto &t : targets) s.solve(t, one_side);
     return std::cout ? 0 : 1;
 } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';

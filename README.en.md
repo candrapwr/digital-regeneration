@@ -14,6 +14,10 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
+**V12 tries to predict one address.** For example, take font blocks 4,000, 4,001, 4,002 and so on. At each step, choose any wallpaper block that adds to the font block to give the exact part of the photograph. The receiver needs one rule for the font sequence. It also needs the wallpaper address list, and every one of those addresses counts toward the recipe size.
+
+[Try V12](#run-drt-v12) · [V12 results](#v12-results) · [Full report in Indonesian](reports/hasil_v12.md)
+
 **V11-B looks for one rule that describes many addresses.** Imagine there are several ways to build the same part of a photograph. The computer can choose a combination that makes the next step predictable. For example, move forward one entry in the font table and back one in the wallpaper table for every new block. While that pattern holds, the receiver needs just the starting addresses, steps and count.
 
 [Try V11-B](#run-drt-v11-b) · [V11-B results](#v11-b-results) · [Full report in Indonesian](reports/hasil_v11b.md)
@@ -188,6 +192,25 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V12 results
+
+V11-B looked for two simultaneous arithmetic progressions. V12 lets one address vary freely and includes its full cost. Mode a3 predicts font addresses (A) and b3 predicts wallpaper addresses (B) for runs of at least three blocks. Modes a4 and b4 retain only runs of four or more. Plain stores ordinary address pairs. The program selects the smallest packet for the requested shape.
+
+| Target | Block | Original bytes | Best V11-B bytes | V12 mode | Best V12 bytes |
+|---|---|---:|---:|---|---:|
+| Stocks.csv | 2×2 | 67,924 | 70,163 | b4 | 70,112 |
+| GPL-3 | 2×2 | 35,149 | 39,267 | b3 | 37,580 |
+| china.jpg | 2×2 | 196,653 | 219,615 | b3 | 208,236 |
+| OS random | 2×2 | 1,048,576 | 1,169,799 | b3 | 1,107,507 |
+| Stocks.csv | 1×4 | 67,924 | 55,837 | plain | 55,837 |
+| GPL-3 | 1×4 | 35,149 | 28,331 | plain | 28,331 |
+| china.jpg | 1×4 | 196,653 | 219,227 | b3 | 208,118 |
+| OS random | 1×4 | 1,048,576 | 1,169,811 | b3 | 1,107,485 |
+
+**On random data with 1×4 blocks, wallpaper address runs covered 287,130 out of 349,526 blocks (82.15%).** Each run stores its first two addresses, leaving 95,832 wallpaper addresses (27.42% of all blocks) for the receiver to calculate. The longest run spanned only four blocks. With 95,649 short runs, the cost of recording their locations and lengths mattered. Compressing those records saved 70,991 bytes in b3. The final packet was 62,326 bytes smaller than V11-B for the same shape and still 58,909 bytes larger than the original file.
+
+Taking the smaller size across both shapes, V12 improved on the photograph and random bytes. Ordinary pairs remained the best choice for the CSV and license. All 100 reconstructions matched byte for byte on one machine. [Costs, controls and limitations (Indonesian)](reports/hasil_v12.md) · [V12 data](reports/v12.csv).
+
 ### V11-B results
 
 When many address pairs produce the same block, can we choose a sequence that follows a rule? V11-B searches for two starting addresses and two fixed steps covering at least three consecutive blocks. Each generated pair must be exact. Blocks outside runs still use local address pairs. One block without a valid pair prevents packet creation.
@@ -287,11 +310,26 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-V11-B tested fixed steps on both addresses simultaneously. Future work could test a rule on one address at a time, count the full cost of the other address and use new targets. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+V12 tests one predictable address at a time. A follow-up could fix the settings before choosing new targets and compare the full cost against both V9 and V11-B. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+### Run DRT V12
+
+Use a fresh demo directory. The sender needs Python, NumPy and a C++17 compiler named `c++`. The receiver needs Python, NumPy, the modules `drt_v10d.py`, `drt_v11b.py`, `drt_v12.py`, both ingredients and the packet. This example was tested with Python 3.12.16.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v12.py --demo-dir demo12 > demo12.csv
+python3 drt_v12.py buat demo12/predict_a demo12/a demo12/b demo12/paket --shape 1x4
+python3 drt_v12.py audit demo12/paket demo12/a demo12/b
+python3 drt_v12.py pulihkan demo12/paket demo12/a demo12/b demo12/hasil
+cmp demo12/predict_a demo12/hasil
+```
+
+The audit shows 4,096 blocks with address A starting at 4,000 and increasing by one. Each partner B takes 14 bits. This example deliberately follows the rule. For other files, use `--shape 1x4` or `--shape 2x2`. The default is `--mode best`. One missing pair causes exit code 2 without writing a packet.
 
 ### Run DRT V11-B
 
@@ -411,6 +449,9 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [drt_v12.py](drt_v12.py) · [Shared C++ search](tools/v11b_search.cpp) | One predictable address, partner costs, reconstruction and audit. |
+| [V12 tests](tests/test_drt_v12.py) · [Benchmark](tools/benchmark_v12.py) | Two prediction directions and four synthetic controls. |
+| [V12 report](reports/hasil_v12.md) · [CSV](reports/v12.csv) | Five packet options per configuration. |
 | [drt_v11b.py](drt_v11b.py) · [C++ search](tools/v11b_search.cpp) | Alternative pairs, formulas, recovery and audit. |
 | [V11-B tests](tests/test_drt_v11b.py) · [Benchmark](tools/benchmark_v11b.py) | Reference search, controls and historical comparisons. |
 | [V11-B report](reports/hasil_v11b.md) · [CSV](reports/v11b.csv) | Formula coverage and total packet sizes. |
@@ -433,4 +474,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. V12 measures the cost of predicting only one address. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
