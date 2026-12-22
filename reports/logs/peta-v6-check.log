@@ -1,0 +1,6 @@
+6144 combinations validated.
+792 virtual run tests.
+Tables and all 32-entry boundaries passed.
+14 widths, baseline, mixed transformations, reverse order and corrections OK
+Incorrect dictionary, truncation and trailing garbage tests passed.
+Multiple pages and short tails verified.

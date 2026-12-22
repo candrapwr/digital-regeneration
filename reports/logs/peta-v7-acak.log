@@ -1,0 +1,18 @@
+Menguji tabel dan deret virtual v6…
+Memetakan alamat dan menguji lapisan lanjutan…
+Menguji sumber langsung dan struktur isi file…
+Asli 1.048.576 byte. Kamus 16.777.216 byte.
+Ukuran sudah mencakup header dan seluruh parameter.
+  V6                            1.048.613  v6 blok 4
+  V6 utuh                       1.048.615  v6 blok 4 utuh
+  V6 kanal terpisah             1.048.631  v6 blok 48, kanal 4
+  Alamat 6 bit                  1.056.033  indeks simbol Base64 → BZip2 → DEFLATE
+  Alamat 8 bit                  1.048.609  indeks jendela 6+2 bit
+  Langsung                      1.048.609  byte asli
+12 cabang berhenti karena lapisan berikutnya tidak lebih kecil.
+Metode terpilih menghasilkan 1.048.609 byte (byte asli).
+Lebih hemat atau sama besar jika langsung mengirim file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta7/hasil/acak.p64
+Kamus, ukuran hasil (1.048.576 byte), dan CRC32 cocok.
+Tersimpan di peta7/hasil/acak.pulih

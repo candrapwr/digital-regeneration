@@ -1,0 +1,19 @@
+Menguji tabel dan deret virtual v6…
+Memetakan alamat dan menguji lapisan lanjutan…
+Asli 35.149 byte. Kamus 119.983 byte.
+Ukuran sudah mencakup header dan seluruh parameter.
+  V6                               21.278  v6 blok 4
+  V6 utuh                          15.391  v6 blok 48 utuh → BZip2
+  V6 kanal terpisah                10.062  v6 blok 48, kanal 4 → PPM orde 5
+  Tabel pasangan bertingkat        11.168  teks 7, indeks jendela 6+2 bit → tabel pasangan → LZMA/2
+  Alamat 6 bit                     13.359  indeks simbol Base64 → PPM orde 5
+  Alamat 8 bit                     10.017  indeks jendela 6+2 bit → PPM orde 4
+  Alamat teks                       9.705  teks 7, indeks jendela 6+2 bit → PPM orde 5
+  Alamat teks tanpa contoh          9.705  teks 7, indeks jendela 6+2 bit → PPM orde 5
+46 cabang berhenti karena lapisan berikutnya tidak lebih kecil.
+Metode terpilih menghasilkan 9.705 byte (teks 7, indeks jendela 6+2 bit → PPM orde 5).
+Hemat 25.444 byte (72,39%).
+Pemulihan identik byte demi byte.
+Tersimpan di peta7/mandiri/A/lengkap.p64
+Kamus, ukuran hasil (35.149 byte), dan CRC32 cocok.
+Tersimpan di peta7/mandiri/B/lengkap.hasil

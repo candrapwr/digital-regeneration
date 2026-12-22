@@ -1,0 +1,42 @@
+Uji sintetis. Kamus 98.304 byte, setiap target 6.000 byte.
+Satu blok berisi 8 karakter Base64. Semua ukuran dalam byte.
+Contoh                      Asli      v5      v6    Hemat dari v5
+Salinan langsung             6000      38      38           0
+Urutan terbalik              6000    6035      40        5995
+  Ditemukan #3072 (normal terbalik, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Geser alfabet                6000      41      41           0
+  Ditemukan #17 (normal, rotasi 0 bit, geser alfabet 17). Awal 777, 1000 blok.
+Rotasi 6 bit                 6000    6035      41        5994
+  Ditemukan #192 (normal, rotasi 3 bit, geser alfabet 0). Awal 777, 1000 blok.
+Diagonal                     6000    6035      40        5995
+  Ditemukan #1152 (diagonal 8×8, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Selang-seling                6000    6035      40        5995
+  Ditemukan #1536 (selang-seling dua bagian, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Permutasi                    6000    6035      40        5995
+  Ditemukan #1920 (permutasi 16, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Campuran dua bagian          6000    6035      40        5995
+  Ditemukan #2304 (campuran dua bagian, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Geser aliran 2 bit           6000    6035      40        5995
+  Ditemukan #384 (geser aliran 2 bit, rotasi 0 bit, geser alfabet 0). Awal 777, 1000 blok.
+Gabungan + 50 koreksi        6000    6035     134        5901
+  Ditemukan #6045 (diagonal 16×16 terbalik, rotasi 4 bit, geser alfabet 29). Awal 777, 1000 blok.
+Acak independen              6000    6035    6035           0
+
+Uji tabel kode pendek dengan data yang dibuat terpisah dari kamus.
+Dua ribu kelompok tiga digit, masing-masing mewakili satu blok Base64.
+Asli 6.000 byte. Kamus 98.304 byte. Maksimal 16 kandidat per kunci pencarian.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v5 · 6.019 byte. 0 blok dalam 0 deret.
+  v6 · 2.385 byte. 0 blok dalam 0 deret.
+     Tanpa tabel virtual 6.019 byte.
+     127 entri virtual dipakai 1.981 kali. Biaya entri dan penanda 2.784 bit.
+     Kontrol literal pada tabel sama 2.419 byte.
+     Contoh tabel MDU0 dari alamat 48, variasi #1214 (diagonal 8×8, rotasi 0 bit, geser alfabet 62).
+
+Terpilih 2.385 byte, lebar 4, format P64F.
+Hemat 3.634 byte dibandingkan v5 terbaik.
+Dari jumlah itu, deret virtual menghemat 0 byte dan tabel virtual menambah penghematan 3.634 byte.
+Hemat 3.615 byte dari file asli.
+Pemulihan identik byte demi byte.
+Semua hasil pulih identik byte demi byte.

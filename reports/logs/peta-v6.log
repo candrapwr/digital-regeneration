@@ -1,0 +1,157 @@
+Sampel teks
+Asli 67.924 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per kunci pencarian.
+Mengindeks delapan susunan dasar untuk 6.144 kombinasi…
+Mencari pola transformasi v5…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v5 · 43.218 byte. 285 blok dalam 95 deret.
+  v6 · 37.519 byte. 285 blok dalam 95 deret.
+     Tanpa tabel virtual 43.218 byte.
+     266 entri virtual dipakai 3.423 kali. Biaya entri dan penanda 5.752 bit.
+     Kontrol literal pada tabel sama 37.600 byte.
+     Contoh tabel LDk0 dari alamat 22369597, variasi #5710 (campuran dua bagian terbalik, rotasi 5 bit, geser alfabet 14).
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v5 · 67.531 byte. 0 blok dalam 0 deret.
+  v6 · 67.524 byte. 0 blok dalam 0 deret.
+     Tanpa tabel virtual 67.531 byte.
+     1 entri virtual dipakai 3 kali. Biaya entri dan penanda 35 bit.
+     Kontrol literal pada tabel sama 67.526 byte.
+     Contoh tabel MDAwMDYx dari alamat 352757, variasi #1920 (permutasi 16, rotasi 0 bit, geser alfabet 0).
+
+Terpilih 37.519 byte, lebar 4, format P64F.
+Hemat 5.699 byte dibandingkan v5 terbaik.
+Dari jumlah itu, deret virtual menghemat 0 byte dan tabel virtual menambah penghematan 5.699 byte.
+Hemat 30.405 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta6/teks.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.peta4
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/teks.peta5
+Sampel lisensi
+Asli 35.149 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per kunci pencarian.
+Mengindeks delapan susunan dasar untuk 6.144 kombinasi…
+Mencari pola transformasi v5…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v5 · 22.431 byte. 419 blok dalam 111 deret.
+  v6 · 21.397 byte. 628 blok dalam 182 deret.
+     Tanpa tabel virtual 22.407 byte.
+     217 entri virtual dipakai 1.012 kali. Biaya entri dan penanda 4.802 bit.
+     Kontrol literal pada tabel sama 21.450 byte.
+     Contoh tabel cm0g dari alamat 22369595, variasi #3215 (normal terbalik, rotasi 2 bit, geser alfabet 15).
+     25 deret virtual mencakup 104 blok.
+     Contoh di karakter 22.888 target. Ambil 32 karakter dari alamat 2258201, variasi #384 (geser aliran 2 bit, rotasi 0 bit, geser alfabet 0).
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v5 · 32.009 byte. 116 blok dalam 41 deret.
+  v6 · 31.992 byte. 100 blok dalam 36 deret.
+     Tanpa tabel virtual 32.005 byte.
+     1 entri virtual dipakai 17 kali. Biaya entri dan penanda 50 bit.
+     Kontrol literal pada tabel sama 31.993 byte.
+     Contoh tabel ICAgICAg dari alamat 170088, variasi #1259 (diagonal 8×8, rotasi 1 bit, geser alfabet 43).
+
+Terpilih 21.397 byte, lebar 4, format P64F.
+Hemat 1.034 byte dibandingkan v5 terbaik.
+Dari jumlah itu, deret virtual menghemat 24 byte dan tabel virtual menambah penghematan 1.010 byte.
+Hemat 13.752 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta6/lisensi.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.peta4
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/lisensi.peta5
+Sampel foto
+Asli 196.653 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per kunci pencarian.
+Mengindeks delapan susunan dasar untuk 6.144 kombinasi…
+Mencari pola transformasi v5…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v5 · 196.318 byte. 133 blok dalam 24 deret.
+  v6 · 196.278 byte. 199 blok dalam 44 deret.
+     Tanpa tabel virtual 196.278 byte.
+     24 deret virtual mencakup 105 blok.
+     Contoh di karakter 932 target. Ambil 76 karakter dari alamat 3685236, variasi #384 (geser aliran 2 bit, rotasi 0 bit, geser alfabet 0).
+     Jenis koreksi blok utuh.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v5 · 196.355 byte. 19 blok dalam 6 deret.
+  v6 · 196.329 byte. 25 blok dalam 7 deret.
+     Tanpa tabel virtual 196.354 byte.
+     4 entri virtual dipakai 19 kali. Biaya entri dan penanda 125 bit.
+     Kontrol literal pada tabel sama 196.338 byte.
+     Contoh tabel CAgICAgI dari alamat 18225, variasi #491 (geser aliran 2 bit, rotasi 1 bit, geser alfabet 43).
+     3 deret virtual mencakup 14 blok.
+     Contoh di karakter 160 target. Ambil 64 karakter dari alamat 13958745, variasi #512 (geser aliran 2 bit, rotasi 2 bit, geser alfabet 0).
+
+Terpilih 196.278 byte, lebar 4, format P64F.
+Hemat 40 byte dibandingkan v5 terbaik.
+Dari jumlah itu, deret virtual menghemat 40 byte dan tabel virtual menambah penghematan 0 byte.
+Hemat 375 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta6/foto.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.peta4
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/foto.peta5
+Sampel acak
+Asli 1.048.576 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per kunci pencarian.
+Mengindeks delapan susunan dasar untuk 6.144 kombinasi…
+Mencari pola transformasi v5…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v5 · 1.048.613 byte. 0 blok dalam 0 deret.
+  v6 · 1.048.613 byte. 0 blok dalam 0 deret.
+     Tanpa tabel virtual 1.048.613 byte.
+     Tidak ada rujukan virtual yang lebih hemat.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v5 · 1.048.613 byte. 0 blok dalam 0 deret.
+  v6 · 1.048.613 byte. 0 blok dalam 0 deret.
+     Tanpa tabel virtual 1.048.613 byte.
+     Tidak ada rujukan virtual yang lebih hemat.
+
+Terpilih 1.048.613 byte, lebar 4, format P64C.
+Hemat 0 byte dibandingkan v5 terbaik.
+Dari jumlah itu, deret virtual menghemat 0 byte dan tabel virtual menambah penghematan 0 byte.
+Kirim file asli jika tujuannya meminimalkan ukuran.
+Pemulihan identik byte demi byte.
+Tersimpan di peta6/acak.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.peta4
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta6/acak.peta5
+Semua file identik

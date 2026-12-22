@@ -1,0 +1,6 @@
+Kamus demonstrasi 12.288 byte. Data buatan, ukuran mencakup header.
+  Potongan kamus      4.096 →     35 byte. potongan kamus.
+  Pola terpotong      4.096 →     55 byte. ulangi pola.
+  Teks berpola        3.429 →    340 byte. indeks jendela 6+2 bit → PPM orde 8.
+  Acak independen     4.096 →  4.129 byte. indeks jendela 6+2 bit.
+Semua pulih identik. Kirim file asli saat resep lebih besar.

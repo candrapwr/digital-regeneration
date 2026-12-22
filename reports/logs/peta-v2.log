@@ -1,0 +1,112 @@
+Sampel teks
+Asli 67.924 byte. Kamus 16.777.216 byte.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 43.232 byte · 95 deret, 285 blok dalam deret
+     18.869 kode pendek, 0 alamat langsung, 3.487 blok lewat indeks simbol.
+  Maks.  16 kandidat · 43.218 byte · 95 deret, 285 blok dalam deret
+     18.869 kode pendek, 0 alamat langsung, 3.487 blok lewat indeks simbol.
+     Alamat alternatif dipakai pada 22 entri tabel dan 0 blok dalam deret.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 67.531 byte · 0 deret, 0 blok dalam deret
+     118 kode pendek, 6 alamat langsung, 11.196 blok lewat indeks simbol.
+  Maks.  16 kandidat · 67.531 byte · 0 deret, 0 blok dalam deret
+     118 kode pendek, 6 alamat langsung, 11.196 blok lewat indeks simbol.
+
+Terpilih 43.218 byte, lebar 4, batas 16 kandidat.
+Selisih dengan pilihan pertama terbaik 14 byte.
+Hemat 24.706 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta2/teks.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/teks.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/teks.lama
+Sampel lisensi
+Asli 35.149 byte. Kamus 16.777.216 byte.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 22.677 byte · 48 deret, 150 blok dalam deret
+     9.117 kode pendek, 0 alamat langsung, 2.449 blok lewat indeks simbol.
+  Maks.  16 kandidat · 22.454 byte · 112 deret, 391 blok dalam deret
+     8.957 kode pendek, 0 alamat langsung, 2.368 blok lewat indeks simbol.
+     Alamat alternatif dipakai pada 13 entri tabel dan 184 blok dalam deret.
+     Contoh mulai karakter 41472 pada Base64 target, lebar 4.
+     Pilihan pertama [3096900, 3096904, 776376, 3097012, 775884, 3097020]
+     Pilihan baru    [3097000, 3097004, 3097008, 3097012, 3097016, 3097020]
+     Posisi = 3097000 + (4) × j, untuk j = 0 sampai 9.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 32.119 byte · 28 deret, 68 blok dalam deret
+     723 kode pendek, 255 alamat langsung, 4.812 blok lewat indeks simbol.
+  Maks.  16 kandidat · 32.093 byte · 36 deret, 90 blok dalam deret
+     715 kode pendek, 241 alamat langsung, 4.812 blok lewat indeks simbol.
+     Alamat alternatif dipakai pada 2 entri tabel dan 15 blok dalam deret.
+     Contoh mulai karakter 41472 pada Base64 target, lebar 8.
+     Pilihan pertama [3096900, 3097008, 3097016, 3097024, 2259208]
+     Pilihan baru    [3097000, 3097008, 3097016, 3097024, 3097032]
+     Posisi = 3097000 + (8) × j, untuk j = 0 sampai 4.
+
+Terpilih 22.454 byte, lebar 4, batas 16 kandidat.
+Selisih dengan pilihan pertama terbaik 223 byte.
+Hemat 12.695 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta2/lisensi.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/lisensi.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/lisensi.lama
+Sampel foto
+Asli 196.653 byte. Kamus 16.777.216 byte.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 196.340 byte · 11 deret, 91 blok dalam deret
+     118 kode pendek, 0 alamat langsung, 65.342 blok lewat indeks simbol.
+  Maks.  16 kandidat · 196.319 byte · 23 deret, 120 blok dalam deret
+     119 kode pendek, 0 alamat langsung, 65.312 blok lewat indeks simbol.
+     Alamat alternatif dipakai pada 3 entri tabel dan 21 blok dalam deret.
+     Contoh mulai karakter 3492 pada Base64 target, lebar 4.
+     Pilihan pertama [5610642, 5610646, 5610650, 325865]
+     Pilihan baru    [5610642, 5610646, 5610650, 5610654]
+     Posisi = 5610642 + (4) × j, untuk j = 0 sampai 3.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 196.394 byte · 2 deret, 4 blok dalam deret
+     44 kode pendek, 39 alamat langsung, 32.688 blok lewat indeks simbol.
+  Maks.  16 kandidat · 196.394 byte · 2 deret, 4 blok dalam deret
+     44 kode pendek, 39 alamat langsung, 32.688 blok lewat indeks simbol.
+
+Terpilih 196.319 byte, lebar 4, batas 16 kandidat.
+Selisih dengan pilihan pertama terbaik 21 byte.
+Hemat 334 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta2/foto.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/foto.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/foto.lama
+Sampel acak
+Asli 1.048.576 byte. Kamus 16.777.216 byte.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 1.048.613 byte · 0 deret, 0 blok dalam deret
+     0 kode pendek, 0 alamat langsung, 349.525 blok lewat indeks simbol.
+  Maks.  16 kandidat · 1.048.613 byte · 0 deret, 0 blok dalam deret
+     0 kode pendek, 0 alamat langsung, 349.525 blok lewat indeks simbol.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  Maks.   1 kandidat · 1.048.613 byte · 0 deret, 0 blok dalam deret
+     0 kode pendek, 1 alamat langsung, 174.761 blok lewat indeks simbol.
+  Maks.  16 kandidat · 1.048.613 byte · 0 deret, 0 blok dalam deret
+     0 kode pendek, 1 alamat langsung, 174.761 blok lewat indeks simbol.
+
+Terpilih 1.048.613 byte, lebar 8, batas 16 kandidat.
+Selisih dengan pilihan pertama terbaik 0 byte.
+Kirim file asli jika tujuannya meminimalkan ukuran.
+Pemulihan identik byte demi byte.
+Tersimpan di peta2/acak.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/acak.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta2/acak.lama

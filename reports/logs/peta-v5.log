@@ -1,0 +1,134 @@
+Sampel foto
+Asli 196.653 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+Mencari pola perubahan karakter di kamus…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 196.319 byte. 128 blok dalam 24 deret.
+     2 deret terkoreksi, 10 dari 35 blok diperbaiki.
+  v5 dengan transformasi · 196.318 byte. 133 blok dalam 24 deret.
+     3 deret terkoreksi, 12 dari 54 blok diperbaiki.
+     1 transformasi pada 19 blok. Pola mandiri 0.
+     Contoh di karakter 932 pada Base64 target, lebar 4.
+     P(j) = 14439 + (4) × j untuk j dari 0 sampai 18.
+     Nilai = (26 × x + 0 × i + 0) mod 64.
+     Jenis koreksi blok utuh.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 196.394 byte. 4 blok dalam 2 deret.
+  v5 dengan transformasi · 196.355 byte. 19 blok dalam 6 deret.
+     2 deret terkoreksi, 2 dari 6 blok diperbaiki.
+     4 transformasi pada 15 blok. Pola mandiri 0.
+     Contoh di karakter 5344 pada Base64 target, lebar 8.
+     P(j) = 190407 + (0) × j untuk j dari 0 sampai 6.
+     Nilai = (2 × x + 0 × i + 22) mod 64.
+
+Terpilih 196.318 byte, lebar 4, format P64E.
+Hemat 1 byte dibandingkan v4 terbaik.
+Hemat 335 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta5/foto.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/foto.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/foto.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/foto.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/foto.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/foto.peta4
+Sampel lisensi
+Asli 35.149 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+Mencari pola perubahan karakter di kamus…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 22.431 byte. 419 blok dalam 111 deret.
+     6 deret terkoreksi, 6 dari 51 blok diperbaiki.
+  v5 dengan transformasi · 22.431 byte. 419 blok dalam 111 deret.
+     6 deret terkoreksi, 6 dari 51 blok diperbaiki.
+     Tidak ada transformasi yang lebih hemat.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 32.065 byte. 100 blok dalam 36 deret.
+     5 deret terkoreksi, 5 dari 23 blok diperbaiki.
+  v5 dengan transformasi · 32.009 byte. 116 blok dalam 41 deret.
+     5 deret terkoreksi, 5 dari 23 blok diperbaiki.
+     5 transformasi pada 16 blok. Pola mandiri 0.
+     Contoh di karakter 384 pada Base64 target, lebar 8.
+     P(j) = 190406 + (0) × j untuk j dari 0 sampai 3.
+     Nilai = (2 × x + 0 × i + 22) mod 64.
+
+Terpilih 22.431 byte, lebar 4, format P64D.
+Hemat 0 byte dibandingkan v4 terbaik.
+Hemat 12.718 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta5/lisensi.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/lisensi.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/lisensi.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/lisensi.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/lisensi.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/lisensi.peta4
+Sampel teks
+Asli 67.924 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+Mencari pola perubahan karakter di kamus…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 43.218 byte. 285 blok dalam 95 deret.
+  v5 dengan transformasi · 43.218 byte. 285 blok dalam 95 deret.
+     Tidak ada transformasi yang lebih hemat.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 67.531 byte. 0 blok dalam 0 deret.
+  v5 dengan transformasi · 67.531 byte. 0 blok dalam 0 deret.
+     Tidak ada transformasi yang lebih hemat.
+
+Terpilih 43.218 byte, lebar 4, format P64C.
+Hemat 0 byte dibandingkan v4 terbaik.
+Hemat 24.706 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta5/teks.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/teks.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/teks.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/teks.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/teks.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/teks.peta4
+Sampel acak
+Asli 1.048.576 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+Mencari pola perubahan karakter di kamus…
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 1.048.613 byte. 0 blok dalam 0 deret.
+  v5 dengan transformasi · 1.048.613 byte. 0 blok dalam 0 deret.
+     Tidak ada transformasi yang lebih hemat.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v4 tanpa transformasi · 1.048.613 byte. 0 blok dalam 0 deret.
+  v5 dengan transformasi · 1.048.613 byte. 0 blok dalam 0 deret.
+     Tidak ada transformasi yang lebih hemat.
+
+Terpilih 1.048.613 byte, lebar 8, format P64C.
+Hemat 0 byte dibandingkan v4 terbaik.
+Kirim file asli jika tujuannya meminimalkan ukuran.
+Pemulihan identik byte demi byte.
+Tersimpan di peta5/acak.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/acak.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/acak.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/acak.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/acak.akhir
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta5/acak.peta4
+Semua file identik

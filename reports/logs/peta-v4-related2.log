@@ -1,0 +1,27 @@
+Asli 35.149 byte. Kamus 34.523 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 11.324 byte. 8.148 blok dalam 1.621 deret.
+     Contoh tepat mulai karakter 33524. Rumus 34108 + (8) × (j // 2) + (-1556) × (j mod 2) untuk j dari 0 sampai 7.
+  v4 dengan koreksi · 11.240 byte. 8.290 blok dalam 1.610 deret.
+     51 deret terkoreksi, 57 dari 379 blok diperbaiki.
+     Jumlah deret per jenis koreksi · karakter 14, blok utuh 2, alamat pengganti 18, bit 17
+     Contoh mulai karakter 2620 pada Base64 target, lebar 4.
+     Rumus 1756 + (4) × j. Indeks j dari 0 sampai 34.
+     3 blok perlu koreksi karakter. Indeks awal yang berbeda [6, 12, 29].
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 7.092 byte. 4.510 blok dalam 152 deret.
+     Contoh tepat mulai karakter 5016. Rumus 4040 + (8) × j untuk j dari 0 sampai 590.
+  v4 dengan koreksi · 7.061 byte. 4.523 blok dalam 151 deret.
+     5 deret terkoreksi, 7 dari 33 blok diperbaiki.
+     Jumlah deret per jenis koreksi · karakter 3, bit 2
+     Contoh mulai karakter 2624 pada Base64 target, lebar 8.
+     Rumus 1760 + (8) × j. Indeks j dari 0 sampai 16.
+     3 blok perlu koreksi karakter. Indeks awal yang berbeda [2, 5, 14].
+
+Terpilih 7.061 byte, lebar 8, format P64D.
+Hemat 31 byte dibandingkan v3 terbaik.
+Hemat 28.088 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta4/AGPL-3.0.p64

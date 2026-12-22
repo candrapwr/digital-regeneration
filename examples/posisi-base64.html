@@ -1,0 +1,71 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posisi Base64</title><style>:root{--font-size-base:16px;--foreground:#12263d;--viz-series-1:#27a18e;--viz-series-2:#f5a03b}body{font:17px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:1rem}.viz-row{display:flex;gap:1em;flex-wrap:wrap;align-items:center}input{width:100%}output{font-weight:bold}</style>
+<div id="posisi-b64">
+  <style>
+    #posisi-b64 {display:grid; gap:calc(var(--font-size-base)*.65)}
+    #posisi-b64 .stripe {display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:calc(var(--font-size-base)*.25)}
+    #posisi-b64 .pair {display:grid; gap:calc(var(--font-size-base)*.25); text-align:center}
+    #posisi-b64 .symbol {color:var(--foreground); padding-block:calc(var(--font-size-base)*.72); font-family:ui-monospace,monospace; font-weight:500; border-radius:calc(var(--font-size-base)*.3)}
+    #posisi-b64 .symbol[data-letter="A"] {background:color-mix(in srgb,var(--viz-series-1) 21%,transparent)}
+    #posisi-b64 .symbol[data-letter="B"] {background:color-mix(in srgb,var(--viz-series-2) 21%,transparent)}
+    #posisi-b64 .spread {justify-content:space-between}
+    #posisi-b64 .hex {font-family:ui-monospace,monospace; white-space:nowrap}
+  </style>
+  <div class="viz-row spread">
+    <h3>Posisi karakter Base64</h3>
+    <span class="text-small text-muted">4 huruf A · 4 huruf B</span>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="viz-row spread" aria-live="polite">
+    <span id="b64pos"></span>
+    <span class="hex" id="b64hex"></span>
+  </div>
+  <label class="form-label" for="b64id">
+    <span class="viz-row spread">
+      <span>Nomor susunan <output class="tabular-nums" id="b64num" for="b64id"></output></span>
+      <span class="text-muted text-small">0 sampai 69</span>
+    </span>
+    <input class="form-range" id="b64id" type="range" min="0" max="69" step="1" value="20">
+  </label>
+  <script>
+    (function () {
+      const root = document.getElementById("posisi-b64");
+      const pick = selector => root.querySelector(selector);
+      const words = [];
+      function add(prefix, a, b) {
+        if (a) add(prefix+"A",a-1,b);
+        if (b) add(prefix+"B",a,b-1);
+        if (!(a+b)) words.push(prefix);
+      }
+      add("",4,4);
+      const slots = Array.from({length:8}, (_, i) => {
+        const pair = document.createElement("div");
+        pair.className = "pair";
+        const order = document.createElement("span");
+        order.className = "text-muted text-small tabular-nums";
+        order.textContent = i+1;
+        const slot = document.createElement("span");
+        slot.className = "symbol";
+        pair.append(order,slot);
+        pick(".stripe").append(pair);
+        return slot;
+      });
+      const slider = pick("#b64id");
+      function paint() {
+        const n = Number(slider.value);
+        const text = words[n];
+        const positions = [];
+        slots.forEach((node,i) => {
+          node.textContent = node.dataset.letter = text[i];
+          if (text[i] === "A") positions.push(i+1);
+        });
+        const hex = Array.from(atob(text), x => x.charCodeAt(0).toString(16).padStart(2,"0").toUpperCase()).join(" ");
+        pick("#b64pos").textContent = "Posisi A · "+positions.join(", ");
+        pick("#b64hex").textContent = "Hex · "+hex;
+        pick("#b64num").textContent = n+" · "+n.toString(2).padStart(7,"0");
+        slider.setAttribute("aria-valuetext",n+" dari 0 sampai 69, "+text);
+      }
+      slider.addEventListener("input",paint);
+      paint();
+    })();
+  </script></div></html>

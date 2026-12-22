@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.env
+*.idx
+*.bin
+*.mic
+*.rkd
+*.r64
+*.p64
+!examples/*.r64
+!examples/*.p64
+/hasil.*
+/output/
+/arsip-lokal/

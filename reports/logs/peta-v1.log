@@ -1,0 +1,88 @@
+teks
+File asli 67.924 byte. Kamus 16.777.216 byte.
+Base64 tanpa padding · target 90.566 dan kamus 22.369.622 karakter.
+
+Blok 4 karakter · 19.187 dari 22.641 cocok (84.7445%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+95 deret alamat mencakup 285 blok.
+Contoh T[4:8] = D[318548:318552] = 'YXRh'.
+Deret mulai T[536]. Posisi D = 689344 + (0) × j untuk j dari 0 sampai 2.
+Resep 75.134 byte termasuk header. Hasil identik byte demi byte.
+
+Blok 8 karakter · 124 dari 11.320 cocok (1.0954%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+0 deret alamat mencakup 0 blok.
+Contoh T[536:544] = D[6973217:6973225] = 'LCwsLCws'.
+Resep 69.032 byte termasuk header. Hasil identik byte demi byte.
+
+Ukuran minimum yang diuji 69.032 byte.
+File asli lebih kecil atau sama besar.
+Tersimpan di ../uji_dua64/teks.p64
+Ukuran, kamus, dan CRC32 cocok.
+Tersimpan di ../uji_dua64/teks.hasil
+lisensi
+File asli 35.149 byte. Kamus 16.777.216 byte.
+Base64 tanpa padding · target 46.866 dan kamus 22.369.622 karakter.
+
+Blok 4 karakter · 9.914 dari 11.716 cocok (84.6193%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+42 deret alamat mencakup 158 blok.
+Contoh T[0:4] = D[175038:175042] = 'ICAg'.
+Deret mulai T[384]. Posisi D = 175038 + (0) × j untuk j dari 0 sampai 8.
+Resep 38.819 byte termasuk header. Hasil identik byte demi byte.
+
+Blok 8 karakter · 1.046 dari 5.858 cocok (17.8559%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+9 deret alamat mencakup 30 blok.
+Contoh T[32:40] = D[776308:776316] = 'R0VORVJB'.
+Deret mulai T[44752]. Posisi D = 2258708 + (8) × j untuk j dari 0 sampai 4.
+Resep 32.986 byte termasuk header. Hasil identik byte demi byte.
+
+Ukuran minimum yang diuji 32.986 byte.
+Tersimpan di ../uji_dua64/lisensi.p64
+Ukuran, kamus, dan CRC32 cocok.
+Tersimpan di ../uji_dua64/lisensi.hasil
+foto
+File asli 196.653 byte. Kamus 16.777.216 byte.
+Base64 tanpa padding · target 262.204 dan kamus 22.369.622 karakter.
+
+Blok 4 karakter · 13.632 dari 65.551 cocok (20.7960%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+21 deret alamat mencakup 128 blok.
+Contoh T[0:4] = D[549874:549878] = '/9j/'.
+Deret mulai T[648]. Posisi D = 3 + (0) × j untuk j dari 0 sampai 15.
+Resep 207.969 byte termasuk header. Hasil identik byte demi byte.
+
+Blok 8 karakter · 87 dari 32.775 cocok (0.2654%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+6 deret alamat mencakup 31 blok.
+Contoh T[128:136] = D[504:512] = 'AAAAAAAA'.
+Deret mulai T[648]. Posisi D = 504 + (0) × j untuk j dari 0 sampai 7.
+Resep 200.472 byte termasuk header. Hasil identik byte demi byte.
+
+Ukuran minimum yang diuji 200.472 byte.
+File asli lebih kecil atau sama besar.
+Tersimpan di ../uji_dua64/foto.p64
+Ukuran, kamus, dan CRC32 cocok.
+Tersimpan di ../uji_dua64/foto.hasil
+acak
+File asli 1.048.576 byte. Kamus 16.777.216 byte.
+Base64 tanpa padding · target 1.398.102 dan kamus 22.369.622 karakter.
+
+Blok 4 karakter · 73.280 dari 349.525 cocok (20.9656%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+0 deret alamat mencakup 0 blok.
+Contoh T[12:16] = D[3773683:3773687] = 'ZRkh'.
+Resep 1.110.621 byte termasuk header. Hasil identik byte demi byte.
+
+Blok 8 karakter · 1 dari 174.762 cocok (0.0006%).
+Kamus memuat 64 simbol. Alamat tetap memakai 25 bit.
+0 deret alamat mencakup 0 blok.
+Contoh T[403816:403824] = D[4136091:4136099] = 'd/u6ZXUD'.
+Resep 1.070.452 byte termasuk header. Hasil identik byte demi byte.
+
+Ukuran minimum yang diuji 1.070.452 byte.
+File asli lebih kecil atau sama besar.
+Tersimpan di ../uji_dua64/acak.p64
+Ukuran, kamus, dan CRC32 cocok.
+Tersimpan di ../uji_dua64/acak.hasil

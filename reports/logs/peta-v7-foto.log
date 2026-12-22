@@ -1,0 +1,19 @@
+Menguji tabel dan deret virtual v6…
+Memetakan alamat dan menguji lapisan lanjutan…
+Menguji sumber langsung dan struktur isi file…
+Asli 196.653 byte. Kamus 16.777.216 byte.
+Ukuran sudah mencakup header dan seluruh parameter.
+  V6                              196.278  v6 blok 4
+  V6 utuh                         196.090  v6 blok 48 utuh → DEFLATE
+  V6 kanal terpisah               195.692  v6 blok 48, kanal 4 → DEFLATE
+  Alamat 6 bit                    197.421  indeks simbol Base64 → BZip2
+  Alamat 8 bit                    195.673  indeks jendela 6+2 bit → DEFLATE
+  Langsung                        195.672  byte asli → DEFLATE
+  JPEG                            170.048  simbol JPEG model 3
+24 cabang berhenti karena lapisan berikutnya tidak lebih kecil.
+Metode terpilih menghasilkan 170.048 byte (simbol JPEG model 3).
+Hemat 26.605 byte (13,53%).
+Pemulihan identik byte demi byte.
+Tersimpan di peta7/hasil/foto.p64
+Kamus, ukuran hasil (196.653 byte), dan CRC32 cocok.
+Tersimpan di peta7/hasil/foto.pulih

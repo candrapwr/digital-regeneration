@@ -1,0 +1,18 @@
+real CSV 67924 → 24095 LZMA utuh 0.88 
+real Python 26254 → 8598 bzip2 utuh 0.51 
+real JSON 117105 → 5761 bzip2 utuh 0.83 
+real DOCX 38116 → 34691 Tata ulang ZIP 0.93 
+real PDF 900836 → 795039 LZMA utuh 3.54 
+real ZIP 2956398 → 1367941 Tata ulang ZIP 15.37 
+real PNG 22279 → 22067 Blok + zlib lokal 0.48 
+real JPG 142987 → 135629 Blok + zlib lokal 0.82 
+real JPG 196653 → 195620 Blok + zlib lokal 0.85 
+real MP4 194607 → 62467 LZMA utuh 1.1 
+real WAV 17720 → 2711 LZMA utuh 0.46 
+real TTF 756072 → 300455 Blok adaptif 3.71 
+book CSV 9 baris 67924 → 487 Awal dan akhir sama 0.64 67.952 → 663 byte (bzip2)
+book Kode v2 dari v1 26254 → 6715 Awal dan akhir sama 0.78 26.282 → 12.759 byte (LZMA)
+book JPG berbeda 196653 → 192859 Salin rentang kamus 2.43 196.681 → 193.613 byte (zlib dengan kamus)
+control Diagonal 1048576 → 19 v2 · Geometri Base64 1.21 
+control Koreksi 1% 1048576 → 25123 Koreksi terpisah 4.39 
+control Acak 1048576 → 1048587 v2 · Literal 2.65 

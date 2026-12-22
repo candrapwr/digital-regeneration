@@ -1,0 +1,889 @@
+[
+  {
+    "group": "real",
+    "label": "CSV",
+    "name": "Stocks.csv",
+    "len": 67924,
+    "v2": 27134,
+    "book": 0,
+    "v3": 24095,
+    "algo": "LZMA",
+    "tries": [
+      [
+        "v2 · zlib",
+        27134,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        24317,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        24095,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        24103,
+        "67.943 → 24.103 byte (LZMA) · 2 × literal"
+      ],
+      [
+        "Blok + zlib lokal",
+        27372,
+        "27.372 byte · 2 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh LZMA."
+    ],
+    "time": 0.88,
+    "winner": "LZMA utuh",
+    "std": 24095,
+    "block": 24103
+  },
+  {
+    "group": "real",
+    "label": "Python",
+    "name": "resep64_v2.py",
+    "len": 26254,
+    "v2": 9040,
+    "book": 0,
+    "v3": 8598,
+    "algo": "bzip2",
+    "tries": [
+      [
+        "v2 · zlib",
+        9040,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        8598,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        8711,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        8752,
+        "26.186 → 8.752 byte (bzip2) · 95 × literal, 14 × blok sebelumnya, 4 × nilai tetap, 2 × kamus bawaan"
+      ],
+      [
+        "Blok + zlib lokal",
+        9104,
+        "9.104 byte · 1 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh bzip2."
+    ],
+    "time": 0.51,
+    "winner": "bzip2 utuh",
+    "std": 8598,
+    "block": 8752
+  },
+  {
+    "group": "real",
+    "label": "JSON",
+    "name": "issue.json",
+    "len": 117105,
+    "v2": 7002,
+    "book": 0,
+    "v3": 5761,
+    "algo": "bzip2",
+    "tries": [
+      [
+        "v2 · zlib",
+        7002,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        5761,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        6515,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        13703,
+        "52.797 → 13.703 byte (LZMA) · 1.624 × literal, 3.623 × blok sebelumnya, 316 × nilai tetap, 1 × kamus bawaan"
+      ],
+      [
+        "Blok + zlib lokal",
+        7704,
+        "7.704 byte · 2 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh bzip2."
+    ],
+    "time": 0.83,
+    "winner": "bzip2 utuh",
+    "std": 5761,
+    "block": 7704
+  },
+  {
+    "group": "real",
+    "label": "DOCX",
+    "name": "default.docx",
+    "len": 38116,
+    "v2": 35390,
+    "book": 0,
+    "v3": 34691,
+    "algo": "Blok ZIP",
+    "tries": [
+      [
+        "v2 · zlib",
+        35390,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        36565,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        34779,
+        ""
+      ],
+      [
+        "Tata ulang ZIP",
+        34691,
+        "38.131 → 34.691 byte (LZMA) · 17 entri"
+      ],
+      [
+        "Blok adaptif",
+        34823,
+        "38.120 → 34.823 byte (LZMA) · 17 × literal, 4 × blok sebelumnya"
+      ],
+      [
+        "Blok + zlib lokal",
+        35398,
+        "35.398 byte · 1 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Tata ulang 17 entri ZIP tanpa mengekstraknya.",
+      "Pengemasan ulang LZMA."
+    ],
+    "time": 0.93,
+    "winner": "Tata ulang ZIP",
+    "std": 34779,
+    "block": 34691
+  },
+  {
+    "group": "real",
+    "label": "PDF",
+    "name": "lm-info.pdf",
+    "len": 900836,
+    "v2": 800560,
+    "book": 0,
+    "v3": 795039,
+    "algo": "LZMA",
+    "tries": [
+      [
+        "v2 · zlib",
+        800560,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        804037,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        795039,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        800263,
+        "880.679 → 800.263 byte (LZMA) · 2.631 × literal, 1.336 × blok sebelumnya, 214 × motif berulang"
+      ],
+      [
+        "Blok + zlib lokal",
+        802369,
+        "802.369 byte · 29 × literal, 2 × blok sebelumnya, 22 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh LZMA."
+    ],
+    "time": 3.54,
+    "winner": "LZMA utuh",
+    "std": 795039,
+    "block": 800263
+  },
+  {
+    "group": "real",
+    "label": "ZIP",
+    "name": "images_colibre.zip",
+    "len": 2956398,
+    "v2": 1621338,
+    "book": 0,
+    "v3": 1367941,
+    "algo": "Blok ZIP",
+    "tries": [
+      [
+        "v2 · zlib",
+        1621338,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        1497952,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        1393392,
+        ""
+      ],
+      [
+        "Tata ulang ZIP",
+        1367941,
+        "2.956.416 → 1.367.941 byte (LZMA) · 4.541 entri"
+      ],
+      [
+        "Blok adaptif",
+        1474849,
+        "2.519.931 → 1.474.849 byte (LZMA) · 37.251 × literal, 25.012 × blok sebelumnya, 69 × nilai tetap, 46 × motif berulang, 4 × rumus Base64, 438 × kamus bawaan, 2 × deret bilangan"
+      ],
+      [
+        "Blok + zlib lokal",
+        1656822,
+        "1.656.822 byte · 46 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Tata ulang 4.541 entri ZIP tanpa mengekstraknya.",
+      "Pengemasan ulang LZMA."
+    ],
+    "time": 15.37,
+    "winner": "Tata ulang ZIP",
+    "std": 1393392,
+    "block": 1367941
+  },
+  {
+    "group": "real",
+    "label": "PNG",
+    "name": "logo2.png",
+    "len": 22279,
+    "v2": 22069,
+    "book": 0,
+    "v3": 22067,
+    "algo": "Blok",
+    "tries": [
+      [
+        "v2 · zlib",
+        22069,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        22479,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        22271,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        22109,
+        "22.199 → 22.109 byte (zlib) · 20 × literal, 5 × motif berulang, 1 × kamus bawaan"
+      ],
+      [
+        "Blok + zlib lokal",
+        22067,
+        "22.067 byte · 3 × literal, 2 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Instruksi 3 × literal, 2 × zlib per blok.",
+      "Pengemasan ulang tidak diperlukan."
+    ],
+    "time": 0.48,
+    "winner": "Blok + zlib lokal",
+    "std": 22069,
+    "block": 22067
+  },
+  {
+    "group": "real",
+    "label": "JPG",
+    "name": "flower.jpg",
+    "len": 142987,
+    "v2": 135779,
+    "book": 0,
+    "v3": 135629,
+    "algo": "Blok",
+    "tries": [
+      [
+        "v2 · zlib",
+        135779,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        136876,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        135787,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        135956,
+        "138.913 → 135.956 byte (zlib) · 79 × literal, 10 × blok sebelumnya, 8 × nilai tetap, 2 × rumus Base64, 5 × deret bilangan"
+      ],
+      [
+        "Blok + zlib lokal",
+        135629,
+        "135.629 byte · 10 × literal, 5 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Instruksi 10 × literal, 5 × zlib per blok.",
+      "Pengemasan ulang tidak diperlukan."
+    ],
+    "time": 0.82,
+    "winner": "Blok + zlib lokal",
+    "std": 135779,
+    "block": 135629
+  },
+  {
+    "group": "real",
+    "label": "JPG",
+    "name": "china.jpg",
+    "len": 196653,
+    "v2": 195652,
+    "book": 0,
+    "v3": 195620,
+    "algo": "Blok",
+    "tries": [
+      [
+        "v2 · zlib",
+        195652,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        196516,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        195939,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        195679,
+        "196.575 → 195.679 byte (zlib) · 48 × literal, 3 × blok sebelumnya, 6 × nilai tetap, 5 × deret bilangan"
+      ],
+      [
+        "Blok + zlib lokal",
+        195620,
+        "195.620 byte · 4 × literal, 1 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Instruksi 4 × literal, 1 × zlib per blok.",
+      "Pengemasan ulang tidak diperlukan."
+    ],
+    "time": 0.85,
+    "winner": "Blok + zlib lokal",
+    "std": 195652,
+    "block": 195620
+  },
+  {
+    "group": "real",
+    "label": "MP4",
+    "name": "example-movie.mp4",
+    "len": 194607,
+    "v2": 66538,
+    "book": 0,
+    "v3": 62467,
+    "algo": "LZMA",
+    "tries": [
+      [
+        "v2 · zlib",
+        66538,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        69768,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        62467,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        69995,
+        "139.248 → 69.995 byte (LZMA) · 2.198 × literal, 2.528 × blok sebelumnya, 1 × nilai tetap, 66 × motif berulang, 1 × rumus Base64"
+      ],
+      [
+        "Blok + zlib lokal",
+        79365,
+        "79.448 → 79.365 byte (zlib) · 3 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh LZMA."
+    ],
+    "time": 1.1,
+    "winner": "LZMA utuh",
+    "std": 62467,
+    "block": 69995
+  },
+  {
+    "group": "real",
+    "label": "WAV",
+    "name": "test-44100Hz-le-1ch-4bytes.wav",
+    "len": 17720,
+    "v2": 2830,
+    "book": 0,
+    "v3": 2711,
+    "algo": "LZMA",
+    "tries": [
+      [
+        "v2 · zlib",
+        2830,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        4442,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        2711,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        2746,
+        "8.020 → 2.746 byte (LZMA) · 8 × literal, 7 × blok sebelumnya"
+      ],
+      [
+        "Blok + zlib lokal",
+        2806,
+        "2.806 byte · 3 × literal, 5 × blok sebelumnya, 1 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Kompresi utuh LZMA."
+    ],
+    "time": 0.46,
+    "winner": "LZMA utuh",
+    "std": 2711,
+    "block": 2746
+  },
+  {
+    "group": "real",
+    "label": "TTF",
+    "name": "DejaVuSans.ttf",
+    "len": 756072,
+    "v2": 378808,
+    "book": 0,
+    "v3": 300455,
+    "algo": "Blok",
+    "tries": [
+      [
+        "v2 · zlib",
+        378808,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        390884,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        301183,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        300455,
+        "695.966 → 300.455 byte (LZMA) · 4.122 × literal, 2.315 × blok sebelumnya, 34 × nilai tetap, 200 × motif berulang, 2 × rumus Base64, 606 × deret bilangan"
+      ],
+      [
+        "Blok + zlib lokal",
+        364169,
+        "369.421 → 364.169 byte (zlib) · 52 × literal, 66 × zlib per blok, 150 × deret bilangan"
+      ]
+    ],
+    "notes": [
+      "Instruksi 4.122 × literal, 2.315 × blok sebelumnya, 34 × nilai tetap, 200 × motif berulang, 2 × rumus Base64, 606 × deret bilangan.",
+      "Pengemasan ulang LZMA."
+    ],
+    "time": 3.71,
+    "winner": "Blok adaptif",
+    "std": 301183,
+    "block": 300455
+  },
+  {
+    "group": "book",
+    "label": "CSV 9 baris",
+    "name": "",
+    "len": 67924,
+    "v2": 27134,
+    "book": 66557,
+    "v3": 487,
+    "algo": "Blok + kamus",
+    "tries": [
+      [
+        "v2 · zlib",
+        27134,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        24317,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        24095,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        24103,
+        "67.943 → 24.103 byte (LZMA) · 2 × literal"
+      ],
+      [
+        "Blok + zlib lokal",
+        27372,
+        "27.372 byte · 2 × zlib per blok"
+      ],
+      [
+        "Salin rentang kamus",
+        523,
+        "1.340 → 523 byte (zlib dengan kamus) · 7 × literal, 7 × kamus tambahan"
+      ],
+      [
+        "Awal dan akhir sama",
+        487,
+        "1.403 → 487 byte (zlib dengan kamus) · 1 × literal, 1 × kamus tambahan"
+      ],
+      [
+        "Blok + kamus",
+        533,
+        "1.449 → 533 byte (zlib dengan kamus) · 3 × literal, 7 × kamus tambahan"
+      ],
+      [
+        "Blok + zlib + kamus",
+        701,
+        "701 byte · 1 × literal, 7 × kamus tambahan, 2 × zlib per blok"
+      ],
+      [
+        "XOR + kamus",
+        663,
+        "67.952 → 663 byte (bzip2)"
+      ]
+    ],
+    "notes": [
+      "Kamus cocok (66.557 byte).",
+      "Instruksi 1 × literal, 1 × kamus tambahan.",
+      "Pengemasan ulang zlib dengan kamus."
+    ],
+    "time": 0.64,
+    "winner": "Awal dan akhir sama",
+    "std": 24095,
+    "block": 24103
+  },
+  {
+    "group": "book",
+    "label": "Kode v2 dari v1",
+    "name": "",
+    "len": 26254,
+    "v2": 9040,
+    "book": 8954,
+    "v3": 6715,
+    "algo": "Blok + kamus",
+    "tries": [
+      [
+        "v2 · zlib",
+        9040,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        8598,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        8711,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        8752,
+        "26.186 → 8.752 byte (bzip2) · 95 × literal, 14 × blok sebelumnya, 4 × nilai tetap, 2 × kamus bawaan"
+      ],
+      [
+        "Blok + zlib lokal",
+        9104,
+        "9.104 byte · 1 × zlib per blok"
+      ],
+      [
+        "Salin rentang kamus",
+        7041,
+        "19.051 → 7.041 byte (zlib dengan kamus) · 92 × literal, 100 × kamus tambahan"
+      ],
+      [
+        "Awal dan akhir sama",
+        6715,
+        "26.263 → 6.715 byte (zlib dengan kamus) · 1 × literal, 1 × kamus tambahan"
+      ],
+      [
+        "Blok + kamus",
+        6837,
+        "20.967 → 6.837 byte (zlib dengan kamus) · 108 × literal, 16 × kamus tambahan, 11 × blok sebelumnya, 4 × nilai tetap, 2 × kamus bawaan"
+      ],
+      [
+        "Blok + zlib + kamus",
+        8644,
+        "8.644 byte · 4 × literal, 9 × kamus tambahan, 6 × zlib per blok, 1 × kamus bawaan"
+      ],
+      [
+        "XOR + kamus",
+        12759,
+        "26.282 → 12.759 byte (LZMA)"
+      ]
+    ],
+    "notes": [
+      "Kamus cocok (8.954 byte).",
+      "Instruksi 1 × literal, 1 × kamus tambahan.",
+      "Pengemasan ulang zlib dengan kamus."
+    ],
+    "time": 0.78,
+    "winner": "Awal dan akhir sama",
+    "std": 8598,
+    "block": 8752
+  },
+  {
+    "group": "book",
+    "label": "JPG berbeda",
+    "name": "",
+    "len": 196653,
+    "v2": 195652,
+    "book": 142987,
+    "v3": 192859,
+    "algo": "Blok + kamus",
+    "tries": [
+      [
+        "v2 · zlib",
+        195652,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        196516,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        195939,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        195679,
+        "196.575 → 195.679 byte (zlib) · 48 × literal, 3 × blok sebelumnya, 6 × nilai tetap, 5 × deret bilangan"
+      ],
+      [
+        "Blok + zlib lokal",
+        195620,
+        "195.620 byte · 4 × literal, 1 × zlib per blok"
+      ],
+      [
+        "Salin rentang kamus",
+        192859,
+        "193.019 → 192.859 byte (zlib dengan kamus) · 12 × literal, 13 × kamus tambahan"
+      ],
+      [
+        "Awal dan akhir sama",
+        195594,
+        "196.587 → 195.594 byte (zlib dengan kamus) · 1 × literal, 1 × kamus tambahan"
+      ],
+      [
+        "Blok + kamus",
+        193186,
+        "193.581 → 193.186 byte (zlib dengan kamus) · 17 × literal, 10 × kamus tambahan, 1 × blok sebelumnya, 1 × nilai tetap"
+      ],
+      [
+        "Blok + zlib + kamus",
+        193221,
+        "193.248 → 193.221 byte (zlib dengan kamus) · 10 × literal, 10 × kamus tambahan, 2 × zlib per blok"
+      ],
+      [
+        "XOR + kamus",
+        193613,
+        "196.681 → 193.613 byte (zlib dengan kamus)"
+      ]
+    ],
+    "notes": [
+      "Kamus cocok (142.987 byte).",
+      "Instruksi 12 × literal, 13 × kamus tambahan.",
+      "Pengemasan ulang zlib dengan kamus."
+    ],
+    "time": 2.43,
+    "winner": "Salin rentang kamus",
+    "std": 195652,
+    "block": 195620
+  },
+  {
+    "group": "control",
+    "label": "Diagonal",
+    "name": "",
+    "len": 1048576,
+    "v2": 19,
+    "book": 0,
+    "v3": 19,
+    "algo": "Geometri Base64",
+    "tries": [
+      [
+        "v2 · Geometri Base64",
+        19,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        268,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        323,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        114,
+        "126 → 114 byte (zlib) · 15 × blok sebelumnya, 1 × rumus Base64"
+      ]
+    ],
+    "notes": [
+      "Lebar 20. P = ABCDE. Karakter = P[(c - 1*r) % 5]",
+      "Rumus dan metadata 19 byte. Koreksi 0 karakter memakai 0 byte."
+    ],
+    "time": 1.21,
+    "winner": "v2 · Geometri Base64",
+    "std": 19,
+    "block": 114
+  },
+  {
+    "group": "control",
+    "label": "Koreksi 1%",
+    "name": "",
+    "len": 1048576,
+    "v2": 27940,
+    "book": 0,
+    "v3": 25123,
+    "algo": "Koreksi Base64",
+    "tries": [
+      [
+        "v2 · Geometri Base64",
+        27940,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        44514,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        41583,
+        ""
+      ],
+      [
+        "Koreksi terpisah",
+        25123,
+        "31.836 → 25.123 byte (LZMA) · 13.981 koreksi"
+      ],
+      [
+        "Blok adaptif",
+        62427,
+        "247.101 → 62.427 byte (LZMA) · 7.325 × literal, 21.398 × blok sebelumnya, 80 × rumus Base64"
+      ],
+      [
+        "Blok + zlib lokal",
+        52707,
+        "53.202 → 52.707 byte (LZMA) · 6 × rumus Base64, 17 × zlib per blok"
+      ]
+    ],
+    "notes": [
+      "Lebar 20. P = ABCDE. Karakter = P[(c - 1*r) % 5]",
+      "Koreksi terpisah untuk 13.981 karakter Base64.",
+      "Pengemasan ulang LZMA."
+    ],
+    "time": 4.39,
+    "winner": "Koreksi terpisah",
+    "std": 27940,
+    "block": 25123
+  },
+  {
+    "group": "control",
+    "label": "Acak",
+    "name": "",
+    "len": 1048576,
+    "v2": 1048587,
+    "book": 0,
+    "v3": 1048587,
+    "algo": "Literal",
+    "tries": [
+      [
+        "v2 · Literal",
+        1048587,
+        "pemenang v2"
+      ],
+      [
+        "bzip2 utuh",
+        1053360,
+        ""
+      ],
+      [
+        "LZMA utuh",
+        1048699,
+        ""
+      ],
+      [
+        "Blok adaptif",
+        1048637,
+        "1.048.637 byte · 16 × literal"
+      ]
+    ],
+    "notes": [
+      "Data asli dibungkus tanpa kompresi."
+    ],
+    "time": 2.65,
+    "winner": "v2 · Literal",
+    "std": 1048587,
+    "block": 1048637
+  }
+]

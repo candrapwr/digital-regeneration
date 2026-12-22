@@ -1,0 +1,13 @@
+CSV Stocks.csv 67924 -> 27134 60.052% b'R62Z' [('zlib', 27134), ('Asli dibungkus', 67935)]
+Python resep64_v2.py 26254 -> 9040 65.567% b'R62Z' [('zlib', 9040), ('Asli dibungkus', 26265)]
+JSON issue.json 117105 -> 7002 94.021% b'R62Z' [('Rumus', 12753), ('Rumus', 31824), ('Rumus', 32698), ('Rumus', 41894), ('zlib', 7002), ('Asli dibungkus', 117116)]
+DOCX default.docx 38116 -> 35390 7.152% b'R62Z' [('zlib', 35390), ('Asli dibungkus', 38127)]
+PDF lm-info.pdf 900836 -> 800560 11.131% b'R62Z' [('zlib', 800560), ('Asli dibungkus', 900847)]
+ZIP images_colibre.zip 2956398 -> 1621338 45.158% b'R62Z' [('zlib', 1621338), ('Asli dibungkus', 2956410)]
+PNG logo2.png 22279 -> 22069 0.943% b'R62Z' [('zlib', 22069), ('Asli dibungkus', 22290)]
+JPG flower.jpg 142987 -> 135779 5.041% b'R62Z' [('zlib', 135779), ('Nomor susunan v1', 145675), ('Asli dibungkus', 142998)]
+JPG china.jpg 196653 -> 195652 0.509% b'R62Z' [('zlib', 195652), ('Nomor susunan v1', 204538), ('Asli dibungkus', 196664)]
+MP4 example-movie.mp4 194607 -> 66538 65.809% b'R62Z' [('Rumus', 93397), ('Rumus', 109611), ('Rumus', 109963), ('Rumus', 112994), ('zlib', 66538), ('Asli dibungkus', 194618)]
+WAV test-44100Hz-le-1ch-4bytes.wav 17720 -> 2830 84.029% b'R62Z' [('zlib', 2830), ('Asli dibungkus', 17731)]
+TTF DejaVuSans.ttf 756072 -> 378808 49.898% b'R62Z' [('Rumus', 607904), ('Rumus', 615869), ('Rumus', 593911), ('Rumus', 612622), ('zlib', 378808), ('Asli dibungkus', 756083)]
+total 5436951 3302140 39.26485635055383

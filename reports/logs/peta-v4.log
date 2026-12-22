@@ -1,0 +1,120 @@
+Sampel lisensi
+Asli 35.149 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 22.451 byte. 404 blok dalam 112 deret.
+     Contoh tepat mulai karakter 3284. Rumus 775276 + (-192) × (j // 2) + (4) × (j mod 2) untuk j dari 0 sampai 4.
+  v4 dengan koreksi · 22.431 byte. 419 blok dalam 111 deret.
+     6 deret terkoreksi, 6 dari 51 blok diperbaiki.
+     Jumlah deret per jenis koreksi · karakter 4, bit 2
+     Contoh mulai karakter 42236 pada Base64 target, lebar 4.
+     Rumus 3100628 + (4) × j. Indeks j dari 0 sampai 11.
+     1 blok perlu koreksi karakter. Indeks awal yang berbeda [3].
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 32.093 byte. 90 blok dalam 36 deret.
+     Contoh tepat mulai karakter 41472. Rumus 3097000 + (8) × j untuk j dari 0 sampai 4.
+  v4 dengan koreksi · 32.065 byte. 100 blok dalam 36 deret.
+     5 deret terkoreksi, 5 dari 23 blok diperbaiki.
+     Jumlah deret per jenis koreksi · karakter 4, bit 1
+     Contoh mulai karakter 41336 pada Base64 target, lebar 8.
+     Rumus 775860 + (8) × j. Indeks j dari 0 sampai 4.
+     1 blok perlu koreksi karakter. Indeks awal yang berbeda [2].
+
+Terpilih 22.431 byte, lebar 4, format P64D.
+Hemat 20 byte dibandingkan v3 terbaik.
+Hemat 12.718 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta4/lisensi.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/lisensi.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/lisensi.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/lisensi.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/lisensi.akhir
+Sampel teks
+Asli 67.924 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 43.218 byte. 285 blok dalam 95 deret.
+  v4 dengan koreksi · 43.218 byte. 285 blok dalam 95 deret.
+     0 deret terkoreksi, 0 dari 0 blok diperbaiki.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 67.531 byte. 0 blok dalam 0 deret.
+  v4 dengan koreksi · 67.531 byte. 0 blok dalam 0 deret.
+     0 deret terkoreksi, 0 dari 0 blok diperbaiki.
+
+Terpilih 43.218 byte, lebar 4, format P64C.
+Hemat 0 byte dibandingkan v3 terbaik.
+Hemat 24.706 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta4/teks.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/teks.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/teks.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/teks.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/teks.akhir
+Sampel foto
+Asli 196.653 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 196.319 byte. 120 blok dalam 23 deret.
+     Contoh tepat mulai karakter 3492. Rumus 5610642 + (4) × j untuk j dari 0 sampai 3.
+  v4 dengan koreksi · 196.319 byte. 128 blok dalam 24 deret.
+     2 deret terkoreksi, 10 dari 35 blok diperbaiki.
+     Jumlah deret per jenis koreksi · karakter 1, bit 1
+     Contoh mulai karakter 648 pada Base64 target, lebar 4.
+     Rumus 3 + (0) × j. Indeks j dari 0 sampai 31.
+     9 blok perlu koreksi karakter. Indeks awal yang berbeda [16, 17, 19, 20, 21, 22, 23, 29].
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 196.394 byte. 4 blok dalam 2 deret.
+  v4 dengan koreksi · 196.394 byte. 4 blok dalam 2 deret.
+     0 deret terkoreksi, 0 dari 0 blok diperbaiki.
+
+Terpilih 196.319 byte, lebar 4, format P64D.
+Hemat 0 byte dibandingkan v3 terbaik.
+Hemat 334 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta4/foto.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/foto.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/foto.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/foto.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/foto.akhir
+Sampel acak
+Asli 1.048.576 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 1.048.613 byte. 0 blok dalam 0 deret.
+  v4 dengan koreksi · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 deret terkoreksi, 0 dari 0 blok diperbaiki.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v3 tanpa koreksi · 1.048.613 byte. 0 blok dalam 0 deret.
+  v4 dengan koreksi · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 deret terkoreksi, 0 dari 0 blok diperbaiki.
+
+Terpilih 1.048.613 byte, lebar 8, format P64C.
+Hemat 0 byte dibandingkan v3 terbaik.
+Kirim file asli jika tujuannya meminimalkan ukuran.
+Pemulihan identik byte demi byte.
+Tersimpan di peta4/acak.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/acak.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/acak.uji_dua64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/acak.peta2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta4/acak.akhir
+Semua file identik

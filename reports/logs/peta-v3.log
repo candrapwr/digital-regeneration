@@ -1,0 +1,147 @@
+Sampel teks
+Asli 67.924 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v2 linear · 43.218 byte. 285 blok dalam 95 deret.
+     18.869 kode pendek, 0 alamat langsung, 3.487 blok lewat indeks simbol.
+  v3 enam pola · 43.218 byte. 285 blok dalam 95 deret.
+     18.869 kode pendek, 0 alamat langsung, 3.487 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v2 linear · 67.531 byte. 0 blok dalam 0 deret.
+     118 kode pendek, 6 alamat langsung, 11.196 blok lewat indeks simbol.
+  v3 enam pola · 67.531 byte. 0 blok dalam 0 deret.
+     118 kode pendek, 6 alamat langsung, 11.196 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+
+Terpilih 43.218 byte, lebar 4, format P64C.
+Penghematan tambahan terhadap v2 terbaik 0 byte.
+0 blok memakai lima pola tambahan.
+Hemat 24.706 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta3/akhir/teks.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/teks.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/teks.lama
+Sampel lisensi
+Asli 35.149 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v2 linear · 22.454 byte. 391 blok dalam 112 deret.
+     8.957 kode pendek, 0 alamat langsung, 2.368 blok lewat indeks simbol.
+     Contoh mulai karakter 41472 pada Base64 target, lebar 4.
+     Pilihan pertama [3096900, 3096904, 776376, 3097012, 775884, 3097020]
+     Alamat terpilih [3097000, 3097004, 3097008, 3097012, 3097016, 3097020]
+     Blok Base64     IFdB | UlJB | TlRJ | RVMg | T0Yg | TUVS
+     Rumus 3097000 + (4) × j. Indeks j dari 0 sampai 9.
+  v3 enam pola · 22.451 byte. 404 blok dalam 112 deret.
+     8.944 kode pendek, 0 alamat langsung, 2.368 blok lewat indeks simbol.
+     Pola tambahan terpakai · kisi 2D 6
+     Contoh mulai karakter 3284 pada Base64 target, lebar 4.
+     Pilihan pertama [320788, 773904, 320840, 320844, 318632]
+     Alamat terpilih [775276, 775280, 775084, 775088, 774892]
+     Blok Base64     cyBh | cmUg | ZGVz | aWdu | ZWQg
+     Rumus 775276 + (-192) × (j // 2) + (4) × (j mod 2). Indeks j dari 0 sampai 4.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v2 linear · 32.093 byte. 90 blok dalam 36 deret.
+     715 kode pendek, 241 alamat langsung, 4.812 blok lewat indeks simbol.
+     Contoh mulai karakter 41472 pada Base64 target, lebar 8.
+     Pilihan pertama [3096900, 3097008, 3097016, 3097024, 2259208]
+     Alamat terpilih [3097000, 3097008, 3097016, 3097024, 3097032]
+     Blok Base64     IFdBUlJB | TlRJRVMg | T0YgTUVS | Q0hBTlRB | QklMSVRZ
+     Rumus 3097000 + (8) × j. Indeks j dari 0 sampai 4.
+  v3 enam pola · 32.093 byte. 90 blok dalam 36 deret.
+     715 kode pendek, 241 alamat langsung, 4.812 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+     Contoh mulai karakter 41472 pada Base64 target, lebar 8.
+     Pilihan pertama [3096900, 3097008, 3097016, 3097024, 2259208]
+     Alamat terpilih [3097000, 3097008, 3097016, 3097024, 3097032]
+     Blok Base64     IFdBUlJB | TlRJRVMg | T0YgTUVS | Q0hBTlRB | QklMSVRZ
+     Rumus 3097000 + (8) × j. Indeks j dari 0 sampai 4.
+
+Terpilih 22.451 byte, lebar 4, format P64C.
+Penghematan tambahan terhadap v2 terbaik 3 byte.
+25 blok memakai lima pola tambahan.
+Hemat 12.698 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta3/akhir/lisensi.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/lisensi.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/lisensi.lama
+Sampel foto
+Asli 196.653 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v2 linear · 196.319 byte. 120 blok dalam 23 deret.
+     119 kode pendek, 0 alamat langsung, 65.312 blok lewat indeks simbol.
+     Contoh mulai karakter 3492 pada Base64 target, lebar 4.
+     Pilihan pertama [5610642, 5610646, 5610650, 325865]
+     Alamat terpilih [5610642, 5610646, 5610650, 5610654]
+     Blok Base64     IXyB | fOF9 | QX2h | fgF+
+     Rumus 5610642 + (4) × j. Indeks j dari 0 sampai 3.
+  v3 enam pola · 196.319 byte. 120 blok dalam 23 deret.
+     119 kode pendek, 0 alamat langsung, 65.312 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+     Contoh mulai karakter 3492 pada Base64 target, lebar 4.
+     Pilihan pertama [5610642, 5610646, 5610650, 325865]
+     Alamat terpilih [5610642, 5610646, 5610650, 5610654]
+     Blok Base64     IXyB | fOF9 | QX2h | fgF+
+     Rumus 5610642 + (4) × j. Indeks j dari 0 sampai 3.
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v2 linear · 196.394 byte. 4 blok dalam 2 deret.
+     44 kode pendek, 39 alamat langsung, 32.688 blok lewat indeks simbol.
+  v3 enam pola · 196.394 byte. 4 blok dalam 2 deret.
+     44 kode pendek, 39 alamat langsung, 32.688 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+
+Terpilih 196.319 byte, lebar 4, format P64C.
+Penghematan tambahan terhadap v2 terbaik 0 byte.
+0 blok memakai lima pola tambahan.
+Hemat 334 byte dari file asli.
+Pemulihan identik byte demi byte.
+Tersimpan di peta3/akhir/foto.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/foto.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/foto.lama
+Sampel acak
+Asli 1.048.576 byte. Kamus 16.777.216 byte. Maksimal 16 kandidat per blok.
+
+Blok 4 karakter Base64. Menelusuri kamus…
+  v2 linear · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 kode pendek, 0 alamat langsung, 349.525 blok lewat indeks simbol.
+  v3 enam pola · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 kode pendek, 0 alamat langsung, 349.525 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+
+Blok 8 karakter Base64. Menelusuri kamus…
+  v2 linear · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 kode pendek, 1 alamat langsung, 174.761 blok lewat indeks simbol.
+  v3 enam pola · 1.048.613 byte. 0 blok dalam 0 deret.
+     0 kode pendek, 1 alamat langsung, 174.761 blok lewat indeks simbol.
+     Pola tambahan terpakai · tidak ada
+
+Terpilih 1.048.613 byte, lebar 8, format P64C.
+Penghematan tambahan terhadap v2 terbaik 0 byte.
+0 blok memakai lima pola tambahan.
+Kirim file asli jika tujuannya meminimalkan ukuran.
+Pemulihan identik byte demi byte.
+Tersimpan di peta3/akhir/acak.p64
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/acak.hasil
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/acak.lama
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/teks.v2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/lisensi.v2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/foto.v2
+Kamus, ukuran hasil, dan CRC32 cocok.
+Tersimpan di peta3/akhir/acak.v2
+Semua hasil lolos cmp
