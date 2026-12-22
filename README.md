@@ -516,3 +516,83 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 ## Status publikasi
 
 DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. V12 mengukur biaya memprediksi satu alamat. V13 menguji penomoran blok dan transformasi. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+
+## Arah penelitian selanjutnya — Fase 2: Digital Cellular Regeneration
+
+Fase 2 berangkat dari inspirasi yang mendasari gagasan DRT sejak awal, yaitu regenerasi objek melalui mekanisme yang menyerupai pertumbuhan sel biologis.
+
+Bayangkan sebuah biji yang tumbuh menjadi pohon. Biji membawa informasi yang mengatur perkembangan, sementara bahan untuk membangun akar, batang, dan daun diperoleh dari lingkungan. Dalam Fase 2, kita ingin mengeksplorasi mekanisme serupa pada objek digital. Komputer penerima memiliki lingkungan yang berisi elemen digital bersama. Sebuah resep berperan sebagai informasi pengendali yang memungkinkan elemen-elemen tersebut berinteraksi, berubah, memperbanyak diri, dan membentuk struktur target.
+
+**Pertanyaan utama Fase 2 adalah apakah objek digital dapat ditumbuhkan secara identik melalui aturan pertumbuhan yang bekerja secara lokal, dengan memanfaatkan bahan yang sudah tersedia di komputer penerima.** Tujuan regenerasi murni tetap dipertahankan. Efisiensi resep merupakan manfaat yang akan diukur sepanjang penelitian.
+
+### Landasan dari Fase 1
+
+- V1–V13 telah mengeksplorasi pemetaan posisi, kamus bersama, kombinasi dua bahan, pencarian rumus alamat, dan penomoran blok.
+- V13 mencapai regenerasi identik dalam seluruh 88 pengujian yang dilaporkan. Pada sampel acak 8 MiB, paket terkecil berukuran 8.388.716 byte, hanya 108 byte di atas ukuran target.
+- Dalam V13, satu nomor 24 bit mewakili satu blok 24 bit. Penomoran tersebut masih menyampaikan seluruh informasi pemilihan blok. Aturan yang diuji untuk menumbuhkan beberapa blok sekaligus belum memberikan penghematan pada sampel acak.
+- Pelajaran ini mendorong eksplorasi mekanisme pertumbuhan yang lebih umum, yaitu bagaimana keadaan sebuah elemen dan interaksinya dengan lingkungan dapat menentukan keadaan elemen berikutnya.
+
+Lihat [laporan V13](reports/hasil_v13.md) untuk hasil, batasan, dan pembanding yang menjadi titik awal Fase 2.
+
+### Model konseptual
+
+Istilah biologis di bawah digunakan sebagai analogi untuk rancangan komputasi.
+
+| Inspirasi biologis | Penerapan yang akan diteliti |
+|---|---|
+| Sel | Unit digital yang menyimpan keadaan dan dapat berinteraksi dengan tetangganya. |
+| DNA | Resep awal berisi aturan, kondisi awal, parameter, dan cara menghentikan pertumbuhan. |
+| Nutrisi | Elemen yang berasal dari file atau sumber daya bersama yang telah tersedia di kedua komputer. |
+| Lingkungan | Ruang interaksi sel, yang dapat berbentuk deretan, matriks, atau struktur lain. |
+| Pembelahan dan diferensiasi | Aktivasi sel baru dan perubahan keadaan sel berdasarkan aturan lokal. |
+| Metabolisme | Pemilihan dan transformasi elemen lokal menjadi material pembentuk struktur digital. |
+| Regenerasi | Pertumbuhan atau pemulihan struktur melalui interaksi antarsel. |
+| Organisme hasil pertumbuhan | Objek digital akhir dengan urutan bit yang tepat sama dengan target. |
+
+Secara umum, pengirim mencari resep berdasarkan target dan lingkungan bersama. Penerima menjalankan aturan tersebut dari keadaan awal, mengambil bahan lokal, dan membentuk struktur secara bertahap. Hasil akhirnya harus memiliki panjang dan isi biner yang identik, tanpa mengandalkan akses ke file asli di sisi penerima.
+
+### Rencana eksperimen
+
+Penomoran berikut merupakan peta jalan awal. Rancangan setiap versi dapat disesuaikan berdasarkan temuan penelitian sebelumnya.
+
+| Tahap | Fokus penelitian |
+|---|---|
+| **V14 — Cellular Automata** | Membuat mesin pertumbuhan digital deterministik. Menguji interaksi lokal, perubahan keadaan, pembelahan, jumlah langkah, serta kondisi berhenti pada ruang satu dan dua dimensi. |
+| **V15 — Digital DNA** | Mempelajari cara menemukan resep awal dan aturan yang menumbuhkan struktur target. Membandingkan pencarian menyeluruh, optimasi, aturan rekursif, dan jika relevan, aturan seluler yang dipelajari. |
+| **V16 — Digital Metabolism** | Mengintegrasikan sumber daya lokal yang tidak berkaitan dengan target sebagai material pertumbuhan. Menguji transformasi, pertukaran material, dan kontribusi nyata sumber bersama dibandingkan dengan kamus simbol dasar. |
+| **V17 — Digital Evolution** | Menggunakan algoritma genetika dan genetic programming untuk mencari aturan yang dapat menghasilkan target secara identik. Mengukur keberhasilan, kompleksitas resep, waktu pencarian, dan kemampuan aturan digunakan kembali. |
+
+Eksperimen dimulai dari pola kecil yang dapat dianalisis secara menyeluruh, kemudian diarahkan pada pengujian file acak berukuran **1 KiB hingga 8 MiB**, sebagaimana cakupan utama pengujian lanjutan Fase 1.
+
+### Landasan ilmiah dan penelitian terdahulu
+
+Fase 2 akan mempelajari dan, apabila memungkinkan, mereproduksi atau mengadaptasi hasil penelitian yang relevan. Beberapa rujukan awal adalah sebagai berikut.
+
+| Penelitian atau bidang | Relevansi bagi DRT |
+|---|---|
+| A. Lindenmayer (1968), [Mathematical Models for Cellular Interactions in Development](https://doi.org/10.1016/0022-5193(68)90079-9) | Model perkembangan berdasarkan keadaan sel dan masukan dari sel tetangga. Menjadi dasar eksplorasi L-system dan pertumbuhan rekursif. |
+| Mordvintsev dkk. (2020), [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) | Pertumbuhan pola dari satu sel, pemeliharaan bentuk, dan pemulihan bagian yang dihapus. DRT akan mengeksplorasi sasaran biner yang harus identik secara eksak. |
+| Wiktor Macura (2006), [Data Compression with Cellular Automata](https://wolframscience.com/conference/2006/presentations/macura.html) | Presentasi penelitian tentang representasi data dengan aturan automata dan kondisi awal. Relevan untuk pencarian resep generatif. |
+| [Completely Reproducible Description of Digital Sound Data with Cellular Automata](https://doi.org/10.1016/S0375-9601(01)00610-7) (2002) | Penelitian regenerasi data suara secara lossless menggunakan dinamika aturan seluler. Relevan sebagai pembanding reproduksi data biner. |
+| Chavoya dan Duthen (2006), [Using a Genetic Algorithm to Evolve Cellular Automata for 2D/3D Computational Development](https://www.cs.york.ac.uk/rts/docs/GECCO_2006/docs/p231.pdf) | Pencarian aturan automata untuk membentuk struktur target melalui algoritma genetika. |
+| C. E. Shannon (1948), [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), serta teori informasi algoritmik | Landasan untuk menilai informasi pemilihan target, panjang resep, dan kompleksitas deskripsi relatif terhadap sumber daya bersama. |
+
+Bidang tambahan yang akan dikaji sesuai kebutuhan meliputi artificial life, komputasi reversibel, self-organization, dan optimasi program. Semua adaptasi kode atau model penelitian terdahulu akan memperhatikan lisensi dan atribusi. Daftar ini merupakan landasan awal dan kajian literatur masih akan diperluas.
+
+### Metodologi dan kriteria keberhasilan
+
+- **Regenerasi murni.** Resep tidak boleh membawa potongan data asli atau data koreksi literal untuk ditempelkan ke keluaran. Aturan pembentukan dan asal elemen harus dapat diaudit.
+- **Ketepatan penuh.** Bandingkan seluruh byte hasil dengan target serta verifikasi panjang dan SHA-256. Kemiripan visual atau persentase bit yang cocok hanya menjadi indikator kemajuan.
+- **Lingkungan bersama.** Tetapkan bahan, aturan umum, dan versi mesin sebelum memilih target. Jika ada aturan, bobot model, tabel, kondisi awal, atau sumber daya khusus yang dibuat berdasarkan target, hitung seluruh biaya informasinya sebagai bagian dari resep atau biaya persiapan.
+- **Reproduksibilitas.** Kendalikan urutan pembaruan sel, seed, representasi numerik, dan kondisi berhenti. Uji pemulihan pada proses independen serta, jika memungkinkan, pada perangkat fisik berbeda.
+- **Kontrol eksperimen.** Bandingkan sumber lokal nyata dengan simbol dasar dan sumber yang diacak. Ukur kontribusi material menggunakan kontrol penggantian atau penghilangan bahan. Gunakan V13 sebagai salah satu pembanding.
+- **Evaluasi biaya.** Catat cakupan regenerasi, ukuran resep lengkap, waktu pencarian, waktu pertumbuhan, penggunaan memori, dan biaya persiapan sumber daya. Dokumentasikan keberhasilan maupun kegagalan.
+- **Penelitian terbuka.** Mulai dari studi literatur, reproduksi, adaptasi, eksperimen, evaluasi, hingga publikasi kode dan hasil yang dapat direproduksi. Siapkan catatan hipotesis, metodologi, rujukan, dan perkembangan penelitian.
+
+### Hipotesis dan batas penelitian
+
+Hipotesis yang akan diuji adalah apakah aturan pertumbuhan lokal dan material bersama dapat menghasilkan representasi generatif yang efektif untuk kelas objek digital tertentu, sekaligus memungkinkan regenerasi murni dan identik.
+
+Untuk mesin deterministik dan lingkungan bersama yang tetap, terdapat 2^n kemungkinan target sepanjang n bit, sementara resep yang panjangnya kurang dari n bit hanya memiliki paling banyak 2^n − 1 kemungkinan. Karena itu, tidak semua target n bit dapat diregenerasi dari resep yang lebih pendek. Waktu pencarian yang sangat panjang, model seluler, atau evolusi aturan tetap tunduk pada batas informasi ini. Resep yang setara atau lebih besar dari target dapat tetap memenuhi tujuan regenerasi murni apabila memenuhi aturan konstruksi yang ditetapkan.
+
+Fase 2 belum diimplementasikan atau diuji dalam repositori ini. Kebaruan ilmiah kombinasi yang diusulkan masih perlu dikaji. **Repositori ini tetap menjadi arsip Fase 1 hingga V13. Pengembangan Digital Cellular Regeneration direncanakan berlanjut di repositori terpisah, dengan V14 sebagai tahap awal.** Tautan akan ditambahkan saat repositori lanjutan tersedia.
