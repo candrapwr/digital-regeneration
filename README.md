@@ -81,11 +81,19 @@ Komputer menghadapi masalah yang sama. Waktu yang panjang mungkin cukup untuk me
 
 ## Apa yang ingin dicapai DRT?
 
-Bayangkan sebuah kantor cabang yang koneksi internetnya terbatas. Kemarin kantor itu sudah menerima tabel laporan. Hari ini ada sembilan baris tambahan. Kalau laporan lama masih tersedia, penerima bisa menyalin bagian yang tetap sama dari komputernya sendiri dan melengkapinya dengan perubahan hari ini.
+Bayangkan dua laboratorium, satu di Bumi dan satu di Mars. Keduanya memiliki persediaan kepingan berwarna dengan bentuk dan ukuran yang sama, yang biasa digunakan untuk berbagai keperluan.
 
-Dalam [percobaan Resep64 V3](reports/hasil_uji_resep64_v3.md), laporan lama berukuran **66.557 byte**. Versi lengkapnya menjadi **67.924 byte**. Dengan laporan lama di kedua sisi, resep untuk menghasilkan versi lengkap hanya **487 byte**, termasuk petunjuk dan tambahan data yang telah dipadatkan.
+Laboratorium di Bumi menyusun kepingan tersebut menjadi sebuah mosaik dengan bentuk yang belum pernah dibuat sebelumnya. Laboratorium di Mars belum pernah melihat mosaik itu dan tidak memiliki salinannya. Namun, seluruh jenis kepingan yang dibutuhkan sudah tersedia di sana, tersebar di antara persediaan dan benda-benda lain.
 
-Itu contoh ketika hubungan kedua file sudah jelas. **Pertanyaan yang ingin dijelajahi lebih jauh adalah apa yang terjadi kalau kantor cabang itu tidak punya laporan kemarin.** Bisakah file lain yang kebetulan tersedia di sana, misalnya kumpulan font bawaan, ikut membantu? Seberapa besar manfaatnya setelah biaya semua petunjuk dihitung?
+Bagaimana jika laboratorium di Bumi hanya memberikan petunjuk tentang kepingan mana yang harus dipilih, bagaimana kepingan itu diatur, dan di mana masing-masing harus ditempatkan? Laboratorium di Mars kemudian membangun mosaik sendiri menggunakan bahan yang sudah ada di sana. Mosaik asli tetap berada di Bumi, sementara di Mars terbentuk sebuah objek baru dengan susunan yang identik.
+
+**Inilah visi DRT: meregenerasi sebuah objek di lokasi lain dengan memanfaatkan elemen yang telah tersedia di lokasi tersebut.**
+
+Dalam dunia digital, mosaik itu dapat berupa file apa pun. Kepingan-kepingannya adalah elemen data yang tersebar di dalam file lokal, seperti font, program, dan dokumen yang mungkin sama sekali tidak berkaitan dengan objek sumber. Resep menentukan bagaimana elemen tersebut diambil, diolah, dan disusun kembali agar hasilnya identik hingga setiap byte.
+
+Pertanyaan utama penelitian ini adalah seberapa jauh objek tersebut dapat dibentuk dari sumber daya lokal dan aturan pembentukan, meskipun penerima belum pernah memiliki objek aslinya. Jika sebagian susunannya tidak dapat ditentukan dari bahan dan aturan yang tersedia, resep masih harus membawa informasi tambahan.
+
+Ilustrasi ini tidak bergantung pada kondisi jaringan atau jarak antarkomputer. Regenerasi tetap menjadi tujuan utama, bahkan apabila proses pencarian resep dan pembentukannya membutuhkan waktu lebih lama. Jika pada akhirnya resep menjadi lebih kecil daripada file asli, hal itu merupakan salah satu indikator efektivitas pendekatan ini, bukan satu-satunya tujuan.
 
 ### Apa hubungannya dengan kompresi?
 
@@ -147,6 +155,12 @@ Keempat sampel utama dapat dikembalikan ke isi aslinya secara identik (4 dari 4)
 Semua angka ukuran dalam byte. Kedua sisi sudah memiliki program dan kamus font 16 MiB. Angka ini mendokumentasikan biaya resep selama [percobaan V7](reports/hasil_peta_v7.md). Penghematan tidak langsung menunjukkan berapa persen objek dibentuk dari isi kamus.
 
 **Berapa banyak yang benar-benar terbantu oleh kamus?** Pada teks GPL-3, konfigurasi yang sama menghasilkan 9.707 byte tanpa contoh tulisan dari font dan 9.349 byte dengan contoh tersebut. Kamus membantu menghemat **358 byte**. Sebagian font ternyata memuat kalimat lisensi yang mirip. Pada tabel angka dan JPEG, penghematan terbesar berasal dari cara program membaca pola di dalam file itu sendiri.
+
+### Contoh pembanding: ketika bahan lokal sudah terkait dengan target
+
+Dalam [percobaan Resep64 V3](reports/hasil_uji_resep64_v3.md), laporan lama berukuran **66.557 byte**. Versi lengkapnya, dengan sembilan baris tambahan, menjadi **67.924 byte**. Dengan laporan lama di kedua sisi, resep untuk menghasilkan versi lengkap hanya **487 byte**, termasuk petunjuk dan tambahan data yang telah dipadatkan.
+
+Percobaan ini memberi acuan ketika hubungan antara bahan lokal dan target sudah jelas. Tantangan utama DRT adalah menemukan cara meregenerasi objek ketika penerima belum memiliki versi sebelumnya dan bahan yang tersedia berasal dari file yang tidak berkaitan.
 
 ### Batas penelitian dan tahap berikutnya
 

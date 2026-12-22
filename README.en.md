@@ -81,11 +81,19 @@ A computer faces the same problem. Given enough time, it might try many arrangem
 
 ## What is DRT trying to accomplish?
 
-Imagine a branch office with a slow internet connection. It received a spreadsheet yesterday. Today, nine rows have been added. If the previous report is still available, the branch can copy the unchanged part from its own computer and add today’s changes.
+Imagine two laboratories, one on Earth and another on Mars. Both have supplies of colored pieces of the same shapes and sizes, normally used for various purposes.
 
-In the [Resep64 V3 experiment](reports/hasil_uji_resep64_v3.md), the old report was **66,557 bytes**. The new one was **67,924 bytes**. With the old report on both machines, the recipe for the complete new version took **487 bytes**, including the instructions and compressed additions.
+The laboratory on Earth arranges these pieces into a mosaic unlike any previously built. The laboratory on Mars has never seen this mosaic and has no copy of it. Yet every type of piece it needs is already available there, scattered among its supplies and other objects.
 
-The connection between those two files is clear. **The more ambitious question is what happens if the branch has no copy of yesterday’s report.** Could an unrelated resource already there, such as the fonts installed with the operating system, still help? How much would it save once we count the cost of every instruction?
+What if the laboratory on Earth provided only instructions specifying which pieces to select, how to arrange them, and where to place each one? The laboratory on Mars could then build its own mosaic using materials it already has. The original mosaic would remain on Earth, while a new object with an identical arrangement would take shape on Mars.
+
+**This is the vision of DRT: to regenerate an object at another location using elements already available at that location.**
+
+In the digital world, the mosaic can be any file. Its pieces are data elements scattered throughout local files, such as fonts, programs, and documents that may be entirely unrelated to the source object. The recipe specifies how these elements are to be selected, processed, and arranged to produce a result identical down to every byte.
+
+The central research question is how much of an object can be constructed using local resources and construction rules, even when the receiver has never possessed the original object. If part of its arrangement cannot be determined from the available materials and rules, the recipe must still carry additional information.
+
+This illustration does not depend on network conditions or the distance between computers. Regeneration remains the primary goal, even if finding the recipe and constructing the object take longer. If the recipe ultimately becomes smaller than the original file, that is one indicator of the approach's effectiveness, rather than its sole purpose.
 
 ### How does this relate to compression?
 
@@ -147,6 +155,12 @@ All four main samples were recovered byte for byte (4 out of 4). The receiver us
 All sizes are in bytes. Both sides already had the program and a 16 MiB font dictionary. These figures document recipe costs from the [V7 experiments](reports/hasil_peta_v7.md). The savings do not directly measure the percentage of the object built from dictionary contents.
 
 **How much did the dictionary itself contribute?** For the GPL-3 sample, the same configuration produced 9,707 bytes without text samples from the fonts and 9,349 bytes with them. The dictionary saved **358 bytes**. Some fonts contained similar licensing language. For the numeric table and JPEG, most savings came from how the program modeled patterns inside the files themselves.
+
+### Reference case: when local materials are already related to the target
+
+In the [Resep64 V3 experiment](reports/hasil_uji_resep64_v3.md), the old report was **66,557 bytes**. The complete version, with nine additional rows, was **67,924 bytes**. With the old report on both machines, the recipe for the complete new version took **487 bytes**, including the instructions and compressed additions.
+
+This experiment provides a reference case where the relationship between the local material and the target is already clear. DRT's central challenge is to find ways to regenerate an object when the receiver has no previous version and the available materials come from unrelated files.
 
 ### Research boundaries and next steps
 
