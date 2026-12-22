@@ -14,6 +14,10 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
+**V13 gives each possible block one number.** Imagine a catalog of everything two local ingredients can make. A single number tells the receiver which pair to use. For an 8 MiB random file, the smallest recipe was 108 bytes larger than the file. The number for each block still carries as much information as the block itself.
+
+[Try V13](#run-drt-v13) · [V13 results](#v13-results) · [Report in Indonesian](reports/hasil_v13.md)
+
 **V12 tries to predict one address.** For example, take font blocks 4,000, 4,001, 4,002 and so on. At each step, choose any wallpaper block that adds to the font block to give the exact part of the photograph. The receiver needs one rule for the font sequence. It also needs the wallpaper address list, and every one of those addresses counts toward the recipe size.
 
 [Try V12](#run-drt-v12) · [V12 results](#v12-results) · [Full report in Indonesian](reports/hasil_v12.md)
@@ -192,6 +196,26 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V13 results
+
+We tested 11 random files, two block shapes and four modes. All 88 outputs matched byte for byte. The table shows the smallest full packet for each version on the same inputs.
+
+| Original | V12 bytes | V13 bytes | V13 above original |
+|---|---:|---:|---:|
+| 1 KiB | 1,242 | 1,133 | +109 B |
+| 4 KiB | 4,545 | 4,205 | +109 B |
+| 16 KiB | 17,699 | 16,493 | +109 B |
+| 64 KiB | 69,646 | 65,645 | +109 B |
+| 128 KiB | 138,852 | 131,180 | +108 B |
+| 256 KiB | 277,400 | 262,253 | +109 B |
+| 512 KiB | 554,218 | 524,396 | +108 B |
+| 1 MiB | 1,107,455 | 1,048,685 | +109 B |
+| 2 MiB | 2,213,982 | 2,097,260 | +108 B |
+| 4 MiB | 4,427,556 | 4,194,413 | +109 B |
+| 8 MiB | 8,854,329 | 8,388,716 | +108 B |
+
+Each rank uses 24 bits for four Base64 symbols. The smallest packets used only ranks. Rules that moved both addresses and optionally rotated the previous output never matched more than two consecutive blocks. The improvement over V12 came from ranking. The extra 108–109 bytes consist of a 107-byte header and final block rounding. [Methods and limitations (Indonesian)](reports/hasil_v13.md) · [Full CSV](reports/v13.csv).
+
 ### V12 results
 
 V11-B looked for two simultaneous arithmetic progressions. V12 lets one address vary freely and includes its full cost. Mode a3 predicts font addresses (A) and b3 predicts wallpaper addresses (B) for runs of at least three blocks. Modes a4 and b4 retain only runs of four or more. Plain stores ordinary address pairs. The program selects the smallest packet for the requested shape.
@@ -310,11 +334,20 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-V12 tests one predictable address at a time. A follow-up could fix the settings before choosing new targets and compare the full cost against both V9 and V11-B. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+V13 tests a complete block catalog on random inputs. Future comparisons should include the memory and setup time required to construct it. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+### Run DRT V13
+
+This experiment uses a C++20 compiler named `c++`, Python and NumPy. Supply two local files with enough distinct blocks. The sender needs over 2 GiB of RAM. The command creates fresh random samples from 1 KiB to 8 MiB. Omit `--compare-v12` to run V13 alone.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v13.py font.bin wallpaper.png --compare-v12 > v13.csv
+```
 
 ### Run DRT V12
 
@@ -449,6 +482,8 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [V13](drt_v13.py) · [C++ index](tools/v13_transform.cpp) · [Benchmark](tools/benchmark_v13.py) | Block ranks and transformations on random files. |
+| [V13 report](reports/hasil_v13.md) · [CSV](reports/v13.csv) | 88 results and matched V12 comparisons. |
 | [drt_v12.py](drt_v12.py) · [Shared C++ search](tools/v11b_search.cpp) | One predictable address, partner costs, reconstruction and audit. |
 | [V12 tests](tests/test_drt_v12.py) · [Benchmark](tools/benchmark_v12.py) | Two prediction directions and four synthetic controls. |
 | [V12 report](reports/hasil_v12.md) · [CSV](reports/v12.csv) | Five packet options per configuration. |
@@ -474,4 +509,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. V12 measures the cost of predicting only one address. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. V12 measures the cost of predicting only one address. V13 tests block ranks and transformations. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.

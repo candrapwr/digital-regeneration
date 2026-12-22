@@ -14,6 +14,10 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
+**V13 memberi satu nomor untuk setiap kemungkinan blok.** Bayangkan sebuah katalog berisi semua yang bisa dibuat dari dua bahan lokal. Satu nomor memberi tahu penerima pasangan mana yang perlu dipakai. Pada file acak 8 MiB, resep terkecil hanya 108 byte lebih besar dari file asli. Setiap nomor masih membawa informasi sebanyak blok yang diwakilinya.
+
+[Coba V13](#menjalankan-drt-v13) · [Hasil V13](#hasil-v13) · [Laporan lengkap](reports/hasil_v13.md)
+
 **V12 mencoba memprediksi satu alamat.** Misalnya, ambil blok font nomor 4.000, lalu 4.001, 4.002 dan seterusnya. Untuk setiap langkah, pilih blok wallpaper mana pun yang jika dijumlahkan dengan blok font tersebut menghasilkan bagian foto yang tepat. Penerima cukup membaca satu aturan untuk font. Ia tetap memerlukan daftar alamat wallpaper, dan setiap alamat itu dihitung dalam ukuran resep.
 
 [Coba V12](#menjalankan-drt-v12) · [Hasil V12](#hasil-v12) · [Laporan lengkap](reports/hasil_v12.md)
@@ -192,6 +196,26 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V13
+
+Pengujian memakai 11 file acak, dua bentuk blok dan empat mode. Seluruh 88 hasil identik hingga setiap byte. Tabel menampilkan paket lengkap terkecil tiap versi pada sampel yang sama.
+
+| Asli | V12 (byte) | V13 (byte) | Tambahan V13 dari asli |
+|---|---:|---:|---:|
+| 1 KiB | 1.242 | 1.133 | +109 B |
+| 4 KiB | 4.545 | 4.205 | +109 B |
+| 16 KiB | 17.699 | 16.493 | +109 B |
+| 64 KiB | 69.646 | 65.645 | +109 B |
+| 128 KiB | 138.852 | 131.180 | +108 B |
+| 256 KiB | 277.400 | 262.253 | +109 B |
+| 512 KiB | 554.218 | 524.396 | +108 B |
+| 1 MiB | 1.107.455 | 1.048.685 | +109 B |
+| 2 MiB | 2.213.982 | 2.097.260 | +108 B |
+| 4 MiB | 4.427.556 | 4.194.413 | +109 B |
+| 8 MiB | 8.854.329 | 8.388.716 | +108 B |
+
+Setiap nomor memakai 24 bit untuk empat simbol Base64. Paket terkecil hanya memakai nomor blok. Aturan yang menggerakkan kedua alamat, dengan atau tanpa rotasi hasil sebelumnya, paling panjang cocok untuk dua blok berurutan. Penghematan terhadap V12 berasal dari penomoran. Tambahan 108–109 byte terdiri dari header 107 byte dan pembulatan blok terakhir. [Metode dan batas kesimpulan](reports/hasil_v13.md) · [Data lengkap](reports/v13.csv).
+
 ### Hasil V12
 
 V11-B mencari dua barisan aritmetika sekaligus. V12 membolehkan satu alamat bergerak bebas dan mencatat biayanya. Mode a3 memprediksi alamat font (A) dan b3 memprediksi alamat wallpaper (B), mulai dari tiga blok berurutan. Mode a4 dan b4 hanya menyimpan barisan yang panjangnya minimal empat. Mode plain memakai pasangan alamat biasa. Ketika ada beberapa pilihan, program memilih paket terkecil untuk bentuk blok yang diminta.
@@ -310,11 +334,20 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-V12 menguji rumus untuk satu alamat. Percobaan berikutnya dapat menetapkan pengaturan sebelum memilih target baru serta membandingkan biaya lengkap dengan V9 dan V11-B. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+V13 menguji katalog blok lengkap pada file acak. Perbandingan berikutnya dapat memperhitungkan memori dan waktu penyusunan katalog. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+### Menjalankan DRT V13
+
+Eksperimen ini memerlukan kompiler C++20 bernama `c++`, Python dan NumPy. Siapkan dua file lokal dengan cukup banyak blok berbeda. Pengirim membutuhkan RAM lebih dari 2 GiB. Perintah ini membuat sampel acak baru dari 1 KiB sampai 8 MiB. Hilangkan `--compare-v12` untuk menjalankan V13 saja.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v13.py font.bin wallpaper.png --compare-v12 > v13.csv
+```
 
 ### Menjalankan DRT V12
 
@@ -449,6 +482,8 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [V13](drt_v13.py) · [Indeks C++](tools/v13_transform.cpp) · [Pengukuran](tools/benchmark_v13.py) | Penomoran blok dan transformasi pada file acak. |
+| [Laporan V13](reports/hasil_v13.md) · [CSV](reports/v13.csv) | 88 hasil dan pembanding V12 pada sampel yang sama. |
 | [drt_v12.py](drt_v12.py) · [Pencari C++ bersama](tools/v11b_search.cpp) | Prediksi satu alamat, biaya pasangan, pemulihan dan audit. |
 | [Uji V12](tests/test_drt_v12.py) · [Pengukuran](tools/benchmark_v12.py) | Dua arah prediksi dan empat kontrol sintetis. |
 | [Laporan V12](reports/hasil_v12.md) · [CSV](reports/v12.csv) | Lima pilihan paket untuk setiap konfigurasi. |
@@ -474,4 +509,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. V12 mengukur biaya memprediksi satu alamat. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. V12 mengukur biaya memprediksi satu alamat. V13 menguji penomoran blok dan transformasi. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
