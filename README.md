@@ -14,6 +14,10 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
+**Perkembangan V9.** Berdasarkan hasil V8, penelitian kini mengeksplorasi pemetaan posisi dengan alfabet Base64 tetap (64 elemen). Penerima cukup memiliki program dan resep angka, tanpa file kamus tambahan. Enam sampel berhasil pulih identik, termasuk empat file historis dan dua pola sintetis. Resep data acak 1 MiB berukuran 1.058.197 byte, sementara pola berulang 786.432 byte dapat dibentuk dengan resep 62 byte. Efektivitas sangat bergantung pada susunan target.
+
+[Coba V9](#menjalankan-drt-v9) · [Hasil V9](#hasil-v9) · [Laporan V9](reports/hasil_v9.md)
+
 **DRT V8 sudah bisa dicoba.** Dengan satu wallpaper PNG sebagai kamus dan rujukan minimal 2 byte, proses penerima membentuk ulang CSV, lisensi, foto JPEG, dan data acak secara identik. Keempat resep lebih besar dari target. Saat batas dinaikkan menjadi 4 atau 8 byte, keempat target menyisakan celah.
 
 [Coba V8](#mulai-dengan-contoh-yang-tersedia) · [Hasil V8](#hasil-v8) · [Laporan lengkap](reports/hasil_v8.md)
@@ -176,6 +180,25 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V9
+
+Setelah V8, muncul pertanyaan baru. Jika kamus hanya berfungsi sebagai alamat simbol, apakah file eksternal masih diperlukan? V9 memakai 64 karakter standar Base64 yang sudah tersedia dalam program. Setiap elemen memiliki ID dari 0 sampai 63. Resep menjelaskan tempat setiap elemen harus diletakkan. Tanda padding Base64 dipulihkan dari panjang target.
+
+Sebagai ilustrasi, posisi karakter A dalam `ABACABAC` adalah 0, 2, 4, dan 6 (indeks mulai dari nol). Keempat posisi dapat dinyatakan dengan rumus 2n untuk n = 0 sampai 3. Program V9 mencari pola jarak yang sama, pola periodik, delta posisi dan kode Rice. Ia juga menguji posisi relatif terhadap slot yang belum terisi dan kompresi aliran angka. Sebanyak 48 kandidat diuji untuk setiap sampel.
+
+| Target | Asli (byte) | V7 (byte) | V8 wallpaper (byte) | V9 tanpa kompresi tambahan | V9 terbaik (byte) |
+|---|---:|---:|---:|---:|---:|
+| CSV | 67.924 | 8.428 | 238.185 | 53.930 | 52.526 |
+| GPL-3 | 35.149 | 9.349 | 124.257 | 32.729 | 32.722 |
+| JPEG | 196.653 | 170.048 | 709.081 | 198.967 | 198.665 |
+| Acak OS | 1.048.576 | 1.048.609 | 3.789.361 | 1.058.591 | 1.058.197 |
+| Pola periodik | 786.432 | — | — | 62 | 62 |
+| Pola dengan koreksi berkala | 786.432 | — | — | 1.373 | 124 |
+
+**Seluruh sampel pulih identik.** Angka V7 dan V8 berasal dari laporan historis, sedangkan dua pola terakhir merupakan kontrol baru. V9 mengurangi biaya pemetaan dibanding V8 untuk semua sampel historis, tanpa file acuan eksternal. V7 masih menghasilkan resep lebih kecil pada keempat file tersebut. Kompresor umum juga lebih efisien pada sampel historis. Khusus data acak, V9 menurunkan biaya resep 72,07% dari V8 wallpaper, tetapi masih 0,92% di atas ukuran asli.
+
+V9 menunjukkan bahwa sebagian struktur posisi dapat dijelaskan dengan angka yang ringkas. Karena alfabetnya tetap, tidak ada informasi khusus target di dalam kamus. Resep posisi tetap menyampaikan informasi susunan. Regenerasi identik dan efektivitas ukuran dinilai terpisah. [Metode, pembanding kompresor, dan batas penelitian](reports/hasil_v9.md) · [Data V9](reports/v9.csv).
+
 ### Hasil V8
 
 V8 hanya boleh mengambil potongan kamus dan mengulanginya. Parameter **k** menentukan panjang minimum setiap potongan. Jika tersisa satu byte saja, V8 melaporkan kekurangannya dan tidak membuat resep. Tabel menunjukkan hasil pada **k = 2**. Setiap angka ukuran resep berarti hasil sudah dibandingkan byte demi byte oleh penguji.
@@ -220,11 +243,23 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-Langkah berikutnya adalah menetapkan kamus sebelum memilih sampel baru dan mengukur berapa banyak rujukan yang bisa digantikan oleh satu aturan. Mesin V8 saat ini hanya menyalin dan mengulang rentang kamus. Untuk kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+V9 menyediakan eksperimen dengan alfabet tetap dan pemetaan posisi; V8 tetap menjadi pembanding kontribusi kamus eksternal. Tahap berikutnya dapat meneliti pola lintas simbol, blok, dan aturan geometris yang menjelaskan lebih banyak posisi sekaligus. Uji dengan sampel baru dan laporkan perbandingan terhadap metode umum. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+### Menjalankan DRT V9
+
+Gunakan Python 3.8 atau lebih baru dari direktori utama. V9 hanya memerlukan pustaka standar dan tidak membutuhkan file kamus. Untuk membuat resep, berikan file sumber; pemulih cukup menerima resep.
+
+```bash
+python3 drt_v9.py buat examples/pesan_v8.txt pesan.drt9
+python3 drt_v9.py pulihkan pesan.drt9 hasil-v9.txt
+cmp examples/pesan_v8.txt hasil-v9.txt
+```
+
+Tambahkan opsi `--plain` pada perintah `buat` untuk menonaktifkan pembungkus kompresi atas aliran angka. Nama keluaran harus baru. Batas target prototipe adalah 8 MiB. [Cara mengulangi pengujian](reports/hasil_v9.md).
 
 ### Menjalankan DRT V8
 
@@ -302,6 +337,9 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [drt_v9.py](drt_v9.py) | Regenerasi dengan resep posisi dan alfabet Base64 tetap. |
+| [Uji V9](tests/test_drt_v9.py) · [Pengukuran](tools/benchmark_v9.py) | Uji formula dan perbandingan ukuran. |
+| [Laporan V9](reports/hasil_v9.md) · [CSV](reports/v9.csv) | Hasil, metode, dan 48 kandidat per sampel. |
 | [drt_v8.py](drt_v8.py) | Pembuatan resep, audit dan pemulihan tanpa literal. |
 | [Uji V8](tests/test_drt_v8.py) · [Pengukuran](tools/benchmark_v8.py) | Pemeriksaan otomatis dan pengulangan eksperimen V8. |
 | [Laporan V8](reports/hasil_v8.md) · [CSV](reports/v8.csv) | Format, metode, hasil dan keterbatasan. |
@@ -315,4 +353,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji satu definisi operasional regenerasi murni melalui rujukan rentang kamus. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.

@@ -14,6 +14,10 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
+**V9 development.** The V8 findings led to a positional experiment with a fixed 64-element Base64 alphabet. The receiver needs the program and numeric recipe without an additional dictionary file. Six samples reconstructed exactly, including four historical files and two synthetic patterns. The 1 MiB random sample used a 1,058,197-byte recipe, while a 786,432-byte repeating pattern used a 62-byte recipe. Effectiveness depends on target structure.
+
+[Try V9](#run-drt-v9) · [V9 results](#v9-results) · [V9 report in Indonesian](reports/hasil_v9.md)
+
 **DRT V8 is available.** With a PNG wallpaper as the dictionary and a two-byte minimum reference length, the receiver reconstructed a CSV file, license text, a JPEG and random bytes exactly. All four recipes were larger than their targets. At minimum lengths of four or eight bytes, all four targets had gaps.
 
 [Try V8](#start-with-the-included-examples) · [V8 results](#v8-results) · [Full report in Indonesian](reports/hasil_v8.md)
@@ -176,6 +180,25 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V9 results
+
+V8 led to a new question. If the dictionary is only a symbol address table, is an external dictionary file useful? V9 uses the 64 standard Base64 characters already built into the program. Each element has an ID from 0 to 63. The recipe describes where to place each element. Base64 padding is recovered from the original length.
+
+For example, the positions of A in `ABACABAC` are 0, 2, 4 and 6 (zero-based). The formula 2n describes these four positions for n from 0 to 3. The V9 program explores equal gaps, periodic gaps, positional deltas and Rice coding. It also tests positions relative to unfilled slots and compression of the numeric streams. Each sample is tested with 48 candidates.
+
+| Target | Original bytes | V7 bytes | V8 wallpaper bytes | V9 without additional compression | Best V9 bytes |
+|---|---:|---:|---:|---:|---:|
+| CSV | 67,924 | 8,428 | 238,185 | 53,930 | 52,526 |
+| GPL-3 | 35,149 | 9,349 | 124,257 | 32,729 | 32,722 |
+| JPEG | 196,653 | 170,048 | 709,081 | 198,967 | 198,665 |
+| OS random | 1,048,576 | 1,048,609 | 3,789,361 | 1,058,591 | 1,058,197 |
+| Periodic pattern | 786,432 | — | — | 62 | 62 |
+| Pattern with periodic corrections | 786,432 | — | — | 1,373 | 124 |
+
+**Every sample reconstructed byte for byte.** V7 and V8 sizes are historical results; the last two rows are new controls. V9 reduces the mapping cost relative to V8 on all historical samples without an external reference file. V7 still produces smaller recipes on all four historical files. General-purpose compressors also perform better on the historical samples. The random file's V9 recipe is 72.07% smaller than the V8 wallpaper recipe, but 0.92% larger than the original file.
+
+V9 demonstrates that some positional structures admit compact numeric descriptions. The fixed alphabet contains no target-specific structure. The positional recipe still communicates arrangement information. Exact regeneration and size effectiveness are evaluated separately. [Methods, compressor comparison and limitations (Indonesian)](reports/hasil_v9.md) · [V9 data](reports/v9.csv).
+
 ### V8 results
 
 V8 can only copy dictionary ranges and repeat them. **k** is the minimum length of each reference. Even a one-byte gap prevents the encoder from issuing a recipe. The table shows **k = 2**. Every reported recipe size corresponds to a byte-for-byte match verified by the benchmark.
@@ -220,11 +243,23 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-Next steps include fixing dictionaries before choosing fresh targets and measuring how many references one rule can replace. V8 currently only copies and repeats dictionary ranges. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+V9 explores positional recipes with a fixed alphabet; V8 remains a reference case for external dictionary contributions. Future work can explore cross-symbol, block and geometric patterns that describe more positions jointly. Evaluate fresh samples and compare with established methods. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+### Run DRT V9
+
+Use Python 3.8 or later from the repository root. V9 uses the standard library and requires no dictionary file. Provide the original file to create the recipe; the receiver needs the recipe.
+
+```bash
+python3 drt_v9.py buat examples/pesan_v8.txt pesan.drt9
+python3 drt_v9.py pulihkan pesan.drt9 hasil-v9.txt
+cmp examples/pesan_v8.txt hasil-v9.txt
+```
+
+Add `--plain` to the `buat` command to disable additional compression of the numeric stream. Use fresh output names. The prototype limits targets to 8 MiB. [Reproduce the experiments (Indonesian)](reports/hasil_v9.md).
 
 ### Run DRT V8
 
@@ -302,6 +337,9 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [drt_v9.py](drt_v9.py) | Position recipes using the fixed Base64 alphabet. |
+| [V9 tests](tests/test_drt_v9.py) · [Benchmark](tools/benchmark_v9.py) | Formula tests and size comparison. |
+| [V9 report](reports/hasil_v9.md) · [CSV](reports/v9.csv) | Findings, methods and 48 candidates per sample. |
 | [drt_v8.py](drt_v8.py) | Literal-free recipe creation, audit and recovery. |
 | [V8 tests](tests/test_drt_v8.py) · [Benchmark](tools/benchmark_v8.py) | Automated checks and experiment reproduction. |
 | [V8 report](reports/hasil_v8.md) · [CSV](reports/v8.csv) | Format, methods, findings and limitations. |
@@ -315,4 +353,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests one operational definition of pure regeneration through dictionary spans. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
