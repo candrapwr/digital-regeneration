@@ -14,6 +14,10 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
+**V11-B looks for one rule that describes many addresses.** Imagine there are several ways to build the same part of a photograph. The computer can choose a combination that makes the next step predictable. For example, move forward one entry in the font table and back one in the wallpaper table for every new block. While that pattern holds, the receiver needs just the starting addresses, steps and count.
+
+[Try V11-B](#run-drt-v11-b) · [V11-B results](#v11-b-results) · [Full report in Indonesian](reports/hasil_v11b.md)
+
 **V10-D combines two local ingredients.** Imagine your friend's laptop already has some fonts and a wallpaper. Can those files help build a photograph your friend has never received? Each instruction selects a block from the fonts and another from the wallpaper. The receiver adds them to build part of the photograph. Small blocks worked for four files. Shuffling the ingredients also gave full coverage, leaving the value of their original arrangement open.
 
 [Try V10-D](#run-drt-v10-d) · [V10-D results](#v10-d-results) · [Full report in Indonesian](reports/hasil_v10d.md)
@@ -184,6 +188,27 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V11-B results
+
+When many address pairs produce the same block, can we choose a sequence that follows a rule? V11-B searches for two starting addresses and two fixed steps covering at least three consecutive blocks. Each generated pair must be exact. Blocks outside runs still use local address pairs. One block without a valid pair prevents packet creation.
+
+**Controlled example.** We deliberately built a 12,288-byte target with A starting at 4,000 and advancing by one, while B started at 6,000 and moved back by one. The sender received only the target and both ingredients. By changing 3,820 address choices, the search recovered one rule for 4,096 blocks. The packet fell from 13,855 to **119 bytes**. Shuffling the target blocks preserved the number of choices but eliminated all detected runs. That packet took 13,851 bytes.
+
+**Four historical files.** The first size column uses the first pair without formulas. The next two apply formulas to first pairs or allow alternative pairs. The final column counts blocks covered by alternative-mode rules where at least one address changes, excluding constant repeats.
+
+| Target | Block | V10-D bytes | First-pair formula bytes | Alternative-pair formula bytes | Blocks with moving addresses |
+|---|---|---:|---:|---:|---:|
+| Stocks.csv | 2×2 | 70,163 | 70,163 | 70,163 | 0 |
+| GPL-3 | 2×2 | 39,267 | 39,267 | 39,267 | 0 |
+| china.jpg | 2×2 | 219,615 | 219,617 | 219,620 | 3 |
+| OS random | 2×2 | 1,169,799 | 1,169,799 | 1,169,819 | 9 |
+| Stocks.csv | 1×4 | 55,837 | 56,500 | 56,447 | 3 |
+| GPL-3 | 1×4 | 28,331 | 28,370 | 28,370 | 0 |
+| china.jpg | 1×4 | 219,227 | 219,247 | 219,247 | 0 |
+| OS random | 1×4 | 1,169,811 | 1,169,811 | 1,169,827 | 15 |
+
+Every packet reconstructed exactly. **None of the four files improved on V10-D**, including with both ingredients shuffled. For 1×4 random data, new rules covered only 15 of 349,526 blocks. Recording those five short rules added 16 bytes. Automatic selection chose the packet without formulas in all historical configurations. [Method, costs and limitations (Indonesian)](reports/hasil_v11b.md) · [V11-B data](reports/v11b.csv).
+
 ### V10-D results
 
 V10-D lays out Base64 symbols in rows of 96 columns. For each target block, the sender searches for **two local block numbers**. The receiver adds the numbers at corresponding positions, wrapping around at 64. For example, 53 plus 18 gives 7. Each pair of addresses produces several symbols. The format has no per-cell correction values. One missing block prevents the program from issuing a recipe.
@@ -262,11 +287,26 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-V10-D explores the sum of two local blocks. Future work could seek rules for many address pairs at once and evaluate the same rules on shuffled ingredients. Evaluate fresh samples and compare with established methods. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+V11-B tested fixed steps on both addresses simultaneously. Future work could test a rule on one address at a time, count the full cost of the other address and use new targets. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+### Run DRT V11-B
+
+Run from the repository root. The sender needs Python, NumPy and a C++17 compiler available as `c++`. The program compiles the search helper in a temporary directory. The receiver needs only Python, NumPy, `drt_v10d.py`, `drt_v11b.py`, both ingredients and the packet. This example was tested with Python 3.12.16 and a fresh demo directory.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v11b.py --demo-dir demo11 > demo11.csv
+python3 drt_v11b.py buat demo11/formula demo11/a demo11/b demo11/paket --shape 1x4 --mode alt
+python3 drt_v11b.py audit demo11/paket demo11/a demo11/b
+python3 drt_v11b.py pulihkan demo11/paket demo11/a demo11/b demo11/hasil
+cmp demo11/formula demo11/hasil
+```
+
+The audit shows starting addresses 4,000 and 6,000, steps +1 and −1, and a length of 4,096 blocks. Replace `demo11/formula` with `demo11/permuted` and use a new output path to try the shuffled order. For other files, omit `--mode alt` to select the smallest of the three tested packets. Exit code 2 indicates missing blocks and no packet is written.
 
 ### Run DRT V10-D
 
@@ -371,6 +411,9 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [drt_v11b.py](drt_v11b.py) · [C++ search](tools/v11b_search.cpp) | Alternative pairs, formulas, recovery and audit. |
+| [V11-B tests](tests/test_drt_v11b.py) · [Benchmark](tools/benchmark_v11b.py) | Reference search, controls and historical comparisons. |
+| [V11-B report](reports/hasil_v11b.md) · [CSV](reports/v11b.csv) | Formula coverage and total packet sizes. |
 | [drt_v10d.py](drt_v10d.py) | Two-source block synthesis, recovery and address audit. |
 | [V10-D tests](tests/test_drt_v10d.py) · [Benchmark](tools/benchmark_v10d.py) | Synthetic examples and two-source controls. |
 | [V10-D report](reports/hasil_v10d.md) · [CSV](reports/v10d.csv) | Coverage, recipe sizes and shuffle controls. |
@@ -390,4 +433,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.

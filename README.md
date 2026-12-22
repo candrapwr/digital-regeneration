@@ -14,6 +14,10 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
+**V11-B mencari satu rumus untuk banyak alamat.** Bayangkan ada beberapa cara untuk membuat potongan foto yang sama. Komputer boleh memilih kombinasi yang memudahkan langkah berikutnya. Misalnya, setiap kali berpindah ke blok berikutnya, maju satu nomor di tabel font dan mundur satu nomor di tabel wallpaper. Jika pola itu terus cocok, penerima cukup mengetahui titik awal, langkah dan jumlah pengulangan.
+
+[Coba V11-B](#menjalankan-drt-v11-b) · [Hasil V11-B](#hasil-v11-b) · [Laporan lengkap](reports/hasil_v11b.md)
+
 **V10-D mencoba menggabungkan dua bahan lokal.** Bayangkan laptop temanmu punya sekumpulan font dan satu wallpaper. Bisakah keduanya dipakai untuk membentuk foto yang belum ia miliki? Dalam uji ini, setiap petunjuk memilih satu blok dari font dan satu blok dari wallpaper. Penerima menjumlahkan kedua blok untuk membuat bagian foto. Cara ini berhasil pada empat file dengan blok kecil. Mengacak bahan juga memberi cakupan penuh, sehingga manfaat susunan asli keduanya masih menjadi pertanyaan terbuka.
 
 [Coba V10-D](#menjalankan-drt-v10-d) · [Hasil V10-D](#hasil-v10-d) · [Laporan lengkap](reports/hasil_v10d.md)
@@ -184,6 +188,27 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V11-B
+
+Jika sebuah blok bisa dihasilkan oleh banyak pasangan, bisakah kita memilih alamat yang membentuk barisan? V11-B mencari dua alamat awal dan dua langkah tetap untuk setidaknya tiga blok berurutan. Setiap pasangan yang dihasilkan harus tepat. Blok di luar rumus tetap memakai pasangan alamat lokal. Bila satu blok tidak memiliki pasangan, program menolak membuat paket.
+
+**Contoh terkontrol.** Kami sengaja membangun target 12.288 byte dengan alamat A mulai dari 4.000 dan naik satu, sementara B mulai dari 6.000 dan turun satu. Pengirim hanya diberi target dan kedua bahan. Setelah mengganti 3.820 pilihan alamat, pencari menemukan kembali satu rumus untuk 4.096 blok. Paket turun dari 13.855 menjadi **119 byte**. Setelah urutan blok target diacak, jumlah pilihan tetap sama dan tak ada rumus yang ditemukan. Paketnya 13.851 byte.
+
+**Empat file historis.** Kolom pertama setelah bentuk blok memakai pasangan pertama tanpa rumus. Dua kolom berikutnya menerapkan rumus pada pasangan pertama atau membolehkan pilihan alternatif. Kolom terakhir menghitung blok yang dicakup rumus dengan setidaknya satu alamat berubah. Pengulangan pasangan yang sama tidak masuk hitungan ini.
+
+| Target | Blok | V10-D (byte) | Rumus pada pasangan pertama (byte) | Rumus dengan alternatif (byte) | Blok dengan alamat bergerak |
+|---|---|---:|---:|---:|---:|
+| Stocks.csv | 2×2 | 70.163 | 70.163 | 70.163 | 0 |
+| GPL-3 | 2×2 | 39.267 | 39.267 | 39.267 | 0 |
+| china.jpg | 2×2 | 219.615 | 219.617 | 219.620 | 3 |
+| Acak OS | 2×2 | 1.169.799 | 1.169.799 | 1.169.819 | 9 |
+| Stocks.csv | 1×4 | 55.837 | 56.500 | 56.447 | 3 |
+| GPL-3 | 1×4 | 28.331 | 28.370 | 28.370 | 0 |
+| china.jpg | 1×4 | 219.227 | 219.247 | 219.247 | 0 |
+| Acak OS | 1×4 | 1.169.811 | 1.169.811 | 1.169.827 | 15 |
+
+Semua paket menghasilkan file identik. **Tidak ada penghematan terhadap V10-D pada empat file ini**, termasuk setelah kedua bahan diacak. Pada data acak 1×4, rumus baru hanya mencakup 15 dari 349.526 blok. Menyimpan lima rumus pendek itu menambah 16 byte. Mode otomatis memilih paket tanpa rumus pada semua konfigurasi historis. [Cara kerja, perhitungan biaya dan keterbatasan](reports/hasil_v11b.md) · [Data V11-B](reports/v11b.csv).
+
 ### Hasil V10-D
 
 V10-D menata simbol Base64 menjadi baris selebar 96 kolom. Untuk setiap blok target, pengirim mencari **dua nomor blok lokal**. Penerima menjumlahkan angka yang letaknya sama pada kedua blok. Hitungan kembali ke nol setiap mencapai 64. Misalnya, 53 ditambah 18 menghasilkan 7. Satu pasangan alamat membentuk beberapa simbol sekaligus. Tidak ada angka koreksi per sel. Satu blok yang gagal membuat program menolak menerbitkan resep.
@@ -262,11 +287,26 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-V10-D menguji penjumlahan dua blok lokal. Tahap berikutnya dapat mencari aturan yang menjelaskan banyak pasangan alamat sekaligus dan membandingkannya dengan aturan yang sama pada bahan acak. Uji dengan sampel baru dan laporkan perbandingan terhadap metode umum. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+V11-B menguji langkah tetap pada dua alamat sekaligus. Tahap berikutnya dapat menguji rumus pada satu alamat, menghitung biaya penuh alamat lainnya dan memakai target baru. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+### Menjalankan DRT V11-B
+
+Jalankan dari akar repositori. Pengirim memerlukan Python, NumPy dan kompiler C++17 yang tersedia sebagai `c++`. Program mengompilasi pencari di direktori sementara. Penerima hanya memerlukan Python, NumPy, `drt_v10d.py`, `drt_v11b.py`, kedua bahan dan paket. Uji ini memakai Python 3.12.16 dan direktori contoh baru.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v11b.py --demo-dir demo11 > demo11.csv
+python3 drt_v11b.py buat demo11/formula demo11/a demo11/b demo11/paket --shape 1x4 --mode alt
+python3 drt_v11b.py audit demo11/paket demo11/a demo11/b
+python3 drt_v11b.py pulihkan demo11/paket demo11/a demo11/b demo11/hasil
+cmp demo11/formula demo11/hasil
+```
+
+Audit menunjukkan alamat awal 4.000 dan 6.000, langkah +1 dan −1, serta panjang 4.096 blok. Ganti `demo11/formula` dengan `demo11/permuted` dan gunakan nama paket baru untuk mencoba urutan acak. Untuk file lain, hilangkan `--mode alt` agar program otomatis memilih paket terkecil dari tiga kandidat yang diuji. Kode keluar 2 berarti ada blok yang belum bisa dibentuk dan tidak ada paket yang ditulis.
 
 ### Menjalankan DRT V10-D
 
@@ -371,6 +411,9 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [drt_v11b.py](drt_v11b.py) · [Pencari C++](tools/v11b_search.cpp) | Pasangan alternatif, rumus, pemulihan dan audit. |
+| [Uji V11-B](tests/test_drt_v11b.py) · [Pengukuran](tools/benchmark_v11b.py) | Pencarian acuan, kontrol dan perbandingan historis. |
+| [Laporan V11-B](reports/hasil_v11b.md) · [CSV](reports/v11b.csv) | Cakupan rumus dan ukuran paket lengkap. |
 | [drt_v10d.py](drt_v10d.py) | Sintesis dari dua blok lokal, pemulihan dan audit alamat. |
 | [Uji V10-D](tests/test_drt_v10d.py) · [Pengukuran](tools/benchmark_v10d.py) | Contoh sintetis dan pembanding untuk dua sumber lokal. |
 | [Laporan V10-D](reports/hasil_v10d.md) · [CSV](reports/v10d.csv) | Cakupan, ukuran resep dan kontrol pengacakan. |
@@ -390,4 +433,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. V11-B mencari barisan aritmetika pada pasangan alternatif. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
