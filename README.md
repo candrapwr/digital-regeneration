@@ -8,9 +8,13 @@ Bayangkan kamu ingin mengirim sebuah foto ke teman di kota lain. Temanmu belum p
 
 **Mungkinkah sebagian bahan untuk menyusun foto itu sudah ada di laptop temanmu, tersebar di dalam file yang sama sekali tidak berhubungan dengan foto tersebut?**
 
-Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital*. Proyek ini menyelidiki apa yang bisa dibangun kembali di tempat tujuan, apa yang masih harus dikirim, dan kapan resep untuk menyusunnya cukup pendek sehingga layak digunakan.
+Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
-[Contoh sehari-hari](#dua-orang-dua-buku-resep-satu-pesan) · [Cara kerja](#apa-yang-berpindah-di-antara-dua-komputer) · [Hasil penelitian](#sampai-mana-penelitian-ini) · [Panduan penggunaan](#mulai-dengan-contoh-yang-tersedia)
+**Gagasan utamanya adalah membentuk kembali sebuah objek digital di tempat lain dengan memanfaatkan elemen yang sudah tersedia di tempat tujuan.** Kita ingin mengetahui seberapa jauh penerima bisa membangun objek itu secara mandiri hanya dengan mengikuti petunjuk, serta informasi tambahan apa yang masih diperlukan. Penghematan ukuran kiriman adalah salah satu manfaat yang ingin dicapai dari proses tersebut.
+
+DRT berangkat dari sebuah gagasan konseptual yang sedang dieksplorasi melalui eksperimen. Nama teori ini merupakan identitas penelitian, dengan kebaruan ilmiah yang masih perlu dibuktikan.
+
+[Contoh sehari-hari](#dua-orang-dua-buku-resep-satu-pesan) · [Cara kerja](#apa-yang-berpindah-di-antara-dua-komputer) · [Ukuran keberhasilan](#bagaimana-keberhasilan-drt-diukur) · [Hasil penelitian](#sampai-mana-penelitian-ini) · [Panduan penggunaan](#mulai-dengan-contoh-yang-tersedia)
 
 ## Dari mana ide ini muncul?
 
@@ -18,7 +22,7 @@ Inspirasinya datang dari adegan regenerasi sel dalam film fiksi ilmiah. Bayangka
 
 Sekarang bayangkan benda itu adalah sebuah file. Kalau kita bisa membacakan petunjuk kepada komputer di tempat lain, **seberapa sedikit yang perlu kita katakan agar komputer itu bisa membuat salinan yang persis sama?**
 
-Ada satu syarat penting. Kalau yang dikirim sebuah foto, dua gambar yang tampak sama di layar masih bisa menyimpan data yang berbeda. Misalnya, tanggal pengambilan yang tersimpan di dalam foto bisa berubah. Bagi DRT, satu perbedaan sekecil itu pun berarti pemulihan belum berhasil.
+Dalam ruang lingkup DRT saat ini, identitas objek ditentukan oleh seluruh isi file. Kalau yang dikirim sebuah foto, dua gambar yang tampak sama di layar masih bisa menyimpan data yang berbeda. Misalnya, tanggal pengambilan yang tersimpan di dalam foto bisa berubah. Bagi DRT, satu perbedaan sekecil itu pun berarti regenerasi identik belum tercapai.
 
 ## Dua orang, dua buku resep, satu pesan
 
@@ -59,7 +63,15 @@ flowchart TD
     B --> F["Salinan dengan isi yang sama persis"]
 ```
 
-Komputer B sudah memiliki kamusnya sebelum menerima resep. Ia tidak perlu membuka file asli di komputer A. File di A tetap utuh, dan B menghasilkan salinan baru. Urutan langkah yang jelas membuat B tahu persis apa yang harus ditulis, tanpa perlu menebak.
+Komputer B sudah memiliki kamusnya sebelum menerima resep. Setelah menerima resep yang lengkap, ia tidak perlu lagi membuka file asli di komputer A. File di A tetap utuh, dan B membentuk salinan melalui proses lokal. Urutan langkah yang jelas membuat B tahu persis apa yang harus ditulis, tanpa perlu menebak.
+
+### Apa maksudnya objek baru yang identik?
+
+Ada dua hal yang dapat dibedakan. **Identitas isi** menjawab apakah hasilnya sama persis dengan file sumber. **Cara pembentukan** menjelaskan dari mana setiap bagian hasil diperoleh.
+
+File yang dibentuk di B merupakan salinan baru di lokasi berbeda. Tujuannya adalah agar sebanyak mungkin bagian hasil berasal dari sumber daya yang memang sudah tersedia di B atau dari aturan yang bisa dijalankan di sana. Sekadar menghasilkan file baru di B belum menunjukkan keberhasilan pemanfaatan lokal karena transfer file biasa juga menghasilkan salinan baru.
+
+Apabila sumber memuat metadata internal seperti EXIF, komentar, atau tanggal yang tersimpan di dalam file, hasil regenerasi identik harus mempertahankannya. DRT tidak bertujuan menghapus jejak asal, membersihkan metadata, atau membuat variasi dari objek sumber.
 
 ### Kalau kedua komputer punya bahan yang sama, mengapa masih perlu resep?
 
@@ -77,43 +89,68 @@ Itu contoh ketika hubungan kedua file sudah jelas. **Pertanyaan yang ingin dijel
 
 ### Apa hubungannya dengan kompresi?
 
-DRT memulai pencarian dengan melihat apa yang sudah dimiliki penerima. Kompresi membantu memperpendek informasi yang masih harus dikirim, termasuk daftar petunjuknya. Kedua gagasan ini beririsan. Sejumlah teknik kompresi juga sudah memanfaatkan kamus bersama.
+DRT membawa sudut pandang pembentukan objek. Pertanyaan pertamanya adalah *bahan apa yang sudah ada di komputer tujuan, dan bagaimana bahan itu bisa disusun menjadi objek yang kita inginkan?*
 
-Karena itu, ada dua pertanyaan terpisah untuk setiap hasil.
+Kompresi dapat digunakan untuk memperpendek informasi tambahan, daftar posisi, dan petunjuk yang harus dikirim. Sejumlah teknik kompresi serta pengodean diferensial yang sudah ada juga menggunakan data acuan bersama. Secara matematis, keduanya berkaitan karena resep tetap membawa informasi yang diperlukan untuk menentukan isi target.
 
-- **Apakah file berhasil dibangun kembali?** Setiap byte hasil harus sama dengan sumbernya.
-- **Apakah pengiriman menjadi lebih hemat?** Hitung seluruh resep, termasuk bagian baru, koreksi, dan biaya menyediakan kamus jika penerima belum memilikinya.
+V7 masih dapat menyertakan potongan data sumber secara langsung (*literal*) jika tidak menemukan petunjuk yang lebih baik. Bahkan pada data acak, paket terpilih bisa berisi seluruh data asli beserta header. Hasil seperti itu tetap bisa memulihkan isi file secara tepat, tetapi belum menunjukkan keberhasilan pemanfaatan bahan lokal.
+
+Arah eksplorasi DRT adalah mencari lebih banyak cara membentuk isi dari elemen lokal dan aturan yang sudah diketahui. Target jangka panjangnya adalah menemukan resep yang mampu menjelaskan semakin banyak bagian objek tanpa mengirim ulang bagian tersebut.
+
+## Bagaimana keberhasilan DRT diukur?
+
+Yang pertama kali perlu dijawab adalah apakah objek berhasil dibentuk kembali secara identik, kemudian sejauh mana pembentukannya mengandalkan bahan lokal. Efisiensi pengiriman dan biaya komputasi menentukan apakah pendekatan itu berguna dalam praktik.
+
+| Aspek | Pertanyaan penelitian | Cara menilainya |
+|---|---|---|
+| Ketepatan identitas | Apakah objek yang dihasilkan sama persis? | Bandingkan setiap byte dengan file sumber. Laporkan jumlah file yang pulih identik terhadap seluruh percobaan. |
+| Pemanfaatan sumber daya lokal | Seberapa banyak pembentukan hasil benar-benar menggunakan bahan yang sudah tersedia? | Catat rentang yang diambil dari kamus, penggunaan aturan pembentukan, serta data baru yang harus didekode dari resep. Bandingkan juga hasil memakai acuan bersama dengan metode yang setara tanpa acuan. |
+| Kemandirian proses pemulihan | Dapatkah penerima membentuk file menggunakan resep dan sumber daya lokalnya saja? | Jalankan penerima tanpa akses ke file sumber. Pastikan seluruh input tambahan tercatat. |
+| Reproduksibilitas | Apakah kondisi awal dan instruksi yang sama menghasilkan isi identik? | Ulangi pemulihan pada lingkungan komputasi berbeda dengan resep dan sumber daya yang sama. |
+| Efisiensi | Apakah manfaatnya sepadan dengan pekerjaan yang diperlukan? | Hitung ukuran resep, biaya menyiapkan kamus dan program, waktu, serta kebutuhan memori. |
+
+Ketepatan isi merupakan syarat mutlak. Kemandirian pemulihan juga berlaku pada banyak sistem kompresi, sehingga manfaat khusus kamus lokal perlu diukur secara terpisah. Ukuran resep saja belum menjelaskan dari mana isi hasil terbentuk.
+
+**Status pengukuran saat ini.** Laporan V1–V7 terutama mencatat ketepatan isi dan ukuran paket. Pengujian lokal menggunakan proses terpisah. Besarnya kontribusi kamus baru diukur pada beberapa kondisi terkontrol. Rincian asal setiap byte hasil, penggunaan RAM, dan reproduksibilitas pada perangkat fisik berbeda merupakan arah penelitian lanjutan. Tabel di atas adalah kerangka evaluasi yang diusulkan, belum seluruhnya menjadi fitur pengukuran V7.
 
 ## Ketika bahan sama tetapi urutannya berubah
 
 Satu percobaan memakai target tetap berukuran **4.096 byte**. Kami menyiapkan tiga kamus berukuran sama. Setiap jenis byte muncul sama banyak di ketiga kamus. Yang berubah hanya susunannya. Pada setiap putaran, A dan B memakai salinan kamus yang identik.
 
-| Kondisi bahan yang tersedia | Ukuran resep | Hasil pemulihan |
-|---|---:|---|
-| Seluruh target ada dalam satu rentang kamus | **35 byte** | Identik |
-| Sebanyak 41 posisi dalam rentang itu ditukar dengan bagian lain | **169 byte** | Identik |
-| Seluruh isi kamus diacak | **4.129 byte** | Identik |
+| Kondisi bahan yang tersedia | Posisi yang cocok | Hasil regenerasi | Ukuran resep |
+|---|---:|---|---:|
+| Seluruh target ada dalam satu rentang kamus | 4.096 | **Identik** | 35 byte |
+| Sebanyak 41 posisi dalam rentang itu ditukar dengan bagian lain | 4.055 | **Identik** | 169 byte |
+| Seluruh isi kamus diacak | 9 | **Identik** | 4.129 byte |
 
-Pada kondisi pertama, petunjuknya cukup singkat, seperti meminta teman membuka satu halaman. Pada kondisi kedua, penerima juga perlu tahu apa yang harus diperbaiki. Pada kondisi terakhir, paketnya justru **33 byte lebih besar** daripada file asli.
+Kolom posisi cocok dihitung pada rentang target yang sama di setiap kamus. Pada kondisi pertama, petunjuknya cukup singkat, seperti meminta teman membuka satu halaman. Pada kondisi kedua, penerima juga perlu tahu apa yang harus diperbaiki. Pada kondisi terakhir, tidak ditemukan resep yang menguntungkan. Ukuran paket akhirnya setara dengan seluruh data sumber ditambah header, sehingga **33 byte lebih besar** daripada file asli.
 
-Jadi, ketiga resep berhasil membangun ulang file. Hanya dua yang menghemat pengiriman. [Lihat data percobaan](reports/control.csv).
+Ketiga keluaran mencapai ketepatan isi. Namun, kondisi ketiga belum berhasil memanfaatkan kemiripan kamus untuk mengurangi informasi yang dikirim. Ini memperlihatkan mengapa kesamaan elemen dan keberhasilan pemulihan belum cukup untuk membuktikan manfaat regenerasi berbasis kamus. [Lihat data percobaan](reports/control.csv).
 
 ## Sampai mana penelitian ini?
 
 **Peta Base64 V7 sudah bisa membuat resep dan memulihkan file secara lokal.** Pengujian awal menyimulasikan dua komputer lewat proses dan folder terpisah di satu mesin Linux. Pengguna masih memindahkan paket sendiri. Program memulihkan seluruh isi file, termasuk informasi yang tersimpan di dalamnya. Nama file, izin akses, dan waktu modifikasi yang dicatat sistem operasi berada di luar cakupan.
 
-| Sampel | Ukuran asli | Resep V6 | Resep V7 | Hasil V7 |
-|---|---:|---:|---:|---|
-| Tabel angka, Stocks.csv | 67.924 | 37.519 | **8.428** | Hemat 87,59% |
-| Teks lisensi GPL-3 | 35.149 | 21.397 | **9.349** | Hemat 73,40% |
-| Foto, china.jpg | 196.653 | 196.278 | **170.048** | Hemat 13,53% |
-| Data acak dari sistem operasi | 1.048.576 | 1.048.613 | **1.048.609** | Bertambah 33 byte |
+### Ketepatan hasil
 
-Semua angka ukuran dalam byte. [Laporan V7](reports/hasil_peta_v7.md) mencatat bahwa keempat file pulih identik. Kedua sisi sudah memiliki program dan kamus font 16 MiB.
+Keempat sampel utama dapat dikembalikan ke isi aslinya secara identik (4 dari 4). Penerima menggunakan resep serta kamus identik di direktori terpisah. Pengujian belum dilakukan pada dua komputer fisik yang berbeda.
+
+### Ukuran paket hasil pencarian
+
+| Sampel | Regenerasi identik | Ukuran asli | Resep V6 | Resep V7 | Selisih dari asli |
+|---|---|---:|---:|---:|---:|
+| Tabel angka, Stocks.csv | Ya | 67.924 | 37.519 | 8.428 | −87,59% |
+| Teks lisensi GPL-3 | Ya | 35.149 | 21.397 | 9.349 | −73,40% |
+| Foto, china.jpg | Ya | 196.653 | 196.278 | 170.048 | −13,53% |
+| Data acak dari sistem operasi | Ya | 1.048.576 | 1.048.613 | 1.048.609 | +33 byte |
+
+Semua angka ukuran dalam byte. Kedua sisi sudah memiliki program dan kamus font 16 MiB. Angka ini mendokumentasikan biaya resep selama [percobaan V7](reports/hasil_peta_v7.md). Penghematan tidak langsung menunjukkan berapa persen objek dibentuk dari isi kamus.
 
 **Berapa banyak yang benar-benar terbantu oleh kamus?** Pada teks GPL-3, konfigurasi yang sama menghasilkan 9.707 byte tanpa contoh tulisan dari font dan 9.349 byte dengan contoh tersebut. Kamus membantu menghemat **358 byte**. Sebagian font ternyata memuat kalimat lisensi yang mirip. Pada tabel angka dan JPEG, penghematan terbesar berasal dari cara program membaca pola di dalam file itu sendiri.
 
-**Yang masih terbuka** adalah seberapa sering bahan yang benar-benar tidak berkaitan bisa membantu, berapa lama pencariannya, dan apakah penghematannya sepadan. Dengan kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada cara untuk menjamin semua file punya resep yang lebih kecil. [Baca riwayat dan batas penelitian](docs/RIWAYAT.md).
+### Batas penelitian dan tahap berikutnya
+
+**Yang masih terbuka** adalah seberapa sering bahan yang benar-benar tidak berkaitan bisa membantu, berapa lama pencariannya, dan apakah penghematannya sepadan. Satu langkah lanjutan adalah membuat pencatatan yang menunjukkan kontribusi rentang kamus, aturan pembentukan, dan informasi yang berasal dari resep. Langkah lain adalah membandingkan pemulihan dengan dan tanpa kamus menggunakan model dan anggaran waktu yang setara. Dengan kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada cara untuk menjamin semua file punya resep yang lebih kecil. [Baca riwayat dan batas penelitian](docs/RIWAYAT.md).
 
 ---
 
@@ -143,7 +180,7 @@ Buka [ilustrasi posisi Base64](examples/posisi-base64.html) di peramban lokal. G
 python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64 --hanya-hemat
 ```
 
-Jika paket dibuat, pindahkan `kirim.p64` ke komputer B. Jika program melewati penulisan karena ukuran, kirim file asli. Pilih nama paket yang belum ada.
+Jika paket dibuat, pindahkan `kirim.p64` ke komputer B. Jika program melewati penulisan karena ukuran, kirim file asli bila tujuanmu adalah transfer yang hemat. Untuk eksperimen regenerasi tanpa syarat penghematan, hilangkan opsi `--hanya-hemat` agar program juga dapat menulis paket yang lebih besar dari sumber. Gunakan nama paket yang belum ada.
 
 **Di komputer B**, gunakan salinan skrip yang identik.
 
@@ -155,7 +192,7 @@ Kamus dapat diganti dengan file lain. Jika kedua sisi memiliki `lama.csv`, gunak
 
 | Pilihan pengirim | Kegunaan |
 |---|---|
-| `--peta` | Batasi kandidat ke metode yang memakai kamus. |
+| `--peta` | Batasi pencarian ke jalur pemetaan kamus. Jalur ini masih dapat menyertakan data literal. |
 | `--tahap-v6` | Bandingkan resep V6 dan pengodean ulang instruksinya. |
 | `--lanjut lama.p64` | Mulai dari resep P64B–F yang cocok dengan target dan kamus. |
 | `--cepat` | Lewati pemindaian virtual V6 dan kurangi jumlah kandidat. |

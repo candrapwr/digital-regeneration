@@ -8,9 +8,13 @@ Imagine sending a photo to a friend in another city. Your friend has never recei
 
 **Could pieces of your photo already be scattered across files on your friend’s laptop, even in files that have nothing to do with photography?**
 
-That question inspired *Digital Regeneration Theory*. This project explores what a receiver can build locally, what the sender still has to provide, and when a recipe is short enough to be worth sending.
+That question inspired *Digital Regeneration Theory*, or DRT.
 
-[An everyday example](#two-people-two-cookbooks-one-message) · [How it works](#what-travels-between-the-computers) · [Research status](#current-research-status) · [Getting started](#start-with-the-included-examples)
+**The central idea is to recreate a digital object in another location using elements that are already available at the destination.** The research asks how much of the object the receiver can build locally by following instructions, and what additional information it still needs. Reducing the size of the transmission is one potential benefit of that process.
+
+DRT begins with a conceptual idea being explored through experiments. The name gives the research project an identity. Its scientific novelty remains to be established.
+
+[An everyday example](#two-people-two-cookbooks-one-message) · [How it works](#what-travels-between-the-computers) · [Evaluation](#how-is-drt-evaluated) · [Research status](#current-research-status) · [Getting started](#start-with-the-included-examples)
 
 ## Where the idea came from
 
@@ -18,7 +22,7 @@ The inspiration came from scenes of cell regeneration in science fiction. Imagin
 
 Now imagine that object is a file. If you could dictate instructions to a computer somewhere else, **how little could you say and still get an exact copy?**
 
-There is one important condition. Two photos can look identical on screen while the date stored inside one of them has changed. Even that small difference would count as a failed reconstruction here.
+In the current scope of DRT, identity means that every byte of the file contents matches. Two photos can look identical on screen while the date stored inside one of them has changed. Even that small difference means exact regeneration has not been achieved.
 
 ## Two people, two cookbooks, one message
 
@@ -59,7 +63,15 @@ flowchart TD
     B --> F["An exact copy of the file contents"]
 ```
 
-Computer B already has its dictionary when the recipe arrives. It needs no access to the original file on computer A. The original stays intact and B creates a new copy. The recipe tells B exactly what to write without any guesswork.
+Computer B already has its dictionary when the recipe arrives. Once it has the complete recipe, it needs no access to the original file on computer A. The original stays intact and B creates a copy through a local process. The recipe tells B exactly what to write without any guesswork.
+
+### What does a new, identical object mean?
+
+**Identity of content** describes whether the output exactly matches the source file. **The method of construction** describes where each part of the output came from.
+
+The file created on B is a new instance in another location. The aim is to derive as much of it as possible from resources already present on B or rules it can execute locally. Creating a new file on B does not by itself demonstrate local resource reuse because conventional file transfer also creates a new copy.
+
+If the source contains internal metadata such as EXIF, comments or embedded dates, exact regeneration must preserve it. DRT does not aim to erase provenance, sanitize metadata or create a modified version of the source object.
 
 ### If both computers have the ingredients, why send a recipe?
 
@@ -77,43 +89,68 @@ The connection between those two files is clear. **The more ambitious question i
 
 ### How does this relate to compression?
 
-DRT starts by asking what the receiver already has. Compression can shorten the information that must still travel, including the instructions themselves. The two ideas overlap. Several established compression methods also use shared dictionaries.
+DRT approaches the problem from the perspective of constructing an object. Its first question is *what material does the receiving computer already possess, and how can that material be assembled into the object we want?*
 
-Each result therefore answers two separate questions.
+Compression can shorten the additional information, lists of positions and instructions that must travel. Established compression and delta encoding methods also use shared reference data. The ideas have a mathematical connection because the recipe still carries information required to determine the target contents.
 
-- **Did the receiver reconstruct the file?** Every byte of the output must match the source.
-- **Did it cost less to send?** Count the whole recipe, including new data, corrections and any cost of supplying a dictionary the receiver did not already have.
+V7 can still send pieces of the source directly as *literals* when it finds no better instructions. For random data, the selected packet can even contain the entire original payload plus a header. Such a packet still enables exact recovery, but it does not demonstrate successful use of local materials.
+
+The direction of DRT research is to explore more ways to build the contents from local elements and known rules. Its long-term goal is to find recipes that describe more of the object without transmitting those parts again.
+
+## How is DRT evaluated?
+
+The first question is whether the object can be recreated exactly. The next is how much its construction relies on local materials. Transmission and computing costs determine whether the approach is useful in practice.
+
+| Aspect | Research question | Proposed measure |
+|---|---|---|
+| Content identity | Is the reconstructed object exact? | Compare every byte against the source. Report the number of exact recoveries out of all trials. |
+| Local resource use | How much does construction actually rely on materials already available? | Record spans copied from the dictionary, use of construction rules and new data decoded from the recipe. Compare results using shared references with equivalent methods without those references. |
+| Independent recovery | Can the receiver build the file using its recipe and local resources alone? | Run recovery without access to the source file. Record every additional input. |
+| Reproducibility | Do the same instructions and initial conditions yield identical content? | Repeat recovery in different computing environments using the same recipe and resources. |
+| Efficiency | Do the benefits justify the work involved? | Measure recipe size, dictionary and program setup costs, processing time and memory requirements. |
+
+Exact content is a strict requirement. Independent recovery is also a property of many compression systems, so the specific benefit of local dictionaries must be measured separately. Recipe size alone does not explain how the output was constructed.
+
+**Measurement status.** The V1–V7 reports primarily record exact recovery and packet sizes. Local tests used separate processes. Dictionary contributions have only been measured under a few controlled conditions. Tracking the origin of each reconstructed byte, measuring memory consumption and reproducing results on physically separate devices remain future research directions. This table is the proposed evaluation framework. V7 does not yet instrument all these measures.
 
 ## Same ingredients, different order
 
 One experiment kept a **4,096-byte** target fixed. We prepared three dictionaries of equal size. Each byte value appeared the same number of times across the three dictionaries. Only the arrangement changed. In each run, A and B had identical copies of that run’s dictionary.
 
-| Available material | Recipe size | Recovered file |
-|---|---:|---|
-| The entire target appeared in one continuous span | **35 bytes** | Identical |
-| 41 positions in that span were swapped with positions elsewhere | **169 bytes** | Identical |
-| The entire dictionary was shuffled | **4,129 bytes** | Identical |
+| Available material | Matching positions | Recovery | Recipe size |
+|---|---:|---|---:|
+| The entire target appeared in one continuous span | 4,096 | **Identical** | 35 bytes |
+| 41 positions in that span were swapped with positions elsewhere | 4,055 | **Identical** | 169 bytes |
+| The entire dictionary was shuffled | 9 | **Identical** | 4,129 bytes |
 
-The first case was like asking a friend to turn to one page. In the second, the receiver also needed to know what to correct. In the third, the packet was **33 bytes larger** than the original file.
+Matching positions are counted within the same target span in each dictionary. The first case was like asking a friend to turn to one page. In the second, the receiver also needed to know what to correct. In the third, no beneficial recipe was found. The selected packet was equivalent in size to the whole source payload plus a header, making it **33 bytes larger** than the original file.
 
-All three recipes reconstructed the file. Only two saved bandwidth. [See the recorded data](reports/control.csv).
+All three outputs achieved exact content recovery. However, the third condition did not find a useful way to exploit dictionary similarity to reduce transmitted information. Equal building blocks and successful recovery alone cannot establish the benefit of dictionary-based regeneration. [See the recorded data](reports/control.csv).
 
 ## Current research status
 
 **Peta Base64 V7 can create recipes and reconstruct files locally.** The original experiments simulated two computers using separate processes and directories on one Linux machine. Users still transfer the packet themselves. The program restores the entire file contents, including information stored inside the file. Filenames, permissions and filesystem timestamps are outside its scope.
 
-| Sample | Original | V6 recipe | V7 recipe | V7 result |
-|---|---:|---:|---:|---|
-| Numeric table, Stocks.csv | 67,924 | 37,519 | **8,428** | 87.59% smaller |
-| GPL-3 license text | 35,149 | 21,397 | **9,349** | 73.40% smaller |
-| Photo, china.jpg | 196,653 | 196,278 | **170,048** | 13.53% smaller |
-| OS random data | 1,048,576 | 1,048,613 | **1,048,609** | 33 bytes larger |
+### Exact recovery
 
-All sizes are in bytes. The [original V7 report](reports/hasil_peta_v7.md) records byte-for-byte recovery for all four inputs. Both sides already had the program and a 16 MiB font dictionary.
+All four main samples were recovered byte for byte (4 out of 4). The receiver used a recipe and an identical dictionary in a separate directory. The project has not yet tested recovery across two physically separate computers.
+
+### Packet sizes found during the search
+
+| Sample | Exact recovery | Original | V6 recipe | V7 recipe | Change from original |
+|---|---|---:|---:|---:|---:|
+| Numeric table, Stocks.csv | Yes | 67,924 | 37,519 | 8,428 | −87.59% |
+| GPL-3 license text | Yes | 35,149 | 21,397 | 9,349 | −73.40% |
+| Photo, china.jpg | Yes | 196,653 | 196,278 | 170,048 | −13.53% |
+| OS random data | Yes | 1,048,576 | 1,048,613 | 1,048,609 | +33 bytes |
+
+All sizes are in bytes. Both sides already had the program and a 16 MiB font dictionary. These figures document recipe costs from the [V7 experiments](reports/hasil_peta_v7.md). The savings do not directly measure the percentage of the object built from dictionary contents.
 
 **How much did the dictionary itself contribute?** For the GPL-3 sample, the same configuration produced 9,707 bytes without text samples from the fonts and 9,349 bytes with them. The dictionary saved **358 bytes**. Some fonts contained similar licensing language. For the numeric table and JPEG, most savings came from how the program modeled patterns inside the files themselves.
 
-**Open questions** include how often genuinely unrelated material can help, how long the search takes and whether the savings justify that work. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
+### Research boundaries and next steps
+
+**Open questions** include how often genuinely unrelated material can help, how long the search takes and whether the savings justify that work. A next step is to instrument the output to track the contribution of dictionary spans, construction rules and information decoded from the recipe. Another is to compare recovery with and without a dictionary using equivalent models and time budgets. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
 
 ---
 
@@ -143,7 +180,7 @@ Open the [Base64 position illustration](examples/posisi-base64.html) locally in 
 python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64 --hanya-hemat
 ```
 
-If a packet is written, transfer `kirim.p64` to computer B. If the program skips writing because of size, send the original instead. Use a fresh packet filename.
+If a packet is written, transfer `kirim.p64` to computer B. If writing is skipped because of size, send the original when efficient transfer is your objective. To experiment with regeneration irrespective of savings, omit `--hanya-hemat` so the program can also write packets larger than the source. Use a fresh packet filename.
 
 **On computer B**, use an identical copy of the script.
 
@@ -155,7 +192,7 @@ Other files can serve as dictionaries. If both computers have the same `lama.csv
 
 | Sender option | Effect |
 |---|---|
-| `--peta` | Restrict the search to dictionary-based methods. |
+| `--peta` | Restrict the search to dictionary mapping methods. These may still use literals. |
 | `--tahap-v6` | Compare V6 recipes with re-encoded V6 instructions. |
 | `--lanjut lama.p64` | Start from a matching P64B–F packet and dictionary. |
 | `--cepat` | Skip the V6 virtual search and try fewer candidates. |
