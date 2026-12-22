@@ -10,54 +10,59 @@ Imagine sending a photo to a friend in another city. Your friend has never recei
 
 That question inspired *Digital Regeneration Theory*, or DRT.
 
-**The central idea is to recreate a digital object in another location using elements that are already available at the destination.** The research asks how much of the object the receiver can build locally by following instructions, and what additional information it still needs. Reducing the size of the transmission is one potential benefit of that process.
+**The primary goal of DRT is pure regeneration (Pure Regeneration Mode): to reconstruct an entire digital object exactly at another location from elements already available there, without transmitting pieces of the source file as construction material.** The sender provides a recipe specifying how to select, process and assemble local elements. The receiver builds the object itself, even if it has never possessed the original file or an earlier version.
+
+Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
+
+**Research status:** this repository documents experiments with Resep64, Kamus OS and Peta Base64 through V7. These programs are exploratory stages that still permit hybrid methods carrying source data, and do not yet establish general success under Pure Regeneration Mode.
 
 DRT begins with a conceptual idea being explored through experiments. The name gives the research project an identity. Its scientific novelty remains to be established.
 
-[An everyday example](#two-people-two-cookbooks-one-message) · [How it works](#what-travels-between-the-computers) · [Evaluation](#how-is-drt-evaluated) · [Research status](#current-research-status) · [Getting started](#start-with-the-included-examples)
+[An everyday example](#two-people-two-cookbooks-one-message) · [How it works](#what-travels-between-the-computers) · [Pure regeneration](#pure-regeneration-mode) · [Evaluation](#how-is-drt-evaluated) · [Research status](#current-research-status) · [Getting started](#start-with-the-included-examples)
 
 ## Where the idea came from
 
 The inspiration came from scenes of cell regeneration in science fiction. Imagine a machine in a distant place that can rebuild an object using materials from its surroundings. The machine needs to know which materials to pick, how much of each to use, and exactly where each piece belongs.
 
-Now imagine that object is a file. If you could dictate instructions to a computer somewhere else, **how little could you say and still get an exact copy?**
+Now imagine that object is a file. If you could dictate instructions to a computer somewhere else, **could that computer build an identical object entirely from local materials, simply by following your instructions?**
 
 In the current scope of DRT, identity means that every byte of the file contents matches. Two photos can look identical on screen while the date stored inside one of them has changed. Even that small difference means exact regeneration has not been achieved.
 
 ## Two people, two cookbooks, one message
 
-You and a friend own the same edition of a cookbook. You’ve agreed to meet tomorrow morning. Now you need to tell your friend where and when. You find these lines in the book.
+You and a friend own the same edition of a cookbook, with identical page numbers. You want to ask your friend to buy fish at the market at seven. The book contains these lines.
 
-| Page | Line in the cookbook | Words you can reuse |
+| Page | Line in the cookbook | Available words |
 |---|---|---|
-| 8 | BUY FISH **AT THE MARKET** | Words 3 through 5 |
-| 21 | BAKE **AT** LOW HEAT | Word 2 |
-| 34 | CUT INTO **SEVEN** PIECES | Word 3 |
+| 8 | BUY FISH AT THE MARKET. | Words 1 through 5 |
+| 21 | BAKE AT LOW HEAT. | Word 2 |
+| 34 | CUT INTO SEVEN PIECES. | Word 3 |
 
-Try following these instructions as your friend would.
+Instead of sending the words of the message, provide these instructions:
 
-1. Write the word **MEET**.
-2. Take words 3 through 5 from the line on page 8.
-3. Take word 2 from the line on page 21, then word 3 from the line on page 34.
-4. Put one space between words and add a period at the end.
+1. Take words 1 through 5 from page 8, without the period.
+2. Take word 2 from page 21, then word 3 from page 34.
+3. Use a space from page 8 between each word, then take the period at the end of the line on page 8.
 
-> **MEET AT THE MARKET AT SEVEN.**
+Your friend constructs this message from their own book:
 
-The cookbook never contained your invitation. Your friend still managed to assemble five of the six words from their own copy. You supplied one new word, directions to the others, and a rule for putting them together.
+> **BUY FISH AT THE MARKET AT SEVEN.**
 
-For this short message, typing the sentence directly would have been quicker. Now imagine a single instruction could stand in for **a hundred pages** that both copies already share. When do the directions become cheaper to send than the material they describe?
+The cookbook never contained that complete message. Every element, including spaces and punctuation, comes from the book your friend already owns. You supplied only locations and assembly rules. This is a simple example of pure regeneration.
+
+The directions may be longer than the message they construct. That does not invalidate the regeneration. Further research seeks ways for one instruction to build longer portions, even when their ingredients are scattered.
 
 ## What travels between the computers?
 
 A *byte* is a small unit of data in a file. A program can look for identical sequences of bytes in two files, even if one holds a photo and the other holds a font. To identify a matching stretch, it can say where to start and how much to take.
 
-A **dictionary** is material deliberately chosen because both computers already have it. It could be an older file, a collection of fonts or even the DRT script itself. A **recipe** tells the receiver how to use those materials. It also carries any new pieces the receiver cannot produce locally.
+A **dictionary** is material deliberately chosen because both computers already have it. It could be an older file, a collection of fonts or even the DRT script itself. A **recipe** in pure regeneration tells the receiver how to select, process and assemble those materials. It does not supply pieces of the source content as a substitute for missing material.
 
 ```mermaid
 flowchart TD
-    A["Original file on computer A"] --> C["Find reusable pieces"]
+    A["Original file on computer A"] --> C["Find ways to construct all content"]
     D["A's dictionary"] --> C
-    C --> R["Recipe with locations, order and new pieces"]
+    C --> R["Recipe: locations and assembly rules"]
     R -->|"Sent to computer B"| B["Assemble the file on computer B"]
     E["B's identical dictionary"] --> B
     B --> F["An exact copy of the file contents"]
@@ -69,7 +74,9 @@ Computer B already has its dictionary when the recipe arrives. Once it has the c
 
 **Identity of content** describes whether the output exactly matches the source file. **The method of construction** describes where each part of the output came from.
 
-The file created on B is a new instance in another location. The aim is to derive as much of it as possible from resources already present on B or rules it can execute locally. Creating a new file on B does not by itself demonstrate local resource reuse because conventional file transfer also creates a new copy.
+The file created on B is a new instance with identical contents. In pure regeneration, the entire result must be derived from elements already present locally through construction instructions. Creating a new file on B does not by itself demonstrate DRT success.
+
+For example, emailing a photo also creates a new copy on the receiving computer, but its construction material is the photo content transmitted over the network. In pure regeneration, the photo is built from materials B already possessed before the recipe arrived, rather than photo content transmitted as raw data, Base64 or a compressed payload.
 
 If the source contains internal metadata such as EXIF, comments or embedded dates, exact regeneration must preserve it. DRT does not aim to erase provenance, sanitize metadata or create a modified version of the source object.
 
@@ -87,39 +94,67 @@ The laboratory on Earth arranges these pieces into a mosaic unlike any previousl
 
 What if the laboratory on Earth provided only instructions specifying which pieces to select, how to arrange them, and where to place each one? The laboratory on Mars could then build its own mosaic using materials it already has. The original mosaic would remain on Earth, while a new object with an identical arrangement would take shape on Mars.
 
-**This is the vision of DRT: to regenerate an object at another location using elements already available at that location.**
+**This is the vision of DRT: to regenerate an entire object at another location using elements already available there, without sending parts of the original object as material.**
 
 In the digital world, the mosaic can be any file. Its pieces are data elements scattered throughout local files, such as fonts, programs, and documents that may be entirely unrelated to the source object. The recipe specifies how these elements are to be selected, processed, and arranged to produce a result identical down to every byte.
 
-The central research question is how much of an object can be constructed using local resources and construction rules, even when the receiver has never possessed the original object. If part of its arrangement cannot be determined from the available materials and rules, the recipe must still carry additional information.
+The central research question is how the entire object can be constructed using local resources and construction rules, even when the receiver has never possessed the original object. The recipe must still carry the information that specifies the correct arrangement, but may not insert pieces of the source content as new material. If a construction method has not been found, the pure regeneration attempt has not succeeded.
 
 This illustration does not depend on network conditions or the distance between computers. Regeneration remains the primary goal, even if finding the recipe and constructing the object take longer. If the recipe ultimately becomes smaller than the original file, that is one indicator of the approach's effectiveness, rather than its sole purpose.
 
+## Pure Regeneration Mode
+
+Pure regeneration has been the aim of DRT from the outset. This term defines the requirements a construction method must satisfy, regardless of recipe size.
+
+### Principles of pure regeneration
+
+1. **Materials exist before the recipe is sent.** Both computers have an identical dictionary, prepared without inserting target content as a shortcut. It may be drawn from system files, fonts, programs or other documents unrelated to the target.
+2. **The recipe serves only as instructions.** It may contain addresses, lengths, order, repeat counts or parameters of agreed construction rules. No operation may directly append target content as literal data, including literals disguised through Base64, encryption or compression.
+3. **The entire result comes from local elements.** The receiver selects, reuses, arranges or processes dictionary elements using fixed rules. Transformations must not be used as a loophole to introduce target segments as new data parameters.
+4. **Identity must be exact.** The result must match the original file down to every byte, including metadata embedded in the file.
+5. **There is no fallback that transmits the source content.** If no pure recipe has been found, the process has not met the criteria of pure DRT. Hybrid results may be recorded as experimental reference cases.
+6. **Efficiency is evaluated separately.** The recipe may exceed the source in size and the search may take a long time. This may limit practical usefulness, but does not invalidate pure regeneration if the construction requirements are met.
+
+### Can random files be regenerated too?
+
+Constructively, if the dictionary contains all 256 possible byte values and each element can be reused, any finite file can be assembled by referencing the correct element for each position. This is a simple mathematical possibility, not evidence that V7 has already achieved it.
+
+Replacing each byte with a dictionary address can require as much information as the original file, or more. DRT's challenge is to find mapping structures, spans, patterns and rules that make instructions more effective than individual byte references. Base64 provides a uniform mapping alphabet, but does not itself create new patterns or reduce the necessary information.
+
+### Pure regeneration and hybrid experiments
+
+| Aspect | Pure Regeneration Mode (DRT goal) | V1–V7 (preliminary experiments) |
+|---|---|---|
+| Construction material | Entirely derived from local resources | Can combine local material with source data |
+| Recipe contents | Construction instructions and selection information | Instructions, parameters, models, and potentially literals |
+| When mapping is not found | The attempt has not succeeded | Fallback methods or original data are permitted |
+| Recipe size | Any size is permitted | Search prioritizes small packets |
+| Status | Research criteria; not yet implemented as a strict mode | Documented programs and experimental results |
+
+V1–V7 help explore mapping, patterns, corrections, address costs and shared dictionaries. Exact file recovery in earlier versions does not automatically demonstrate pure regeneration.
+
 ### How does this relate to compression?
 
-DRT approaches the problem from the perspective of constructing an object. Its first question is *what material does the receiving computer already possess, and how can that material be assembled into the object we want?*
+DRT prioritizes the origin of the material used to construct an object. In conventional transfer, the object's contents are transmitted. In conventional lossless compression, the contents are represented by a code that enables exact recovery. Some shared-information compression and dictionary-based coding techniques already use reference concepts that overlap with DRT.
 
-Compression can shorten the additional information, lists of positions and instructions that must travel. Established compression and delta encoding methods also use shared reference data. The ideas have a mathematical connection because the recipe still carries information required to determine the target contents.
-
-V7 can still send pieces of the source directly as *literals* when it finds no better instructions. For random data, the selected packet can even contain the entire original payload plus a header. Such a packet still enables exact recovery, but it does not demonstrate successful use of local materials.
-
-The direction of DRT research is to explore more ways to build the contents from local elements and known rules. Its long-term goal is to find recipes that describe more of the object without transmitting those parts again.
+Pure regeneration may compress its instruction list as long as that list still contains no target-content payload. However, calling something an instruction does not remove the information about the target. A recipe with one address per byte is mathematically similar to substitution coding. DRT does not claim to overcome information-theoretic limits, erase information about the target, or establish scientific novelty merely by excluding literals.
 
 ## How is DRT evaluated?
 
-The first question is whether the object can be recreated exactly. The next is how much its construction relies on local materials. Transmission and computing costs determine whether the approach is useful in practice.
+Primary success requires both exact content identity and construction of the entire contents from local elements without target literals. Transmission and computing costs then determine practical value.
 
 | Aspect | Research question | Proposed measure |
 |---|---|---|
 | Content identity | Is the reconstructed object exact? | Compare every byte against the source. Report the number of exact recoveries out of all trials. |
-| Local resource use | How much does construction actually rely on materials already available? | Record spans copied from the dictionary, use of construction rules and new data decoded from the recipe. Compare results using shared references with equivalent methods without those references. |
+| Regeneration purity | Is the entire result built from local elements without target literals? | Audit the recipe format and construction operations. Verify there is no raw or compressed target payload and each output byte can be traced to the dictionary or permitted operations on it. |
+| Local resource use | How effectively are existing materials used? | Record dictionary spans, repetitions, transformations and contributions of each method. Compare genuinely shared dictionaries with reference conditions. |
 | Independent recovery | Can the receiver build the file using its recipe and local resources alone? | Run recovery without access to the source file. Record every additional input. |
 | Reproducibility | Do the same instructions and initial conditions yield identical content? | Repeat recovery in different computing environments using the same recipe and resources. |
 | Efficiency | Do the benefits justify the work involved? | Measure recipe size, dictionary and program setup costs, processing time and memory requirements. |
 
-Exact content is a strict requirement. Independent recovery is also a property of many compression systems, so the specific benefit of local dictionaries must be measured separately. Recipe size alone does not explain how the output was constructed.
+Exact content and construction purity are strict requirements. Recipe size alone does not explain the origin of the construction material. Independent recovery is also a property of many compression systems, so the specific benefit of local dictionaries must be measured separately.
 
-**Measurement status.** The V1–V7 reports primarily record exact recovery and packet sizes. Local tests used separate processes. Dictionary contributions have only been measured under a few controlled conditions. Tracking the origin of each reconstructed byte, measuring memory consumption and reproducing results on physically separate devices remain future research directions. This table is the proposed evaluation framework. V7 does not yet instrument all these measures.
+**Measurement status.** The V1–V7 reports primarily record exact recovery and packet sizes. Local tests used separate processes. Dictionary contributions have only been measured under a few controlled conditions. A comprehensive no-literal audit, tracking the origin of every output byte, measuring memory consumption and reproducing results on physically separate devices remain future research directions. This table is the proposed evaluation framework. V7 does not yet instrument all these measures.
 
 ## Same ingredients, different order
 
@@ -133,26 +168,26 @@ One experiment kept a **4,096-byte** target fixed. We prepared three dictionarie
 
 Matching positions are counted within the same target span in each dictionary. The first case was like asking a friend to turn to one page. In the second, the receiver also needed to know what to correct. In the third, no beneficial recipe was found. The selected packet was equivalent in size to the whole source payload plus a header, making it **33 bytes larger** than the original file.
 
-All three outputs achieved exact content recovery. However, the third condition did not find a useful way to exploit dictionary similarity to reduce transmitted information. Equal building blocks and successful recovery alone cannot establish the benefit of dictionary-based regeneration. [See the recorded data](reports/control.csv).
+All three outputs achieved exact content recovery in the preliminary experiment. The third condition used a packet equivalent to the source data plus a header and did not meet the pure regeneration criteria. The other conditions have not been audited under strict pure regeneration rules. Equal building blocks and successful recovery alone cannot establish the benefit of dictionary-based regeneration. [See the recorded data](reports/control.csv).
 
 ## Current research status
 
-**Peta Base64 V7 can create recipes and reconstruct files locally.** The original experiments simulated two computers using separate processes and directories on one Linux machine. Users still transfer the packet themselves. The program restores the entire file contents, including information stored inside the file. Filenames, permissions and filesystem timestamps are outside its scope.
+**Peta Base64 V7 can create recipes and reconstruct files locally using a hybrid approach.** This is an exploratory result, not a claim that the Pure Regeneration Mode goal has been achieved. The original experiments simulated two computers using separate processes and directories on one Linux machine. Users still transfer the packet themselves. The program restores the entire file contents, including information stored inside the file. Filenames, permissions and filesystem timestamps are outside its scope.
 
 ### Exact recovery
 
-All four main samples were recovered byte for byte (4 out of 4). The receiver used a recipe and an identical dictionary in a separate directory. The project has not yet tested recovery across two physically separate computers.
+All four main samples were recovered byte for byte (4 out of 4). The receiver used a recipe and an identical dictionary in a separate directory. The project has not yet tested recovery across two physically separate computers. The 4-out-of-4 result measures exact recovery, not success under pure regeneration.
 
 ### Packet sizes found during the search
 
-| Sample | Exact recovery | Original | V6 recipe | V7 recipe | Change from original |
+| Sample | Exact recovery (preliminary) | Original | V6 recipe | V7 recipe | Change from original |
 |---|---|---:|---:|---:|---:|
 | Numeric table, Stocks.csv | Yes | 67,924 | 37,519 | 8,428 | −87.59% |
 | GPL-3 license text | Yes | 35,149 | 21,397 | 9,349 | −73.40% |
 | Photo, china.jpg | Yes | 196,653 | 196,278 | 170,048 | −13.53% |
 | OS random data | Yes | 1,048,576 | 1,048,613 | 1,048,609 | +33 bytes |
 
-All sizes are in bytes. Both sides already had the program and a 16 MiB font dictionary. These figures document recipe costs from the [V7 experiments](reports/hasil_peta_v7.md). The savings do not directly measure the percentage of the object built from dictionary contents.
+All sizes are in bytes. Both sides already had the program and a 16 MiB font dictionary. These figures document recipe costs from the [V7 experiments](reports/hasil_peta_v7.md). The savings do not directly measure the percentage of the object built from dictionary contents. For random data specifically, the V7 packet contains the original payload plus a 33-byte header. That sample was recovered exactly but did not succeed under pure regeneration. The other results have not undergone a strict purity audit.
 
 **How much did the dictionary itself contribute?** For the GPL-3 sample, the same configuration produced 9,707 bytes without text samples from the fonts and 9,349 bytes with them. The dictionary saved **358 bytes**. Some fonts contained similar licensing language. For the numeric table and JPEG, most savings came from how the program modeled patterns inside the files themselves.
 
@@ -160,15 +195,17 @@ All sizes are in bytes. Both sides already had the program and a 16 MiB font dic
 
 In the [Resep64 V3 experiment](reports/hasil_uji_resep64_v3.md), the old report was **66,557 bytes**. The complete version, with nine additional rows, was **67,924 bytes**. With the old report on both machines, the recipe for the complete new version took **487 bytes**, including the instructions and compressed additions.
 
-This experiment provides a reference case where the relationship between the local material and the target is already clear. DRT's central challenge is to find ways to regenerate an object when the receiver has no previous version and the available materials come from unrelated files.
+This hybrid experiment provides a reference case where the relationship between the local material and the target is already clear; compressed additions were still permitted at that stage. DRT's central challenge is to find ways to regenerate an object when the receiver has no previous version and the available materials come from unrelated files.
 
 ### Research boundaries and next steps
 
-**Open questions** include how often genuinely unrelated material can help, how long the search takes and whether the savings justify that work. A next step is to instrument the output to track the contribution of dictionary spans, construction rules and information decoded from the recipe. Another is to compare recovery with and without a dictionary using equivalent models and time budgets. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
+**The proposed next stage** is to design a Pure Regeneration Mode that prohibits literals and original-data fallbacks, validates construction instructions and records the origin of each output portion. Research can then measure how effectively unrelated material can be used, how long the search takes and whether recipe costs are worthwhile. This stage has not yet been carried out. Another is to compare recovery with and without a dictionary using equivalent models and time budgets. For a fixed dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [Read the research history and limitations](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+**This guide runs the existing experimental prototypes only, not pure regeneration.**
 
 Use Python 3.8 or later with the standard `zlib`, `bz2` and `lzma` modules. NumPy is optional and accelerates large dictionary searches. Run commands from the repository root. The CLI uses Indonesian verbs. `buat` creates a packet and `pulihkan` restores it.
 
@@ -188,13 +225,15 @@ Open the [Base64 position illustration](examples/posisi-base64.html) locally in 
 
 ## Send your own file
 
+**V7 experiment (hybrid).** No V7 option guarantees literal-free reconstruction.
+
 **On computer A**, substitute the input filename for `data.csv`. Supply the original bytes. The mapping methods internally convert both inputs into Base64 characters to compare positions. Converting to Base64 alone increases the size.
 
 ```bash
-python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64 --hanya-hemat
+python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64
 ```
 
-If a packet is written, transfer `kirim.p64` to computer B. If writing is skipped because of size, send the original when efficient transfer is your objective. To experiment with regeneration irrespective of savings, omit `--hanya-hemat` so the program can also write packets larger than the source. Use a fresh packet filename.
+If a packet is written, transfer `kirim.p64` to computer B. This command does not require a packet smaller than the source, so larger packets can also be observed. Remember that a V7 packet may contain original data; successful recovery using these commands does not establish pure regeneration. Use a fresh packet filename.
 
 **On computer B**, use an identical copy of the script.
 
@@ -217,7 +256,7 @@ V7 defaults to a 64 MiB limit per input file and dictionary. Indexes may need se
 
 ## Technical notes and setup costs
 
-In `F = G(D, R)`, the receiver runs decoder `G` with shared resources `D` and recipe `R` to produce the target bytes `F`. A recipe may copy spans, repeat motifs, transform symbols or correct individual positions. Unpredictable content must also be represented.
+In `F = G(D, R)`, the receiver runs decoder `G` with shared resources `D` and recipe `R` to produce the target bytes `F`. A recipe may copy spans, repeat motifs, transform symbols or correct individual positions. In the V7 experiments, unpredictable content may be included as literals. In Pure Regeneration Mode, such operations are prohibited; every portion must be constructed through references and permitted dictionary operations. The recipe still carries target-selection information.
 
 V7 also tries direct and format-specific methods. A branch stops when the tested next layers save no bytes or the 32-layer limit is reached. The search does not guarantee a global minimum.
 
@@ -227,7 +266,7 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
-| [peta_base64_v7.py](peta_base64_v7.py) | Main program, including a decoder for P64A–G. |
+| [peta_base64_v7.py](peta_base64_v7.py) | Latest hybrid prototype, including a decoder for P64A–G. |
 | [legacy](legacy/) | Resep64 V1–V3, Kamus OS and Peta Base64 V1–V6. |
 | [examples](examples/) | A real text recipe, two synthetic patterns and an interactive illustration. |
 | [History](docs/HISTORY.md) | Starting assumptions, version history, negative results, limitations and future work. |
@@ -237,4 +276,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. This repository preserves exploration through V7; a strict pure mode and verified experimental results under it are not yet available. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.

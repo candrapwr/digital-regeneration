@@ -10,54 +10,59 @@ Bayangkan kamu ingin mengirim sebuah foto ke teman di kota lain. Temanmu belum p
 
 Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
-**Gagasan utamanya adalah membentuk kembali sebuah objek digital di tempat lain dengan memanfaatkan elemen yang sudah tersedia di tempat tujuan.** Kita ingin mengetahui seberapa jauh penerima bisa membangun objek itu secara mandiri hanya dengan mengikuti petunjuk, serta informasi tambahan apa yang masih diperlukan. Penghematan ukuran kiriman adalah salah satu manfaat yang ingin dicapai dari proses tersebut.
+**Tujuan utama DRT adalah regenerasi murni (*Pure Regeneration Mode*): membentuk kembali seluruh objek digital secara identik di lokasi lain, dari elemen yang sudah tersedia di sana, tanpa mengirim potongan isi file sumber sebagai bahan pembentuk.** Pengirim memberikan resep yang menentukan cara mengambil, mengolah, dan menyusun elemen lokal. Penerima membangun objeknya sendiri, meskipun belum pernah memiliki file asli atau versi sebelumnya.
+
+Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
+
+**Status penelitian:** repositori ini mendokumentasikan eksperimen Resep64, Kamus OS, dan Peta Base64 hingga V7. Program-program tersebut merupakan tahap eksplorasi, masih mengizinkan metode hibrida yang membawa data sumber, dan belum membuktikan keberhasilan Pure Regeneration Mode secara menyeluruh.
 
 DRT berangkat dari sebuah gagasan konseptual yang sedang dieksplorasi melalui eksperimen. Nama teori ini merupakan identitas penelitian, dengan kebaruan ilmiah yang masih perlu dibuktikan.
 
-[Contoh sehari-hari](#dua-orang-dua-buku-resep-satu-pesan) · [Cara kerja](#apa-yang-berpindah-di-antara-dua-komputer) · [Ukuran keberhasilan](#bagaimana-keberhasilan-drt-diukur) · [Hasil penelitian](#sampai-mana-penelitian-ini) · [Panduan penggunaan](#mulai-dengan-contoh-yang-tersedia)
+[Contoh sehari-hari](#dua-orang-dua-buku-resep-satu-pesan) · [Cara kerja](#apa-yang-berpindah-di-antara-dua-komputer) · [Regenerasi murni](#pure-regeneration-mode) · [Ukuran keberhasilan](#bagaimana-keberhasilan-drt-diukur) · [Hasil penelitian](#sampai-mana-penelitian-ini) · [Panduan penggunaan](#mulai-dengan-contoh-yang-tersedia)
 
 ## Dari mana ide ini muncul?
 
 Inspirasinya datang dari adegan regenerasi sel dalam film fiksi ilmiah. Bayangkan sebuah mesin di tempat yang jauh mampu membangun kembali suatu benda. Mesin itu sudah punya bahan baku di sekelilingnya. Yang perlu diketahuinya adalah bahan mana yang harus diambil, berapa banyak, dan bagaimana menyusunnya agar setiap bagian kembali ke tempat yang tepat.
 
-Sekarang bayangkan benda itu adalah sebuah file. Kalau kita bisa membacakan petunjuk kepada komputer di tempat lain, **seberapa sedikit yang perlu kita katakan agar komputer itu bisa membuat salinan yang persis sama?**
+Sekarang bayangkan benda itu adalah sebuah file. Kalau kita bisa membacakan petunjuk kepada komputer di tempat lain, **bisakah komputer itu membuat objek yang persis sama, seluruhnya dari bahan lokal, hanya dengan mengikuti petunjuk kita?**
 
 Dalam ruang lingkup DRT saat ini, identitas objek ditentukan oleh seluruh isi file. Kalau yang dikirim sebuah foto, dua gambar yang tampak sama di layar masih bisa menyimpan data yang berbeda. Misalnya, tanggal pengambilan yang tersimpan di dalam foto bisa berubah. Bagi DRT, satu perbedaan sekecil itu pun berarti regenerasi identik belum tercapai.
 
 ## Dua orang, dua buku resep, satu pesan
 
-Kamu dan temanmu punya buku masak dengan edisi dan nomor halaman yang sama. Kalian sudah sepakat bertemu besok pagi. Sekarang kamu ingin memberi tahu tempat dan jamnya. Di buku itu ada tiga baris berikut.
+Kamu dan temanmu mempunyai buku masak dengan edisi dan nomor halaman yang sama. Kamu ingin meminta temanmu membeli ikan di pasar pukul tujuh. Buku itu memuat tiga baris berikut.
 
-| Halaman | Isi buku masak | Bagian yang bisa dipakai |
+| Halaman | Isi buku masak | Bagian yang tersedia |
 |---|---|---|
-| 8 | BELI IKAN **DI PASAR** | Kata ke-3 dan ke-4 |
-| 21 | DIAMKAN SELAMA SATU **JAM** | Kata ke-4 |
-| 34 | BAGI MENJADI **TUJUH** BAGIAN | Kata ke-3 |
+| 8 | BELI IKAN DI PASAR. | Kata ke-1 hingga ke-4 |
+| 21 | DIAMKAN SELAMA SATU JAM. | Kata ke-4 |
+| 34 | BAGI MENJADI TUJUH BAGIAN. | Kata ke-3 |
 
-Sekarang coba ikuti petunjuk ini seperti temanmu membacanya.
+Kamu tidak perlu mengirim kata-kata dari pesan itu. Berikan petunjuk berikut:
 
-1. Tulis kata **KETEMU**.
-2. Ambil kata ke-3 dan ke-4 dari baris di halaman 8.
-3. Ambil kata ke-4 dari baris di halaman 21, lalu kata ke-3 dari baris di halaman 34.
-4. Pisahkan setiap kata dengan satu spasi dan tambahkan titik di akhir.
+1. Ambil kata ke-1 hingga ke-4 dari halaman 8, tanpa tanda titik.
+2. Ambil kata ke-4 dari halaman 21, lalu kata ke-3 dari halaman 34.
+3. Gunakan spasi dari halaman 8 untuk memisahkan setiap kata, lalu ambil tanda titik pada akhir baris halaman 8.
 
-> **KETEMU DI PASAR JAM TUJUH.**
+Temanmu akan membangun pesan ini dari bukunya sendiri:
 
-Buku masak itu tidak pernah memuat janji temu kalian. Meski begitu, temanmu bisa menyusun empat dari lima kata dengan membuka bukunya sendiri. Kamu mengirim satu kata baru, lokasi empat kata lainnya, dan aturan menyusunnya.
+> **BELI IKAN DI PASAR JAM TUJUH.**
 
-Di sinilah letak pertanyaan tersulitnya. Untuk pesan sependek ini, akan lebih cepat mengetik kalimatnya langsung. Sekarang bayangkan satu petunjuk bisa menggantikan **seratus halaman** yang sudah sama persis di kedua buku. Kapan petunjuk mulai lebih hemat daripada isi yang digantikannya?
+Buku masak itu tidak pernah memuat pesan lengkap tersebut. Semua unsur pesan, termasuk spasi dan tanda titik, diambil dari buku yang sudah dimiliki temanmu. Kamu hanya memberikan lokasi dan aturan penyusunan. Inilah contoh sederhana regenerasi murni.
+
+Petunjuknya mungkin lebih panjang daripada pesan yang dibentuk. Itu tidak membatalkan keberhasilan regenerasi. Penelitian selanjutnya mencari cara agar satu instruksi bisa membentuk bagian yang lebih panjang, bahkan jika bahan-bahannya tersebar.
 
 ## Apa yang berpindah di antara dua komputer?
 
 Di komputer, satuan kecil penyusun file disebut *byte*. Program bisa mencari urutan byte yang sama di dua file, meskipun yang satu berisi gambar dan yang lain berisi huruf untuk menampilkan tulisan. Program cukup mengetahui posisi awal dan panjang bagian yang cocok.
 
-Dalam proyek ini, **kamus** adalah nama untuk bahan yang sengaja dipilih dan sudah tersedia di kedua sisi. Kamus bisa berupa satu file lama, kumpulan font, atau bahkan skrip DRT itu sendiri. **Resep** adalah petunjuk untuk mengambil dan menyusun bahan itu, lengkap dengan bagian baru yang belum bisa dibuat dari bahan yang ada.
+Dalam proyek ini, **kamus** adalah nama untuk bahan yang sengaja dipilih dan sudah tersedia di kedua sisi. Kamus bisa berupa satu file lama, kumpulan font, atau bahkan skrip DRT itu sendiri. **Resep** dalam regenerasi murni adalah petunjuk untuk mengambil, mengolah, dan menyusun bahan tersebut. Resep tidak menyediakan potongan isi file sumber sebagai pengganti bahan yang tidak ditemukan.
 
 ```mermaid
 flowchart TD
-    A["File asli di komputer A"] --> C["Cari bagian yang bisa dipakai ulang"]
+    A["File asli di komputer A"] --> C["Cari cara membentuk seluruh isi"]
     D["Kamus milik A"] --> C
-    C --> R["Resep berisi lokasi, urutan, dan bagian baru"]
+    C --> R["Resep: lokasi dan aturan penyusunan"]
     R -->|"Dikirim ke komputer B"| B["Susun file di komputer B"]
     E["Kamus identik milik B"] --> B
     B --> F["Salinan dengan isi yang sama persis"]
@@ -69,7 +74,9 @@ Komputer B sudah memiliki kamusnya sebelum menerima resep. Setelah menerima rese
 
 Ada dua hal yang dapat dibedakan. **Identitas isi** menjawab apakah hasilnya sama persis dengan file sumber. **Cara pembentukan** menjelaskan dari mana setiap bagian hasil diperoleh.
 
-File yang dibentuk di B merupakan salinan baru di lokasi berbeda. Tujuannya adalah agar sebanyak mungkin bagian hasil berasal dari sumber daya yang memang sudah tersedia di B atau dari aturan yang bisa dijalankan di sana. Sekadar menghasilkan file baru di B belum menunjukkan keberhasilan pemanfaatan lokal karena transfer file biasa juga menghasilkan salinan baru.
+File yang dibentuk di B merupakan instans baru dengan isi yang identik. Dalam regenerasi murni, seluruh hasil harus berasal dari elemen lokal yang telah tersedia, melalui instruksi konstruksi. Sekadar menghasilkan file baru di B belum menunjukkan keberhasilan DRT.
+
+Misalnya, mengirim foto melalui email juga akan menciptakan salinan baru di komputer penerima, tetapi bahan pembentuknya adalah isi foto yang dikirim melalui jaringan. Dalam regenerasi murni, foto dibangun menggunakan bahan yang sudah dimiliki B sebelum resep diterima, bukan dari isi foto yang dikirim dalam bentuk mentah, Base64, atau muatan terkompresi.
 
 Apabila sumber memuat metadata internal seperti EXIF, komentar, atau tanggal yang tersimpan di dalam file, hasil regenerasi identik harus mempertahankannya. DRT tidak bertujuan menghapus jejak asal, membersihkan metadata, atau membuat variasi dari objek sumber.
 
@@ -87,39 +94,67 @@ Laboratorium di Bumi menyusun kepingan tersebut menjadi sebuah mosaik dengan ben
 
 Bagaimana jika laboratorium di Bumi hanya memberikan petunjuk tentang kepingan mana yang harus dipilih, bagaimana kepingan itu diatur, dan di mana masing-masing harus ditempatkan? Laboratorium di Mars kemudian membangun mosaik sendiri menggunakan bahan yang sudah ada di sana. Mosaik asli tetap berada di Bumi, sementara di Mars terbentuk sebuah objek baru dengan susunan yang identik.
 
-**Inilah visi DRT: meregenerasi sebuah objek di lokasi lain dengan memanfaatkan elemen yang telah tersedia di lokasi tersebut.**
+**Inilah visi DRT: meregenerasi seluruh objek di lokasi lain dengan elemen yang telah tersedia di lokasi tersebut, tanpa mengirim bagian dari objek asli sebagai bahan.**
 
 Dalam dunia digital, mosaik itu dapat berupa file apa pun. Kepingan-kepingannya adalah elemen data yang tersebar di dalam file lokal, seperti font, program, dan dokumen yang mungkin sama sekali tidak berkaitan dengan objek sumber. Resep menentukan bagaimana elemen tersebut diambil, diolah, dan disusun kembali agar hasilnya identik hingga setiap byte.
 
-Pertanyaan utama penelitian ini adalah seberapa jauh objek tersebut dapat dibentuk dari sumber daya lokal dan aturan pembentukan, meskipun penerima belum pernah memiliki objek aslinya. Jika sebagian susunannya tidak dapat ditentukan dari bahan dan aturan yang tersedia, resep masih harus membawa informasi tambahan.
+Pertanyaan utama penelitian ini adalah bagaimana seluruh objek dapat dibentuk dari sumber daya lokal dan aturan pembentukan, meskipun penerima belum pernah memiliki objek aslinya. Resep tetap harus membawa informasi yang menentukan susunan yang benar, tetapi tidak boleh menyisipkan potongan isi sumber sebagai bahan baru. Jika cara pembentukannya belum ditemukan, percobaan regenerasi murni dinyatakan belum berhasil.
 
 Ilustrasi ini tidak bergantung pada kondisi jaringan atau jarak antarkomputer. Regenerasi tetap menjadi tujuan utama, bahkan apabila proses pencarian resep dan pembentukannya membutuhkan waktu lebih lama. Jika pada akhirnya resep menjadi lebih kecil daripada file asli, hal itu merupakan salah satu indikator efektivitas pendekatan ini, bukan satu-satunya tujuan.
 
+## Pure Regeneration Mode
+
+Regenerasi murni adalah tujuan penelitian DRT sejak awal. Istilah ini menjelaskan batas yang harus dipenuhi oleh metode konstruksi, terlepas dari besar kecilnya resep.
+
+### Prinsip regenerasi murni
+
+1. **Bahan tersedia sebelum resep dikirim.** Kedua komputer mempunyai kamus yang sama persis, disiapkan tanpa menyisipkan isi target sebagai jalan pintas. Kamus dapat berasal dari file sistem, font, program, atau dokumen lain yang tidak berhubungan dengan target.
+2. **Resep hanya berperan sebagai instruksi.** Isinya dapat berupa alamat, panjang, urutan, jumlah pengulangan, atau parameter aturan konstruksi yang telah disepakati. Tidak ada operasi yang langsung menambahkan isi target sebagai data literal, termasuk literal yang disamarkan melalui Base64, enkripsi, atau kompresi.
+3. **Seluruh hasil bersumber dari elemen lokal.** Penerima memilih, menggunakan kembali, menyusun, atau mengolah elemen kamus melalui aturan tetap. Transformasi tidak boleh dipakai sebagai celah untuk memasukkan potongan target sebagai parameter data baru.
+4. **Identitas harus sempurna.** Hasil wajib cocok dengan file asli hingga setiap byte, termasuk metadata yang menjadi bagian dari isi file.
+5. **Tidak ada jalur cadangan yang mengirim isi asli.** Apabila resep murni belum ditemukan, proses belum memenuhi kriteria DRT murni. Hasil hibrida dapat dicatat sebagai pembanding eksperimen.
+6. **Efisiensi dinilai terpisah.** Resep boleh lebih besar dari sumber dan pencariannya boleh lama. Hal itu belum tentu berguna secara praktis, tetapi tidak menggugurkan regenerasi murni jika syarat konstruksinya terpenuhi.
+
+### Apakah file acak juga bisa diregenerasi?
+
+Secara konstruktif, jika kamus memuat seluruh 256 kemungkinan nilai byte dan setiap elemen dapat digunakan berulang kali, setiap file berhingga dapat dibentuk hanya dengan menunjuk elemen yang sesuai untuk setiap posisi. Ini adalah kemungkinan matematis sederhana, bukan bukti bahwa program V7 telah melakukannya.
+
+Mengubah setiap byte menjadi alamat kamus dapat membutuhkan informasi sebanyak file asli, atau lebih. Tantangan DRT adalah menemukan struktur pemetaan, rentang, pola, dan aturan yang membuat instruksi lebih efektif daripada sekadar daftar rujukan per byte. Base64 dapat menyediakan alfabet pemetaan yang seragam, tetapi tidak dengan sendirinya membuat pola baru atau mengurangi informasi yang diperlukan.
+
+### Regenerasi murni dan eksperimen hibrida
+
+| Aspek | Pure Regeneration Mode (tujuan DRT) | V1–V7 (eksperimen pendahuluan) |
+|---|---|---|
+| Bahan pembentuk | Seluruhnya berasal dari sumber daya lokal | Dapat menggabungkan bahan lokal dengan data sumber |
+| Isi resep | Petunjuk konstruksi dan informasi pemilihan | Petunjuk, parameter, model, dan dapat memuat literal |
+| Ketika pemetaan tidak ditemukan | Percobaan belum berhasil | Boleh memakai metode cadangan atau data asli |
+| Ukuran resep | Ukuran apa pun diperbolehkan | Pencarian mengutamakan ukuran paket yang kecil |
+| Status | Kriteria penelitian; belum diimplementasikan sebagai mode ketat | Program dan hasil pengujian terdokumentasi |
+
+V1–V7 membantu mempelajari pemetaan, kekuatan pola, koreksi, biaya alamat, dan potensi kamus bersama. Keberhasilan pemulihan file pada versi lama tidak otomatis membuktikan keberhasilan regenerasi murni.
+
 ### Apa hubungannya dengan kompresi?
 
-DRT membawa sudut pandang pembentukan objek. Pertanyaan pertamanya adalah *bahan apa yang sudah ada di komputer tujuan, dan bagaimana bahan itu bisa disusun menjadi objek yang kita inginkan?*
+DRT mengutamakan asal bahan pembentuk objek. Dalam transfer biasa, isi objek dikirim. Dalam kompresi lossless biasa, isi diwakili oleh kode yang memungkinkan pemulihan persis. Sejumlah teknik kompresi dengan informasi bersama dan pengodean berbasis kamus telah menggunakan konsep rujukan yang beririsan dengan DRT.
 
-Kompresi dapat digunakan untuk memperpendek informasi tambahan, daftar posisi, dan petunjuk yang harus dikirim. Sejumlah teknik kompresi serta pengodean diferensial yang sudah ada juga menggunakan data acuan bersama. Secara matematis, keduanya berkaitan karena resep tetap membawa informasi yang diperlukan untuk menentukan isi target.
-
-V7 masih dapat menyertakan potongan data sumber secara langsung (*literal*) jika tidak menemukan petunjuk yang lebih baik. Bahkan pada data acak, paket terpilih bisa berisi seluruh data asli beserta header. Hasil seperti itu tetap bisa memulihkan isi file secara tepat, tetapi belum menunjukkan keberhasilan pemanfaatan bahan lokal.
-
-Arah eksplorasi DRT adalah mencari lebih banyak cara membentuk isi dari elemen lokal dan aturan yang sudah diketahui. Target jangka panjangnya adalah menemukan resep yang mampu menjelaskan semakin banyak bagian objek tanpa mengirim ulang bagian tersebut.
+Regenerasi murni dapat mengompresi daftar instruksi selama daftar tersebut tetap tidak memuat muatan isi target. Namun, label “instruksi” tidak menghilangkan informasi mengenai target. Resep yang terdiri dari satu alamat per byte saja secara matematis mirip pengodean substitusi. DRT tidak mengklaim melampaui batas teori informasi, menghapus jejak informasi target, atau membuktikan kebaruan ilmiah hanya karena tidak mengirim literal.
 
 ## Bagaimana keberhasilan DRT diukur?
 
-Yang pertama kali perlu dijawab adalah apakah objek berhasil dibentuk kembali secara identik, kemudian sejauh mana pembentukannya mengandalkan bahan lokal. Efisiensi pengiriman dan biaya komputasi menentukan apakah pendekatan itu berguna dalam praktik.
+Keberhasilan utama menuntut dua syarat sekaligus: identitas isi yang sempurna dan pembentukan seluruh isi dari elemen lokal tanpa literal target. Efisiensi pengiriman dan biaya komputasi kemudian menentukan nilai praktisnya.
 
 | Aspek | Pertanyaan penelitian | Cara menilainya |
 |---|---|---|
 | Ketepatan identitas | Apakah objek yang dihasilkan sama persis? | Bandingkan setiap byte dengan file sumber. Laporkan jumlah file yang pulih identik terhadap seluruh percobaan. |
-| Pemanfaatan sumber daya lokal | Seberapa banyak pembentukan hasil benar-benar menggunakan bahan yang sudah tersedia? | Catat rentang yang diambil dari kamus, penggunaan aturan pembentukan, serta data baru yang harus didekode dari resep. Bandingkan juga hasil memakai acuan bersama dengan metode yang setara tanpa acuan. |
+| Kemurnian regenerasi | Apakah seluruh hasil dibentuk dari elemen lokal tanpa data literal target? | Audit format dan operasi pembentuk. Pastikan tidak ada muatan target langsung maupun terkompresi, dan semua byte hasil dapat ditelusuri ke kamus atau operasi yang sah atasnya. |
+| Pemanfaatan sumber daya lokal | Seberapa efektif bahan yang sudah tersedia digunakan? | Catat rentang kamus, pengulangan, transformasi dan kontribusi setiap metode. Bandingkan manfaat kamus yang benar-benar bersama dengan acuan pembanding. |
 | Kemandirian proses pemulihan | Dapatkah penerima membentuk file menggunakan resep dan sumber daya lokalnya saja? | Jalankan penerima tanpa akses ke file sumber. Pastikan seluruh input tambahan tercatat. |
 | Reproduksibilitas | Apakah kondisi awal dan instruksi yang sama menghasilkan isi identik? | Ulangi pemulihan pada lingkungan komputasi berbeda dengan resep dan sumber daya yang sama. |
 | Efisiensi | Apakah manfaatnya sepadan dengan pekerjaan yang diperlukan? | Hitung ukuran resep, biaya menyiapkan kamus dan program, waktu, serta kebutuhan memori. |
 
-Ketepatan isi merupakan syarat mutlak. Kemandirian pemulihan juga berlaku pada banyak sistem kompresi, sehingga manfaat khusus kamus lokal perlu diukur secara terpisah. Ukuran resep saja belum menjelaskan dari mana isi hasil terbentuk.
+Ketepatan isi dan kemurnian konstruksi merupakan syarat mutlak. Ukuran resep saja tidak menunjukkan asal bahan pembentuk. Kemandirian pemulihan juga berlaku pada banyak sistem kompresi, sehingga manfaat khusus kamus lokal perlu diukur secara terpisah.
 
-**Status pengukuran saat ini.** Laporan V1–V7 terutama mencatat ketepatan isi dan ukuran paket. Pengujian lokal menggunakan proses terpisah. Besarnya kontribusi kamus baru diukur pada beberapa kondisi terkontrol. Rincian asal setiap byte hasil, penggunaan RAM, dan reproduksibilitas pada perangkat fisik berbeda merupakan arah penelitian lanjutan. Tabel di atas adalah kerangka evaluasi yang diusulkan, belum seluruhnya menjadi fitur pengukuran V7.
+**Status pengukuran saat ini.** Laporan V1–V7 terutama mencatat ketepatan isi dan ukuran paket. Pengujian lokal menggunakan proses terpisah. Besarnya kontribusi kamus baru diukur pada beberapa kondisi terkontrol. Audit larangan literal secara menyeluruh, rincian asal setiap byte hasil, penggunaan RAM, dan reproduksibilitas pada perangkat fisik berbeda merupakan arah penelitian lanjutan. Tabel di atas adalah kerangka evaluasi yang diusulkan, belum seluruhnya menjadi fitur pengukuran V7.
 
 ## Ketika bahan sama tetapi urutannya berubah
 
@@ -133,26 +168,26 @@ Satu percobaan memakai target tetap berukuran **4.096 byte**. Kami menyiapkan ti
 
 Kolom posisi cocok dihitung pada rentang target yang sama di setiap kamus. Pada kondisi pertama, petunjuknya cukup singkat, seperti meminta teman membuka satu halaman. Pada kondisi kedua, penerima juga perlu tahu apa yang harus diperbaiki. Pada kondisi terakhir, tidak ditemukan resep yang menguntungkan. Ukuran paket akhirnya setara dengan seluruh data sumber ditambah header, sehingga **33 byte lebih besar** daripada file asli.
 
-Ketiga keluaran mencapai ketepatan isi. Namun, kondisi ketiga belum berhasil memanfaatkan kemiripan kamus untuk mengurangi informasi yang dikirim. Ini memperlihatkan mengapa kesamaan elemen dan keberhasilan pemulihan belum cukup untuk membuktikan manfaat regenerasi berbasis kamus. [Lihat data percobaan](reports/control.csv).
+Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ketiga memakai paket setara data asli beserta header dan tidak memenuhi kriteria regenerasi murni. Kondisi lain belum diaudit menggunakan aturan murni yang ketat. Ini memperlihatkan mengapa kesamaan elemen dan keberhasilan pemulihan belum cukup untuk membuktikan manfaat regenerasi berbasis kamus. [Lihat data percobaan](reports/control.csv).
 
 ## Sampai mana penelitian ini?
 
-**Peta Base64 V7 sudah bisa membuat resep dan memulihkan file secara lokal.** Pengujian awal menyimulasikan dua komputer lewat proses dan folder terpisah di satu mesin Linux. Pengguna masih memindahkan paket sendiri. Program memulihkan seluruh isi file, termasuk informasi yang tersimpan di dalamnya. Nama file, izin akses, dan waktu modifikasi yang dicatat sistem operasi berada di luar cakupan.
+**Peta Base64 V7 sudah bisa membuat resep dan memulihkan file secara lokal dengan pendekatan hibrida.** Ini adalah hasil eksplorasi metode, bukan klaim bahwa tujuan Pure Regeneration Mode telah tercapai. Pengujian awal menyimulasikan dua komputer lewat proses dan folder terpisah di satu mesin Linux. Pengguna masih memindahkan paket sendiri. Program memulihkan seluruh isi file, termasuk informasi yang tersimpan di dalamnya. Nama file, izin akses, dan waktu modifikasi yang dicatat sistem operasi berada di luar cakupan.
 
 ### Ketepatan hasil
 
-Keempat sampel utama dapat dikembalikan ke isi aslinya secara identik (4 dari 4). Penerima menggunakan resep serta kamus identik di direktori terpisah. Pengujian belum dilakukan pada dua komputer fisik yang berbeda.
+Keempat sampel utama dapat dikembalikan ke isi aslinya secara identik (4 dari 4). Penerima menggunakan resep serta kamus identik di direktori terpisah. Pengujian belum dilakukan pada dua komputer fisik yang berbeda. Angka 4 dari 4 mengukur pemulihan identik, bukan tingkat keberhasilan regenerasi murni.
 
 ### Ukuran paket hasil pencarian
 
-| Sampel | Regenerasi identik | Ukuran asli | Resep V6 | Resep V7 | Selisih dari asli |
+| Sampel | Pulih identik (uji pendahuluan) | Ukuran asli | Resep V6 | Resep V7 | Selisih dari asli |
 |---|---|---:|---:|---:|---:|
 | Tabel angka, Stocks.csv | Ya | 67.924 | 37.519 | 8.428 | −87,59% |
 | Teks lisensi GPL-3 | Ya | 35.149 | 21.397 | 9.349 | −73,40% |
 | Foto, china.jpg | Ya | 196.653 | 196.278 | 170.048 | −13,53% |
 | Data acak dari sistem operasi | Ya | 1.048.576 | 1.048.613 | 1.048.609 | +33 byte |
 
-Semua angka ukuran dalam byte. Kedua sisi sudah memiliki program dan kamus font 16 MiB. Angka ini mendokumentasikan biaya resep selama [percobaan V7](reports/hasil_peta_v7.md). Penghematan tidak langsung menunjukkan berapa persen objek dibentuk dari isi kamus.
+Semua angka ukuran dalam byte. Kedua sisi sudah memiliki program dan kamus font 16 MiB. Angka ini mendokumentasikan biaya resep selama [percobaan V7](reports/hasil_peta_v7.md). Penghematan tidak langsung menunjukkan berapa persen objek dibentuk dari isi kamus. Khusus sampel acak, paket V7 berisi data asli dan header 33 byte. Sampel tersebut pulih identik, tetapi tidak berhasil dalam pengertian regenerasi murni. Hasil lain belum diperiksa dengan audit kemurnian yang ketat.
 
 **Berapa banyak yang benar-benar terbantu oleh kamus?** Pada teks GPL-3, konfigurasi yang sama menghasilkan 9.707 byte tanpa contoh tulisan dari font dan 9.349 byte dengan contoh tersebut. Kamus membantu menghemat **358 byte**. Sebagian font ternyata memuat kalimat lisensi yang mirip. Pada tabel angka dan JPEG, penghematan terbesar berasal dari cara program membaca pola di dalam file itu sendiri.
 
@@ -160,15 +195,17 @@ Semua angka ukuran dalam byte. Kedua sisi sudah memiliki program dan kamus font 
 
 Dalam [percobaan Resep64 V3](reports/hasil_uji_resep64_v3.md), laporan lama berukuran **66.557 byte**. Versi lengkapnya, dengan sembilan baris tambahan, menjadi **67.924 byte**. Dengan laporan lama di kedua sisi, resep untuk menghasilkan versi lengkap hanya **487 byte**, termasuk petunjuk dan tambahan data yang telah dipadatkan.
 
-Percobaan ini memberi acuan ketika hubungan antara bahan lokal dan target sudah jelas. Tantangan utama DRT adalah menemukan cara meregenerasi objek ketika penerima belum memiliki versi sebelumnya dan bahan yang tersedia berasal dari file yang tidak berkaitan.
+Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan target sudah jelas; tambahan data yang dipadatkan masih diperbolehkan pada tahap itu. Tantangan utama DRT adalah menemukan cara meregenerasi objek ketika penerima belum memiliki versi sebelumnya dan bahan yang tersedia berasal dari file yang tidak berkaitan.
 
 ### Batas penelitian dan tahap berikutnya
 
-**Yang masih terbuka** adalah seberapa sering bahan yang benar-benar tidak berkaitan bisa membantu, berapa lama pencariannya, dan apakah penghematannya sepadan. Satu langkah lanjutan adalah membuat pencatatan yang menunjukkan kontribusi rentang kamus, aturan pembentukan, dan informasi yang berasal dari resep. Langkah lain adalah membandingkan pemulihan dengan dan tanpa kamus menggunakan model dan anggaran waktu yang setara. Dengan kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada cara untuk menjamin semua file punya resep yang lebih kecil. [Baca riwayat dan batas penelitian](docs/RIWAYAT.md).
+**Tahap berikutnya yang diusulkan** adalah merancang Pure Regeneration Mode yang melarang literal dan jalur pengiriman data asli, memvalidasi instruksi pembentuk, serta mencatat asal setiap bagian hasil. Setelah itu, penelitian dapat mengukur seberapa efektif bahan yang tidak berkaitan digunakan, berapa lama pencariannya, dan apakah biaya resep sepadan. Tahap ini belum dijalankan. Langkah lain adalah membandingkan pemulihan dengan dan tanpa kamus menggunakan model dan anggaran waktu yang setara. Dengan kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada cara untuk menjamin semua file punya resep yang lebih kecil. [Baca riwayat dan batas penelitian](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+**Panduan ini hanya menjalankan prototipe eksperimen yang sudah tersedia, bukan mode regenerasi murni.**
 
 Gunakan Python 3.8 atau lebih baru dengan modul standar `zlib`, `bz2`, dan `lzma`. NumPy opsional mempercepat pencarian pada kamus besar. Jalankan dari direktori utama repositori.
 
@@ -188,13 +225,15 @@ Buka [ilustrasi posisi Base64](examples/posisi-base64.html) di peramban lokal. G
 
 ## Mengirim file sendiri
 
+**Percobaan dengan V7 (hibrida).** Tidak ada opsi V7 yang menjamin bebas literal.
+
 **Di komputer A**, ganti `data.csv` dengan file yang akan dikirim. Berikan file biner asli. Pada jalur pemetaan, program mengubah file dan kamus menjadi deretan karakter Base64 agar posisi simbol dapat dibandingkan. Mengubahnya menjadi Base64 saja justru menambah panjang data.
 
 ```bash
-python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64 --hanya-hemat
+python3 peta_base64_v7.py buat data.csv peta_base64_v7.py kirim.p64
 ```
 
-Jika paket dibuat, pindahkan `kirim.p64` ke komputer B. Jika program melewati penulisan karena ukuran, kirim file asli bila tujuanmu adalah transfer yang hemat. Untuk eksperimen regenerasi tanpa syarat penghematan, hilangkan opsi `--hanya-hemat` agar program juga dapat menulis paket yang lebih besar dari sumber. Gunakan nama paket yang belum ada.
+Jika paket dibuat, pindahkan `kirim.p64` ke komputer B. Perintah ini tidak mensyaratkan paket lebih kecil dari sumber, sehingga paket besar juga dapat diamati. Ingat bahwa paket V7 masih dapat membawa data asli; pemulihan yang berhasil dengan perintah ini belum membuktikan regenerasi murni. Gunakan nama paket yang belum ada.
 
 **Di komputer B**, gunakan salinan skrip yang identik.
 
@@ -217,7 +256,7 @@ Batas awal V7 sebesar 64 MiB berlaku per file dan kamus. Indeks dapat memerlukan
 
 ## Catatan teknis dan biaya awal
 
-Dalam rumus `F = G(D, R)`, mesin pemulih `G` menerima sumber daya bersama `D` dan resep `R`, lalu menghasilkan isi target `F`. Resep dapat memuat perintah menyalin rentang, mengulang motif, menerapkan transformasi dan memperbaiki posisi yang meleset. Bagian yang tidak bisa diprediksi perlu disertakan.
+Dalam rumus `F = G(D, R)`, mesin pemulih `G` menerima sumber daya bersama `D` dan resep `R`, lalu menghasilkan isi target `F`. Resep dapat memuat perintah menyalin rentang, mengulang motif, menerapkan transformasi dan memperbaiki posisi yang meleset. Pada eksperimen V7, bagian yang tidak bisa diprediksi dapat disertakan sebagai literal. Pada Pure Regeneration Mode, operasi seperti itu dilarang; setiap bagian harus dibentuk melalui rujukan dan operasi yang sah atas kamus. Resep tetap merupakan informasi pemilihan target.
 
 V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saat lapisan berikutnya tidak lagi menghemat byte atau mencapai batas 32 lapisan. Tidak ada jaminan minimum global.
 
@@ -227,7 +266,7 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
-| [peta_base64_v7.py](peta_base64_v7.py) | Program utama, termasuk pembaca P64A–G. |
+| [peta_base64_v7.py](peta_base64_v7.py) | Prototipe hibrida terakhir, termasuk pembaca P64A–G. |
 | [legacy](legacy/) | Resep64 V1–V3, Kamus OS dan Peta Base64 V1–V6. |
 | [examples](examples/) | Resep teks, dua pola sintetis, dan ilustrasi interaktif. |
 | [Riwayat](docs/RIWAYAT.md) | Ide awal, perubahan per versi, hasil negatif, batas, dan arah lanjutan. |
@@ -237,4 +276,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. Repositori ini menyimpan hasil eksplorasi hingga V7; belum ada implementasi mode murni yang ketat atau hasil pengujian yang memverifikasinya. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
