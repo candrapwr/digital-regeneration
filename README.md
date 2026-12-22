@@ -14,13 +14,17 @@ Itulah pertanyaan yang melahirkan *Teori Regenerasi Digital* atau DRT.
 
 Ukuran resep yang kecil, kecepatan, dan efisiensi merupakan manfaat yang diharapkan setelah tujuan regenerasi murni tercapai. Resep yang lebih besar dari file asli pun masih dapat memenuhi prinsip regenerasi murni.
 
-**Perkembangan V9.** Berdasarkan hasil V8, penelitian kini mengeksplorasi pemetaan posisi dengan alfabet Base64 tetap (64 elemen). Penerima cukup memiliki program dan resep angka, tanpa file kamus tambahan. Enam sampel berhasil pulih identik, termasuk empat file historis dan dua pola sintetis. Resep data acak 1 MiB berukuran 1.058.197 byte, sementara pola berulang 786.432 byte dapat dibentuk dengan resep 62 byte. Efektivitas sangat bergantung pada susunan target.
+**V10-D mencoba menggabungkan dua bahan lokal.** Bayangkan laptop temanmu punya sekumpulan font dan satu wallpaper. Bisakah keduanya dipakai untuk membentuk foto yang belum ia miliki? Dalam uji ini, setiap petunjuk memilih satu blok dari font dan satu blok dari wallpaper. Penerima menjumlahkan kedua blok untuk membuat bagian foto. Cara ini berhasil pada empat file dengan blok kecil. Mengacak bahan juga memberi cakupan penuh, sehingga manfaat susunan asli keduanya masih menjadi pertanyaan terbuka.
+
+[Coba V10-D](#menjalankan-drt-v10-d) · [Hasil V10-D](#hasil-v10-d) · [Laporan lengkap](reports/hasil_v10d.md)
+
+**Perkembangan V9.** Berdasarkan hasil V8, V9 mengeksplorasi pemetaan posisi dengan alfabet Base64 tetap (64 elemen). Penerima cukup memiliki program dan resep angka, tanpa file kamus tambahan. Enam sampel berhasil pulih identik, termasuk empat file historis dan dua pola sintetis. Resep data acak 1 MiB berukuran 1.058.197 byte, sementara pola berulang 786.432 byte dapat dibentuk dengan resep 62 byte. Efektivitas sangat bergantung pada susunan target.
 
 [Coba V9](#menjalankan-drt-v9) · [Hasil V9](#hasil-v9) · [Laporan V9](reports/hasil_v9.md)
 
 **DRT V8 sudah bisa dicoba.** Dengan satu wallpaper PNG sebagai kamus dan rujukan minimal 2 byte, proses penerima membentuk ulang CSV, lisensi, foto JPEG, dan data acak secara identik. Keempat resep lebih besar dari target. Saat batas dinaikkan menjadi 4 atau 8 byte, keempat target menyisakan celah.
 
-[Coba V8](#mulai-dengan-contoh-yang-tersedia) · [Hasil V8](#hasil-v8) · [Laporan lengkap](reports/hasil_v8.md)
+[Coba V8](#menjalankan-drt-v8) · [Hasil V8](#hasil-v8) · [Laporan lengkap](reports/hasil_v8.md)
 
 DRT berangkat dari sebuah gagasan konseptual yang sedang dieksplorasi melalui eksperimen. Nama teori ini merupakan identitas penelitian, dengan kebaruan ilmiah yang masih perlu dibuktikan.
 
@@ -180,6 +184,21 @@ Ketiga keluaran mencapai ketepatan isi dalam eksperimen pendahuluan. Kondisi ket
 
 ## Sampai mana penelitian ini?
 
+### Hasil V10-D
+
+V10-D menata simbol Base64 menjadi baris selebar 96 kolom. Untuk setiap blok target, pengirim mencari **dua nomor blok lokal**. Penerima menjumlahkan angka yang letaknya sama pada kedua blok. Hitungan kembali ke nol setiap mencapai 64. Misalnya, 53 ditambah 18 menghasilkan 7. Satu pasangan alamat membentuk beberapa simbol sekaligus. Tidak ada angka koreksi per sel. Satu blok yang gagal membuat program menolak menerbitkan resep.
+
+| Target | Asli (byte) | Resep V9 (byte) | Resep V10-D 2×2 (byte) | Cakupan 2×3 | Cakupan 3×3 |
+|---|---:|---:|---:|---:|---:|
+| Stocks.csv | 67.924 | 52.526 | 70.163 | 0,822% | 0% |
+| GPL-3 | 35.149 | 32.722 | 39.267 | 0,704% | 0% |
+| china.jpg | 196.653 | 198.665 | 219.615 | 0,779% | 0% |
+| Acak OS | 1.048.576 | 1.058.197 | 1.169.799 | 0,748% | 0% |
+
+**Keempat hasil 2×2 identik hingga setiap byte.** Pada foto, tabel font saja mencakup 970 dari 262.204 simbol dan wallpaper saja 204 simbol. Penjumlahan keduanya mencakup seluruh foto. Jumlah pilihan pasangan jauh lebih besar daripada jumlah blok tiap tabel. Bahkan setelah kedua bahan diacak, seluruh target tetap pulih dengan resep baru untuk 2×2.
+
+Dengan demikian, penerima memang memakai dua bahan lokal. Informasi tentang susunan foto tetap dibawa oleh pilihan alamat. Semua resep 2×2 lebih besar dari V9. Dengan empat simbol sebaris (1×4), resep GPL-3 turun menjadi **28.331 byte** dibanding 32.722 byte pada V9. Pada tiga file lainnya, V9 tetap lebih kecil. [Perbandingan dengan empat simbol sebaris, kontrol sintetis dan batas kesimpulan](reports/hasil_v10d.md) · [Data V10-D](reports/v10d.csv).
+
 ### Hasil V9
 
 Setelah V8, muncul pertanyaan baru. Jika kamus hanya berfungsi sebagai alamat simbol, apakah file eksternal masih diperlukan? V9 memakai 64 karakter standar Base64 yang sudah tersedia dalam program. Setiap elemen memiliki ID dari 0 sampai 63. Resep menjelaskan tempat setiap elemen harus diletakkan. Tanda padding Base64 dipulihkan dari panjang target.
@@ -243,11 +262,26 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-V9 menyediakan eksperimen dengan alfabet tetap dan pemetaan posisi; V8 tetap menjadi pembanding kontribusi kamus eksternal. Tahap berikutnya dapat meneliti pola lintas simbol, blok, dan aturan geometris yang menjelaskan lebih banyak posisi sekaligus. Uji dengan sampel baru dan laporkan perbandingan terhadap metode umum. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+V10-D menguji penjumlahan dua blok lokal. Tahap berikutnya dapat mencari aturan yang menjelaskan banyak pasangan alamat sekaligus dan membandingkannya dengan aturan yang sama pada bahan acak. Uji dengan sampel baru dan laporkan perbandingan terhadap metode umum. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
 
 ---
 
 ## Mulai dengan contoh yang tersedia
+
+### Menjalankan DRT V10-D
+
+Contoh sintetis berikut membuat dua bahan kecil serta target yang sengaja dibangun dari keduanya. Gunakan direktori baru untuk demo. Pengujian memakai Python 3.12 dan NumPy 2.3.5.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v10d.py --demo-dir demo10 > demo10.csv
+python3 drt_v10d.py buat demo10/demo demo10/a demo10/b demo10/paket --shape 3x3
+python3 drt_v10d.py pulihkan demo10/paket demo10/a demo10/b demo10/hasil
+cmp demo10/demo demo10/hasil
+python3 drt_v10d.py audit demo10/paket demo10/a demo10/b > demo10/audit.jsonl
+```
+
+Hasil yang diharapkan adalah file identik 6.912 byte dari resep 134 byte. Perintah `audit` mencatat kedua alamat untuk setiap blok. Ganti `demo10/demo` pada perintah `buat` dengan `demo10/gap` dan gunakan nama keluaran baru untuk mencoba satu simbol yang berubah. Program mengembalikan kode 2 tanpa menulis resep. Untuk file sendiri, gunakan `--shape 2x2` dengan dua bahan identik di kedua sisi. Lihat [batas ukuran dan petunjuk lengkap](reports/hasil_v10d.md).
 
 ### Menjalankan DRT V9
 
@@ -337,6 +371,9 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 | Lokasi | Isi |
 |---|---|
+| [drt_v10d.py](drt_v10d.py) | Sintesis dari dua blok lokal, pemulihan dan audit alamat. |
+| [Uji V10-D](tests/test_drt_v10d.py) · [Pengukuran](tools/benchmark_v10d.py) | Contoh sintetis dan pembanding untuk dua sumber lokal. |
+| [Laporan V10-D](reports/hasil_v10d.md) · [CSV](reports/v10d.csv) | Cakupan, ukuran resep dan kontrol pengacakan. |
 | [drt_v9.py](drt_v9.py) | Regenerasi dengan resep posisi dan alfabet Base64 tetap. |
 | [Uji V9](tests/test_drt_v9.py) · [Pengukuran](tools/benchmark_v9.py) | Uji formula dan perbandingan ukuran. |
 | [Laporan V9](reports/hasil_v9.md) · [CSV](reports/v9.csv) | Hasil, metode, dan 48 kandidat per sampel. |
@@ -353,4 +390,4 @@ V7 juga mencoba metode langsung dan metode khusus format. Pencarian berhenti saa
 
 ## Status publikasi
 
-DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.
+DRT adalah nama proyek dan hipotesis kerja dengan regenerasi murni sebagai visi utama. V8 menguji regenerasi melalui rujukan rentang kamus. V9 menguji sintesis dari alfabet Base64 tetap melalui resep posisi. V10-D menguji sintesis dari dua sumber lokal. Kebaruan ilmiah belum ditetapkan. Kajiannya beririsan dengan pengodean diferensial, kompresi lossless berbantuan informasi bersama, dan kompleksitas Kolmogorov bersyarat. Lihat [catatan penelitian](docs/RIWAYAT.md) dan [asal materi](NOTICE.md). Lisensi untuk kode proyek belum ditentukan.

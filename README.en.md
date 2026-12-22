@@ -14,13 +14,17 @@ That question inspired *Digital Regeneration Theory*, or DRT.
 
 Small recipes, speed and efficiency are potential benefits to pursue once pure regeneration is achieved. A recipe larger than the original file can still meet the principles of pure regeneration.
 
+**V10-D combines two local ingredients.** Imagine your friend's laptop already has some fonts and a wallpaper. Can those files help build a photograph your friend has never received? Each instruction selects a block from the fonts and another from the wallpaper. The receiver adds them to build part of the photograph. Small blocks worked for four files. Shuffling the ingredients also gave full coverage, leaving the value of their original arrangement open.
+
+[Try V10-D](#run-drt-v10-d) · [V10-D results](#v10-d-results) · [Full report in Indonesian](reports/hasil_v10d.md)
+
 **V9 development.** The V8 findings led to a positional experiment with a fixed 64-element Base64 alphabet. The receiver needs the program and numeric recipe without an additional dictionary file. Six samples reconstructed exactly, including four historical files and two synthetic patterns. The 1 MiB random sample used a 1,058,197-byte recipe, while a 786,432-byte repeating pattern used a 62-byte recipe. Effectiveness depends on target structure.
 
 [Try V9](#run-drt-v9) · [V9 results](#v9-results) · [V9 report in Indonesian](reports/hasil_v9.md)
 
 **DRT V8 is available.** With a PNG wallpaper as the dictionary and a two-byte minimum reference length, the receiver reconstructed a CSV file, license text, a JPEG and random bytes exactly. All four recipes were larger than their targets. At minimum lengths of four or eight bytes, all four targets had gaps.
 
-[Try V8](#start-with-the-included-examples) · [V8 results](#v8-results) · [Full report in Indonesian](reports/hasil_v8.md)
+[Try V8](#run-drt-v8) · [V8 results](#v8-results) · [Full report in Indonesian](reports/hasil_v8.md)
 
 DRT begins with a conceptual idea being explored through experiments. The name gives the research project an identity. Its scientific novelty remains to be established.
 
@@ -180,6 +184,21 @@ All three outputs achieved exact content recovery in the preliminary experiment.
 
 ## Current research status
 
+### V10-D results
+
+V10-D lays out Base64 symbols in rows of 96 columns. For each target block, the sender searches for **two local block numbers**. The receiver adds the numbers at corresponding positions, wrapping around at 64. For example, 53 plus 18 gives 7. Each pair of addresses produces several symbols. The format has no per-cell correction values. One missing block prevents the program from issuing a recipe.
+
+| Target | Original bytes | V9 recipe bytes | V10-D 2×2 recipe bytes | 2×3 coverage | 3×3 coverage |
+|---|---:|---:|---:|---:|---:|
+| Stocks.csv | 67,924 | 52,526 | 70,163 | 0.822% | 0% |
+| GPL-3 | 35,149 | 32,722 | 39,267 | 0.704% | 0% |
+| china.jpg | 196,653 | 198,665 | 219,615 | 0.779% | 0% |
+| OS random | 1,048,576 | 1,058,197 | 1,169,799 | 0.748% | 0% |
+
+**All four 2×2 outputs matched byte for byte.** For the photograph, the font table alone covered 970 of 262,204 symbols and the wallpaper alone covered 204. Adding blocks from both tables covered the whole photograph. There are far more possible pairs than individual blocks. Even after shuffling both ingredients, all four targets reconstructed exactly with new 2×2 recipes.
+
+The receiver uses both local ingredients. The address choices still carry the information that determines the photograph. All four 2×2 recipes were larger than V9. With four symbols in a row (1×4), the GPL-3 recipe fell to **28,331 bytes** compared with 32,722 bytes in V9. V9 remained smaller for the other three files. [Four-symbol row comparison, synthetic controls and limitations (Indonesian)](reports/hasil_v10d.md) · [V10-D data](reports/v10d.csv).
+
 ### V9 results
 
 V8 led to a new question. If the dictionary is only a symbol address table, is an external dictionary file useful? V9 uses the 64 standard Base64 characters already built into the program. Each element has an ID from 0 to 63. The recipe describes where to place each element. Base64 padding is recovered from the original length.
@@ -243,11 +262,26 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-V9 explores positional recipes with a fixed alphabet; V8 remains a reference case for external dictionary contributions. Future work can explore cross-symbol, block and geometric patterns that describe more positions jointly. Evaluate fresh samples and compare with established methods. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+V10-D explores the sum of two local blocks. Future work could seek rules for many address pairs at once and evaluate the same rules on shuffled ingredients. Evaluate fresh samples and compare with established methods. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
 
 ---
 
 ## Start with the included examples
+
+### Run DRT V10-D
+
+This synthetic demo creates two small ingredients and a target deliberately built from them. Use a fresh demo directory. Tested with Python 3.12 and NumPy 2.3.5.
+
+```bash
+python3 -m pip install numpy==2.3.5
+python3 tools/benchmark_v10d.py --demo-dir demo10 > demo10.csv
+python3 drt_v10d.py buat demo10/demo demo10/a demo10/b demo10/paket --shape 3x3
+python3 drt_v10d.py pulihkan demo10/paket demo10/a demo10/b demo10/hasil
+cmp demo10/demo demo10/hasil
+python3 drt_v10d.py audit demo10/paket demo10/a demo10/b > demo10/audit.jsonl
+```
+
+Expect an exact 6,912-byte file from a 134-byte recipe. The `audit` command lists both addresses for each block. Replace `demo10/demo` in the `buat` command with `demo10/gap` and use a new output path to try a single-symbol change. The program returns exit code 2 without writing a recipe. For your own files, try `--shape 2x2` with the same two ingredients on both sides. See [limits and full instructions (Indonesian)](reports/hasil_v10d.md).
 
 ### Run DRT V9
 
@@ -337,6 +371,9 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 | Path | Contents |
 |---|---|
+| [drt_v10d.py](drt_v10d.py) | Two-source block synthesis, recovery and address audit. |
+| [V10-D tests](tests/test_drt_v10d.py) · [Benchmark](tools/benchmark_v10d.py) | Synthetic examples and two-source controls. |
+| [V10-D report](reports/hasil_v10d.md) · [CSV](reports/v10d.csv) | Coverage, recipe sizes and shuffle controls. |
 | [drt_v9.py](drt_v9.py) | Position recipes using the fixed Base64 alphabet. |
 | [V9 tests](tests/test_drt_v9.py) · [Benchmark](tools/benchmark_v9.py) | Formula tests and size comparison. |
 | [V9 report](reports/hasil_v9.md) · [CSV](reports/v9.csv) | Findings, methods and 48 candidates per sample. |
@@ -353,4 +390,4 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 
 ## Publication status
 
-DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
