@@ -1,6 +1,10 @@
-# Digital Regeneration Theory (DRT)
+# Digital Regeneration Theory (DRT) — Fase 1 (V1–V13)
 
 **Bahasa Indonesia** · [English](README.en.md)
+
+**Fase 1 selesai. V13 adalah versi terakhir dalam fase ini.**
+
+Repositori ini menyimpan kode, eksperimen, dan hasil penelitian dari V1 hingga V13 sebagai rujukan. **Fase 2 akan dilanjutkan di repositori terpisah** untuk meneliti bagaimana interaksi antarsel digital dapat membentuk sebuah file.
 
 > “Ngapain kirim seluruh file kalau bahan-bahannya sudah ada di komputer sana? Kirim resepnya saja, biar komputer di sana yang menyusunnya.”
 
@@ -334,7 +338,9 @@ Percobaan hibrida ini memberi acuan ketika hubungan antara bahan lokal dan targe
 
 ### Batas penelitian dan tahap berikutnya
 
-V13 menguji katalog blok lengkap pada file acak. Perbandingan berikutnya dapat memperhitungkan memori dan waktu penyusunan katalog. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+Fase 1 berawal dari percobaan memecah dan menyusun kembali file. Pada V13, penerima berhasil menggunakan katalog dari dua bahan lokal untuk membentuk ulang kesebelas file acak yang diuji secara identik. Setiap nomor blok sepanjang 24 bit masih membawa informasi sebanyak blok yang diwakilinya. Untuk alfabet/kamus dan program yang tetap, jumlah resep pendek lebih sedikit daripada jumlah kemungkinan file. Karena itu, tidak ada jaminan semua resep akan lebih kecil. [Riwayat hingga V7](docs/RIWAYAT.md).
+
+Fase 2 akan mengkaji pertanyaan baru di repositori terpisah. Bisakah sel-sel digital tumbuh dari kondisi awal dengan mengikuti sejumlah aturan lokal hingga menghasilkan file yang identik dengan target, byte demi byte?
 
 ---
 

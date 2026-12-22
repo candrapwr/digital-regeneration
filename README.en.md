@@ -1,6 +1,10 @@
-# Digital Regeneration Theory (DRT)
+# Digital Regeneration Theory (DRT) — Phase 1 (V1–V13)
 
 [Bahasa Indonesia](README.md) · **English**
+
+**Phase 1 is complete. V13 is its final version.**
+
+This repository preserves the code, experiments and findings from V1 through V13. **Phase 2 will continue in a separate repository** to explore how local interactions between digital cells can build a file.
 
 > “If the other computer already has the ingredients, why send the whole file? Send the recipe and let it put the pieces together.”
 
@@ -334,7 +338,9 @@ This hybrid experiment provides a reference case where the relationship between 
 
 ### Research boundaries and next steps
 
-V13 tests a complete block catalog on random inputs. Future comparisons should include the memory and setup time required to construct it. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+Phase 1 began with experiments in splitting and reassembling files. By V13, the receiver could reconstruct all 11 random test files exactly using a catalog built from two local sources. Each 24-bit block number still carried as much information as the block it represented. For a fixed alphabet/dictionary and decoder, there are fewer short recipes than possible files. No method can guarantee a smaller recipe for every file. [History through V7](docs/HISTORY.md).
+
+Phase 2 will explore a different question in a separate repository. Can a small set of local rules guide digital cells to grow from an initial state into a file that matches the target byte for byte?
 
 ---
 
