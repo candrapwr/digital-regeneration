@@ -516,3 +516,83 @@ V7 also tries direct and format-specific methods. A branch stops when the tested
 ## Publication status
 
 DRT is a project name and working hypothesis with pure regeneration as its primary vision. V8 tests regeneration through dictionary spans. V9 tests synthesis from the fixed Base64 alphabet via positional recipes. V10-D tests synthesis from two local sources. V11-B searches for arithmetic runs among alternative pairs. V12 measures the cost of predicting only one address. V13 tests block ranks and transformations. Scientific novelty remains unestablished. Related work includes delta encoding, lossless compression with shared side information and conditional Kolmogorov complexity. See the [research notes](docs/HISTORY.md) and [material credits](NOTICE.md). A project source code license has yet to be selected.
+
+## Next research direction — Phase 2: Digital Cellular Regeneration
+
+Phase 2 returns to the inspiration behind DRT's original idea: object regeneration through mechanisms resembling biological cell growth.
+
+Imagine a seed growing into a tree. The seed carries information that regulates development, while the materials used to build roots, stems and leaves come from its environment. Phase 2 will explore an analogous mechanism for digital objects. The receiving computer has an environment containing shared digital elements. A recipe acts as control information that enables those elements to interact, change, replicate and form the target structure.
+
+**The central question of Phase 2 is whether a digital object can grow into an exact replica through locally applied growth rules using materials already available on the receiving computer.** Pure regeneration remains the primary objective. Recipe efficiency is a benefit to be measured throughout the research.
+
+### Foundations from Phase 1
+
+- V1–V13 explored positional mapping, shared dictionaries, two-source combinations, address formulas and block ranks.
+- V13 achieved exact regeneration in all 88 reported tests. For the 8 MiB random sample, its smallest packet was 8,388,716 bytes, just 108 bytes larger than the target.
+- In V13, a 24-bit rank represents a 24-bit block. Ranking still conveys the information needed to select each block. The tested rules for growing multiple consecutive blocks did not produce savings on the random samples.
+- This motivates exploring more general growth mechanisms in which an element's state and its interactions with its environment can determine subsequent states.
+
+See the [V13 report (Indonesian)](reports/hasil_v13.md) for the results, limitations and baselines informing Phase 2.
+
+### Conceptual model
+
+The biological terms below serve as analogies for computational designs.
+
+| Biological inspiration | Proposed research application |
+|---|---|
+| Cell | A digital unit that holds a state and can interact with its neighbors. |
+| DNA | An initial recipe containing rules, initial conditions, parameters and termination instructions. |
+| Nutrients | Elements obtained from files or other shared resources already available on both computers. |
+| Environment | The space in which cells interact, potentially a sequence, matrix or other structure. |
+| Division and differentiation | Activation of new cells and changes in cell state through local rules. |
+| Metabolism | Selection and transformation of local elements into material for the digital structure. |
+| Regeneration | Growth or recovery of a structure through interactions between cells. |
+| Resulting organism | The final digital object with exactly the same bit sequence as the target. |
+
+The sender searches for a recipe using the target and the shared environment. The receiver runs the rules from an initial state, obtains local material and builds the structure gradually. The final result must have the exact binary content and length of the target, without access to the original file on the receiving side.
+
+### Experimental roadmap
+
+The following version numbers form an initial roadmap. Designs may evolve in response to earlier findings.
+
+| Stage | Research focus |
+|---|---|
+| **V14 — Cellular Automata** | Build a deterministic digital growth engine. Test local interactions, state changes, division, iteration counts and stopping conditions in one- and two-dimensional spaces. |
+| **V15 — Digital DNA** | Explore how to find initial recipes and rules that grow a target structure. Compare exhaustive search, optimization, recursive rules and, where relevant, learned cellular rules. |
+| **V16 — Digital Metabolism** | Integrate local resources unrelated to the target as growth material. Test transformations, material exchange and the actual contribution of shared resources against a basic symbol dictionary. |
+| **V17 — Digital Evolution** | Use genetic algorithms and genetic programming to search for rules capable of generating exact targets. Measure success, recipe complexity, search time and rule reuse. |
+
+Experiments will begin with small patterns that can be studied exhaustively, then progress toward random files ranging from **1 KiB to 8 MiB**, consistent with the main scope of the later Phase 1 experiments.
+
+### Scientific foundations and prior work
+
+Phase 2 will study and, where feasible, reproduce or adapt relevant previous research. Initial references include the following.
+
+| Research or field | Relevance to DRT |
+|---|---|
+| A. Lindenmayer (1968), [Mathematical Models for Cellular Interactions in Development](https://doi.org/10.1016/0022-5193(68)90079-9) | Models of development based on cellular states and inputs from neighboring cells. A foundation for exploring L-systems and recursive growth. |
+| Mordvintsev et al. (2020), [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) | Pattern growth from a single cell, maintenance of shape and recovery of erased regions. DRT will explore binary targets that require exact identity. |
+| Wiktor Macura (2006), [Data Compression with Cellular Automata](https://wolframscience.com/conference/2006/presentations/macura.html) | A research presentation on representing data by automaton rules and initial conditions. Relevant to generative recipe search. |
+| [Completely Reproducible Description of Digital Sound Data with Cellular Automata](https://doi.org/10.1016/S0375-9601(01)00610-7) (2002) | Research on lossless reproduction of sound data using cellular rule dynamics. Relevant as a comparison for binary data reconstruction. |
+| Chavoya and Duthen (2006), [Using a Genetic Algorithm to Evolve Cellular Automata for 2D/3D Computational Development](https://www.cs.york.ac.uk/rts/docs/GECCO_2006/docs/p231.pdf) | Searching for automaton rules that produce target structures through genetic algorithms. |
+| C. E. Shannon (1948), [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), and algorithmic information theory | Foundations for assessing target-selection information, recipe length and description complexity relative to shared resources. |
+
+Additional areas to study as needed include artificial life, reversible computing, self-organization and program optimization. Adaptations of prior code or models will respect licenses and attribution. These are initial references, and the related-work review remains incomplete.
+
+### Methodology and success criteria
+
+- **Pure regeneration.** Recipes must contain no source-file fragments or literal correction data to append to the output. Construction rules and the origin of elements must be auditable.
+- **Exactness.** Compare every output byte with the target and verify length and SHA-256. Visual resemblance and the fraction of matching bits serve only as progress indicators.
+- **Shared environment.** Establish shared materials, general rules and engine versions before selecting targets. Count any target-specific rules, model weights, tables, initial conditions or resources in full as recipe or setup costs.
+- **Reproducibility.** Control cell update order, seeds, numeric representations and stopping conditions. Test reconstruction in independent processes and, where possible, on separate physical devices.
+- **Experimental controls.** Compare real local resources with basic symbols and shuffled sources. Use material replacement or removal controls to measure the contribution of shared material. Include V13 as a baseline.
+- **Cost evaluation.** Record regeneration coverage, complete recipe size, search and growth times, memory use and resource setup costs. Document both successful and unsuccessful results.
+- **Open research.** Proceed through literature review, reproduction, adaptation, experimentation, evaluation and publication of reproducible code and results. Maintain hypothesis, methodology, reference and research logs.
+
+### Hypothesis and research limits
+
+The hypothesis to be tested is whether local growth rules and shared material can provide effective generative descriptions for particular classes of digital objects while enabling exact, pure regeneration.
+
+For a fixed deterministic engine and shared environment, there are 2^n possible n-bit targets, while recipes shorter than n bits have at most 2^n − 1 possible values. Therefore, some n-bit targets cannot be regenerated from shorter recipes. Extended search time, cellular models and rule evolution remain subject to this information limit. A recipe as large as or larger than its target may still satisfy pure regeneration if it follows the defined construction rules.
+
+Phase 2 has yet to be implemented or tested in this repository. The scientific novelty of the proposed combination remains to be investigated. **This repository remains the archive of Phase 1 through V13. Digital Cellular Regeneration is planned to continue in a separate repository, starting with V14.** A link will be added once the new repository is available.
